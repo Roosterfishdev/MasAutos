@@ -2,21 +2,22 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useLocation } from "wouter";
-import { useMutation } from "@tanstack/react-query";
 import { loginSchema, type LoginData } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 import { Car } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
 
 export default function Login() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const { t } = useTranslation();
+  const { signIn } = useAuth();
+  const [loading, setLoading] = useState(false);
 
   const form = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
@@ -26,47 +27,24 @@ export default function Login() {
     },
   });
 
-  const loginMutation = useMutation({
-    mutationFn: async (data: LoginData) => {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Login failed");
-      }
-      
-      return response.json();
-    },
-    onSuccess: (data) => {
+  const onSubmit = async (data: LoginData) => {
+    setLoading(true);
+    try {
+      await signIn(data.email, data.password);
       toast({
         title: t('auth.loginSuccess'),
         description: "You have successfully logged in.",
       });
-      
-      // Store user data in localStorage
-      localStorage.setItem("user", JSON.stringify(data));
-      localStorage.setItem("currentUser", JSON.stringify(data.user));
-      
-      // Navigate to dashboard
       navigate("/dashboard");
-    },
-    onError: (error: any) => {
+    } catch (error: any) {
       toast({
         title: "Login failed",
         description: error.message || "Please check your credentials and try again.",
         variant: "destructive",
       });
-    },
-  });
-
-  const onSubmit = (data: LoginData) => {
-    loginMutation.mutate(data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -139,20 +117,12 @@ export default function Login() {
                 <Button
                   type="submit"
                   className="w-full bg-orange-primary text-white hover:bg-orange-600"
-                  disabled={loginMutation.isPending}
+                  disabled={loading}
                 >
-{loginMutation.isPending ? t('common.loading') : t('auth.login')}
+                  {loading ? t('common.loading') : t('auth.login')}
                 </Button>
               </form>
             </Form>
-
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-600">
-                Demo credentials:<br />
-                Individual: demo@example.com / password123<br />
-                Agency: agency@example.com / password123
-              </p>
-            </div>
           </CardContent>
         </Card>
       </div>

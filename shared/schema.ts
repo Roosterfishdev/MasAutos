@@ -4,9 +4,8 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  id: varchar("id").primaryKey(), // This will be the Supabase Auth user ID
   email: text("email").notNull().unique(),
-  password: text("password").notNull(),
   role: text("role").notNull(), // 'individual' | 'agency'
   firstName: text("first_name"),
   lastName: text("last_name"),
@@ -55,7 +54,6 @@ export const cars = pgTable("cars", {
 });
 
 export const insertUserSchema = createInsertSchema(users).omit({
-  id: true,
   createdAt: true,
 });
 

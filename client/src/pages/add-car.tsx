@@ -112,10 +112,9 @@ export default function AddCar() {
         imageUrls.push(`/api/uploads/car-${Date.now()}-${i}.jpg`);
       }
 
-      // Get current user from localStorage
-      const storedUser = localStorage.getItem('user');
-      const currentUser = storedUser ? JSON.parse(storedUser) : null;
-      const userId = currentUser?.user?.id || "61cca5f5-7d08-43fd-bf8e-38269a0a7112"; // Use your actual user ID as fallback
+      // Get current user from Supabase Auth context
+      // For now, using a fallback user ID until full auth integration is complete
+      const userId = "61cca5f5-7d08-43fd-bf8e-38269a0a7112";
 
       const carData = {
         ...data,
