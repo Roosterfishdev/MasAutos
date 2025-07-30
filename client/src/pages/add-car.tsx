@@ -15,6 +15,7 @@ import { Car, Upload, X, DollarSign } from "lucide-react";
 import { carListingSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
+import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -68,8 +69,11 @@ export default function AddCar() {
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [showAllMakes, setShowAllMakes] = useState(false);
+  const [selectedMake, setSelectedMake] = useState<string>("");
   
   const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
+  const availableModels = selectedMake ? getModelsByMake(selectedMake) : [];
+  const hasModels = selectedMake ? hasModelsForMake(selectedMake) : false;
 
   const form = useForm<CarListingData>({
     resolver: zodResolver(carListingSchema),
@@ -233,7 +237,15 @@ export default function AddCar() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Make *</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value}>
+                          <Select 
+                            onValueChange={(value) => {
+                              field.onChange(value);
+                              setSelectedMake(value);
+                              // Reset model when make changes
+                              form.setValue("model", "");
+                            }} 
+                            value={field.value}
+                          >
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder="Select car make" />
@@ -290,9 +302,40 @@ export default function AddCar() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Model *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Corolla" {...field} />
-                          </FormControl>
+                          {hasModels ? (
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder={selectedMake ? `Select ${selectedMake} model` : "Select make first"} />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="max-h-[300px]">
+                                {availableModels.map((model) => (
+                                  <SelectItem key={model} value={model}>
+                                    {model}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          ) : (
+                            <FormControl>
+                              <Input 
+                                placeholder={selectedMake ? `Enter ${selectedMake} model` : "Select make first"} 
+                                disabled={!selectedMake}
+                                {...field} 
+                              />
+                            </FormControl>
+                          )}
+                          {selectedMake && !hasModels && (
+                            <p className="text-sm text-muted-foreground">
+                              Models database not available for {selectedMake}. Please enter manually.
+                            </p>
+                          )}
+                          {!selectedMake && (
+                            <p className="text-sm text-muted-foreground">
+                              Please select a car make first.
+                            </p>
+                          )}
                           <FormMessage />
                         </FormItem>
                       )}
