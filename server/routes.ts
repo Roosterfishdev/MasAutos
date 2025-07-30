@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCarSchema, loginSchema, signupSchema, agencySignupSchema } from "@shared/schema";
+import { insertCarSchema, loginSchema, signupSchema, agencySignupSchema, carListingSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -187,8 +187,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new car
   app.post("/api/cars", async (req, res) => {
     try {
-      const validatedData = insertCarSchema.parse(req.body);
-      const car = await storage.createCar(validatedData);
+      const carData = carListingSchema.parse(req.body);
+      
+      // For development, use a default user ID if not provided
+      const userId = req.body.userId || "d41a65fe-6876-4b91-885e-13244ac2ad71";
+      
+      const car = await storage.createCar({
+        ...carData,
+        userId
+      });
+      
       res.status(201).json(car);
     } catch (error) {
       if (error instanceof Error) {

@@ -1,0 +1,577 @@
+import { useState } from "react";
+import { useLocation } from "wouter";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useToast } from "@/hooks/use-toast";
+import { Car, Upload, X, DollarSign } from "lucide-react";
+import { carListingSchema } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
+import type { z } from "zod";
+
+type CarListingData = z.infer<typeof carListingSchema>;
+
+const carConditions = [
+  { value: "new", label: "New" },
+  { value: "like new", label: "Like New" },
+  { value: "used", label: "Used" },
+  { value: "damaged", label: "Damaged" }
+];
+
+const carTypes = [
+  { value: "suv", label: "SUV" },
+  { value: "small suv", label: "Small SUV" },
+  { value: "pickup 4x4", label: "Pickup 4x4" },
+  { value: "pickup 4x2", label: "Pickup 4x2" },
+  { value: "hatchback", label: "Hatchback" },
+  { value: "crossover", label: "Crossover" },
+  { value: "convertible", label: "Convertible" },
+  { value: "sedan", label: "Sedan" },
+  { value: "van", label: "Van" },
+  { value: "coupe", label: "Coupe" }
+];
+
+const fuelTypes = [
+  { value: "gas", label: "Gasoline" },
+  { value: "diesel", label: "Diesel" },
+  { value: "hybrid", label: "Hybrid" },
+  { value: "electric", label: "Electric" }
+];
+
+// Content filter function
+const containsSpamOrLinks = (text: string): boolean => {
+  const linkPattern = /(https?:\/\/|www\.|[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi;
+  const spamWords = [
+    'viagra', 'casino', 'porn', 'sex', 'drugs', 'bitcoin', 'crypto',
+    'investment', 'loan', 'credit', 'debt', 'money', 'rich', 'profit',
+    'winner', 'congratulations', 'prize', 'lottery', 'inheritance'
+  ];
+  
+  if (linkPattern.test(text)) return true;
+  
+  const lowerText = text.toLowerCase();
+  return spamWords.some(word => lowerText.includes(word));
+};
+
+export default function AddCar() {
+  const [, navigate] = useLocation();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
+
+  const form = useForm<CarListingData>({
+    resolver: zodResolver(carListingSchema),
+    defaultValues: {
+      title: "",
+      make: "",
+      model: "",
+      year: new Date().getFullYear(),
+      mileage: 0,
+      condition: "used",
+      price: 0,
+      currency: "CRC",
+      description: "",
+      type: "sedan",
+      acceptsTrade: false,
+      fuelType: "gas",
+      images: [],
+      videos: []
+    }
+  });
+
+  const createCarMutation = useMutation({
+    mutationFn: async (data: CarListingData) => {
+      // Upload files first (simulate file upload for now)
+      const imageUrls: string[] = [];
+      
+      // In a real implementation, you would upload to Supabase Storage here
+      // For now, we'll create placeholder URLs
+      for (let i = 0; i < uploadedFiles.length; i++) {
+        imageUrls.push(`/api/uploads/car-${Date.now()}-${i}.jpg`);
+      }
+
+      const carData = {
+        ...data,
+        images: imageUrls
+      };
+
+      return await fetch("/api/cars", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(carData)
+      }).then(res => {
+        if (!res.ok) throw new Error('Failed to create car listing');
+        return res.json();
+      });
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Success!",
+        description: "Your car listing has been created successfully."
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/cars"] });
+      navigate(`/dashboard`);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to create car listing. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    
+    if (uploadedFiles.length + files.length > 20) {
+      toast({
+        title: "Too many files",
+        description: "You can upload a maximum of 20 images and videos.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    const newFiles = [...uploadedFiles, ...files];
+    setUploadedFiles(newFiles);
+
+    // Create preview URLs
+    const newPreviewUrls = files.map(file => URL.createObjectURL(file));
+    setPreviewUrls(prev => [...prev, ...newPreviewUrls]);
+  };
+
+  const removeFile = (index: number) => {
+    const newFiles = uploadedFiles.filter((_, i) => i !== index);
+    const newPreviews = previewUrls.filter((_, i) => i !== index);
+    
+    // Revoke the URL to prevent memory leaks
+    URL.revokeObjectURL(previewUrls[index]);
+    
+    setUploadedFiles(newFiles);
+    setPreviewUrls(newPreviews);
+  };
+
+  const onSubmit = (data: CarListingData) => {
+    // Validate description for spam/links
+    if (data.description && containsSpamOrLinks(data.description)) {
+      toast({
+        title: "Invalid Description",
+        description: "Description cannot contain links, spam, or inappropriate content.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (uploadedFiles.length === 0) {
+      toast({
+        title: "Images Required",
+        description: "Please upload at least one image of your car.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    createCarMutation.mutate(data);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-4xl mx-auto px-4">
+        <Card>
+          <CardHeader>
+            <div className="flex items-center space-x-2">
+              <Car className="h-6 w-6 text-[#FF6107]" />
+              <CardTitle className="text-2xl">Add New Car Listing</CardTitle>
+            </div>
+            <CardDescription>
+              Create a detailed listing for your vehicle. All fields marked with * are required.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {/* Basic Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Basic Information</h3>
+                  
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Title *</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="e.g., 2020 Toyota Corolla - Excellent Condition"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="make"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Make *</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Toyota" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="model"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Model *</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Corolla" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="year"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Year *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              min="1900" 
+                              max={new Date().getFullYear() + 1}
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="mileage"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Mileage (km) *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              min="0"
+                              placeholder="50000"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="condition"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Condition *</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select condition" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {carConditions.map((condition) => (
+                                <SelectItem key={condition.value} value={condition.value}>
+                                  {condition.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+
+                {/* Pricing */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Pricing</h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="price"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Price *</FormLabel>
+                          <FormControl>
+                            <div className="relative">
+                              <DollarSign className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                              <Input 
+                                type="number" 
+                                min="0"
+                                step="0.01"
+                                className="pl-10"
+                                placeholder="15000000"
+                                {...field}
+                                onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                              />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="currency"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Currency *</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="CRC">₡ Costa Rican Colón (CRC)</SelectItem>
+                              <SelectItem value="USD">$ US Dollar (USD)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+
+                {/* Vehicle Details */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Vehicle Details</h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="type"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Vehicle Type *</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select vehicle type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {carTypes.map((type) => (
+                                <SelectItem key={type.value} value={type.value}>
+                                  {type.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="fuelType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Fuel Type *</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select fuel type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {fuelTypes.map((fuel) => (
+                                <SelectItem key={fuel.value} value={fuel.value}>
+                                  {fuel.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="acceptsTrade"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                          />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel>
+                            Accepts Trade
+                          </FormLabel>
+                          <p className="text-sm text-muted-foreground">
+                            Check this if you're willing to accept another vehicle as part of the payment
+                          </p>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Description */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Description</h3>
+                  
+                  <FormField
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Description</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="Describe your vehicle's features, condition, maintenance history, etc. Please do not include contact information or external links."
+                            className="min-h-[120px]"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <p className="text-sm text-muted-foreground">
+                          Links and spam content are not allowed and will prevent submission.
+                        </p>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* File Upload */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Images & Videos</h3>
+                  
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
+                    <div className="text-center">
+                      <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                      <div className="mt-4">
+                        <label htmlFor="file-upload" className="cursor-pointer">
+                          <span className="mt-2 block text-sm font-medium text-gray-900">
+                            Upload images and videos
+                          </span>
+                          <span className="mt-1 block text-sm text-gray-500">
+                            PNG, JPG, MP4 up to 10MB each. Maximum 20 files.
+                          </span>
+                        </label>
+                        <input
+                          id="file-upload"
+                          name="file-upload"
+                          type="file"
+                          multiple
+                          accept="image/*,video/*"
+                          className="sr-only"
+                          onChange={handleFileUpload}
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-4"
+                        onClick={() => document.getElementById('file-upload')?.click()}
+                      >
+                        Choose Files
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* File Previews */}
+                  {previewUrls.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      {previewUrls.map((url, index) => (
+                        <div key={index} className="relative group">
+                          <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                            {uploadedFiles[index]?.type.startsWith('video/') ? (
+                              <video 
+                                src={url} 
+                                className="w-full h-full object-cover"
+                                controls
+                              />
+                            ) : (
+                              <img 
+                                src={url} 
+                                alt={`Preview ${index + 1}`}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(index)}
+                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Submit */}
+                <div className="flex justify-end space-x-4 pt-6 border-t">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => navigate("/dashboard")}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    disabled={createCarMutation.isPending}
+                    className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
+                  >
+                    {createCarMutation.isPending ? "Creating..." : "Create Listing"}
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

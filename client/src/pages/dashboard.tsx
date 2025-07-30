@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle } from "lucide-react";
+import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -68,13 +68,22 @@ export default function Dashboard() {
       <Header />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Welcome back, {user.firstName}!
-          </h1>
-          <p className="text-gray-600 mt-2">
-            {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
-          </p>
+        <div className="mb-8 flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Welcome back, {user.firstName}!
+            </h1>
+            <p className="text-gray-600 mt-2">
+              {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
+            </p>
+          </div>
+          <Button
+            onClick={() => navigate("/add-car")}
+            className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add New Listing
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

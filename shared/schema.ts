@@ -35,15 +35,21 @@ export const agencies = pgTable("agencies", {
 export const cars = pgTable("cars", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id),
+  title: text("title").notNull(),
   make: text("make").notNull(),
   model: text("model").notNull(),
   year: integer("year").notNull(),
-  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   mileage: integer("mileage").notNull(),
-  transmission: text("transmission").notNull(),
-  imageUrl: text("image_url").notNull(),
+  condition: text("condition").notNull(), // new, like new, used, damaged
+  price: decimal("price", { precision: 12, scale: 2 }).notNull(),
+  currency: text("currency").notNull().default("CRC"), // CRC or USD
+  description: text("description"),
+  type: text("type").notNull(), // suv, small suv, pickup 4x4, etc.
+  acceptsTrade: boolean("accepts_trade").default(false),
+  fuelType: text("fuel_type").notNull(), // hybrid, gas, diesel, electric
+  images: text("images").array().default([]), // Array of image URLs
+  videos: text("videos").array().default([]), // Array of video URLs
   status: text("status").notNull().default("available"), // available, sold, pending
-  features: text("features").array().default([]),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -62,6 +68,24 @@ export const insertAgencySchema = createInsertSchema(agencies).omit({
 export const insertCarSchema = createInsertSchema(cars).omit({
   id: true,
   createdAt: true,
+  userId: true,
+});
+
+export const carListingSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  make: z.string().min(1, "Make is required"),
+  model: z.string().min(1, "Model is required"),
+  year: z.number().min(1900).max(new Date().getFullYear() + 1),
+  mileage: z.number().min(0),
+  condition: z.enum(["new", "like new", "used", "damaged"]),
+  price: z.number().min(0),
+  currency: z.enum(["CRC", "USD"]).default("CRC"),
+  description: z.string().optional(),
+  type: z.enum(["suv", "small suv", "pickup 4x4", "pickup 4x2", "hatchback", "crossover", "convertible", "sedan", "van", "coupe"]),
+  acceptsTrade: z.boolean().default(false),
+  fuelType: z.enum(["hybrid", "gas", "diesel", "electric"]),
+  images: z.array(z.string()).default([]),
+  videos: z.array(z.string()).default([]),
 });
 
 export const loginSchema = z.object({
