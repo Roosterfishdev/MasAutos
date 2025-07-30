@@ -114,7 +114,7 @@ export default function AddCar() {
 
       // Get current user from localStorage (for development)
       const currentUser = localStorage.getItem('currentUser');
-      const userId = currentUser ? JSON.parse(currentUser).id : "sample-user-id";
+      const userId = currentUser ? JSON.parse(currentUser).id : "3fa233a2-6a65-4c3b-97bb-1fdacc72b7a5";
 
       const carData = {
         ...data,
