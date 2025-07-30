@@ -9,6 +9,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 interface UserData {
   user: {
@@ -22,6 +24,7 @@ interface UserData {
 
 export default function Header() {
   const [userData, setUserData] = useState<UserData | null>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const checkUser = () => {
@@ -64,6 +67,7 @@ export default function Header() {
           
           <nav className="hidden md:block">
             <div className="flex items-center space-x-8">
+              <LanguageSwitcher />
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Buy</a>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Sell</a>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Finance</a>
@@ -80,13 +84,13 @@ export default function Header() {
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild>
                       <Link href="/dashboard">
-                        <span className="cursor-pointer">Dashboard</span>
+                        <span className="cursor-pointer">{t('nav.dashboard')}</span>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem>Profile</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout}>
-                      Logout
+                      {t('nav.logout')}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -94,12 +98,12 @@ export default function Header() {
                 <div className="flex items-center space-x-4">
                   <Link href="/login">
                     <Button variant="ghost">
-                      Sign In
+                      {t('nav.login')}
                     </Button>
                   </Link>
                   <Link href="/signup">
                     <Button className="bg-orange-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors">
-                      Sign Up
+                      {t('nav.signup')}
                     </Button>
                   </Link>
                 </div>

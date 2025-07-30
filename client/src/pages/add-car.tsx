@@ -17,6 +17,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
 import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
 import { getFeaturesByCategory } from "@/lib/car-features";
+import { useTranslation } from "react-i18next";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -67,6 +68,7 @@ export default function AddCar() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [showAllMakes, setShowAllMakes] = useState(false);
