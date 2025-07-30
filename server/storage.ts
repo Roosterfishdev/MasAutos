@@ -1,6 +1,6 @@
 import { users, agencies, cars, type InsertUser, type InsertAgency, type InsertCar } from "@shared/schema";
-import { drizzle } from "drizzle-orm/neon-serverless";
-import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import bcrypt from "bcrypt";
@@ -230,8 +230,8 @@ export class DatabaseStorage implements IStorage {
   private db;
 
   constructor() {
-    const sql = neon(process.env.DATABASE_URL!);
-    this.db = drizzle(sql);
+    const queryClient = postgres(process.env.DATABASE_URL!);
+    this.db = drizzle(queryClient);
   }
 
   // Users
@@ -297,7 +297,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createCar(insertCar: InsertCar): Promise<SelectCar> {
-    const result = await this.db.insert(cars).values(insertCar).returning();
+    const result = await this.db.insert(cars).values({
+      ...insertCar,
+      status: insertCar.status || "available"
+    }).returning();
     return result[0];
   }
 
