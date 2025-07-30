@@ -129,8 +129,8 @@ export default function AddCar() {
     },
     onSuccess: (data) => {
       toast({
-        title: "Success!",
-        description: "Your car listing has been created successfully."
+        title: t('success.created'),
+        description: t('car.listingCreated')
       });
       queryClient.invalidateQueries({ queryKey: ["/api/cars"] });
       navigate(`/dashboard`);
@@ -205,7 +205,7 @@ export default function AddCar() {
           <CardHeader>
             <div className="flex items-center space-x-2">
               <Car className="h-6 w-6 text-[#FF6107]" />
-              <CardTitle className="text-2xl">Add New Car Listing</CardTitle>
+              <CardTitle className="text-2xl">{t('car.addTitle')}</CardTitle>
             </div>
             <CardDescription>
               Create a detailed listing for your vehicle. All fields marked with * are required.
@@ -216,14 +216,14 @@ export default function AddCar() {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 {/* Basic Information */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-gray-900">Basic Information</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">{t('car.basicInfo')}</h3>
                   
                   <FormField
                     control={form.control}
                     name="title"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Title *</FormLabel>
+                        <FormLabel>{t('car.title')} *</FormLabel>
                         <FormControl>
                           <Input 
                             placeholder="e.g., 2020 Toyota Corolla - Excellent Condition"
@@ -241,7 +241,7 @@ export default function AddCar() {
                       name="make"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Make *</FormLabel>
+                          <FormLabel>{t('car.make')} *</FormLabel>
                           <Select 
                             onValueChange={(value) => {
                               field.onChange(value);

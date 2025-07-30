@@ -15,11 +15,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Car, User, Building } from "lucide-react";
 import { provincias, getCantonesByProvincia } from "@/lib/costa-rica-locations";
+import { useTranslation } from "react-i18next";
 
 
 export default function Signup() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [userRole, setUserRole] = useState<"individual" | "agency">("individual");
   const [selectedProvincia, setSelectedProvincia] = useState<string>("");
 

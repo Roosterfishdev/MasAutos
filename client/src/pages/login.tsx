@@ -10,11 +10,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Car } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 
 export default function Login() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const form = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
@@ -43,7 +45,7 @@ export default function Login() {
     },
     onSuccess: (data) => {
       toast({
-        title: "Welcome back!",
+        title: t('auth.loginSuccess'),
         description: "You have successfully logged in.",
       });
       
@@ -76,12 +78,12 @@ export default function Login() {
               <h1 className="text-3xl font-bold text-gray-900">CarMarket</h1>
             </div>
           </Link>
-          <h2 className="text-2xl font-bold text-gray-900">Sign in to your account</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t('auth.login')}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            Or{" "}
+            {t('auth.dontHaveAccount')}{" "}
             <Link href="/signup">
               <span className="font-medium text-blue-primary hover:text-blue-700 cursor-pointer">
-                create a new account
+                {t('auth.signup')}
               </span>
             </Link>
           </p>
@@ -102,11 +104,11 @@ export default function Login() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{t('auth.email')}</FormLabel>
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="Enter your email"
+                          placeholder={t('auth.email')}
                           {...field}
                         />
                       </FormControl>
@@ -120,11 +122,11 @@ export default function Login() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>{t('auth.password')}</FormLabel>
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="Enter your password"
+                          placeholder={t('auth.password')}
                           {...field}
                         />
                       </FormControl>
@@ -138,7 +140,7 @@ export default function Login() {
                   className="w-full bg-orange-primary text-white hover:bg-orange-600"
                   disabled={loginMutation.isPending}
                 >
-                  {loginMutation.isPending ? "Signing in..." : "Sign In"}
+{loginMutation.isPending ? t('common.loading') : t('auth.login')}
                 </Button>
               </form>
             </Form>

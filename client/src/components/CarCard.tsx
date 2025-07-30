@@ -1,6 +1,7 @@
 import { type Car } from "@shared/schema";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface CarCardProps {
   car: Car;
@@ -19,6 +20,7 @@ function getStatusBadge(features: string[]) {
 }
 
 export default function CarCard({ car }: CarCardProps) {
+  const { t } = useTranslation();
   const statusBadge = getStatusBadge(car.features || []);
   const formattedPrice = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -69,7 +71,7 @@ export default function CarCard({ car }: CarCardProps) {
           </div>
         </div>
         <Button className="w-full mt-4 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
-          View Details
+          {t('common.view')} Details
         </Button>
       </div>
     </div>

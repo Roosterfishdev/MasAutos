@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
+import { useTranslation } from "react-i18next";
 
 interface UserData {
   user: {
@@ -35,6 +36,7 @@ interface UserData {
 export default function Dashboard() {
   const [userData, setUserData] = useState<UserData | null>(null);
   const [, navigate] = useLocation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -71,7 +73,7 @@ export default function Dashboard() {
         <div className="mb-8 flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
-              Welcome back, {user.firstName}!
+              {t('dashboard.welcome')}, {user.firstName}!
             </h1>
             <p className="text-gray-600 mt-2">
               {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
@@ -82,7 +84,7 @@ export default function Dashboard() {
             className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
           >
             <Plus className="mr-2 h-4 w-4" />
-            Add New Listing
+{t('dashboard.addNewListing')}
           </Button>
         </div>
 

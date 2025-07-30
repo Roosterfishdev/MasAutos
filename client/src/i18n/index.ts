@@ -445,7 +445,7 @@ i18n
     resources,
     lng: 'es', // Default to Spanish for Costa Rica
     fallbackLng: 'en',
-    debug: true, // Enable debug mode
+    debug: false, // Disable debug mode
     interpolation: {
       escapeValue: false
     },
