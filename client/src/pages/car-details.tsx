@@ -282,10 +282,14 @@ export default function CarDetails() {
                           <img
                             src={sellerData.agency.logoUrl}
                             alt={sellerData.agency.name}
-                            className="w-16 h-16 rounded-full mx-auto mb-3 object-cover"
+                            className="w-16 h-16 rounded-full mx-auto mb-3 object-cover cursor-pointer hover:opacity-80 transition-opacity"
+                            onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                           />
                         )}
-                        <h3 className="font-semibold text-gray-900">
+                        <h3 
+                          className="font-semibold text-gray-900 cursor-pointer hover:text-[#FF6107] transition-colors"
+                          onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
+                        >
                           {sellerData.agency.name}
                         </h3>
                         <Badge variant="secondary" className="mt-1">
@@ -398,6 +402,17 @@ export default function CarDetails() {
                       <Mail className="mr-2 h-4 w-4" />
                       Enviar Email
                     </Button>
+
+                    {sellerData.agency && (
+                      <Button 
+                        variant="outline" 
+                        className="w-full"
+                        onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
+                      >
+                        <Building className="mr-2 h-4 w-4" />
+                        Ver Agencia
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>

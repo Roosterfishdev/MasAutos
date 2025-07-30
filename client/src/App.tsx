@@ -9,6 +9,7 @@ import Signup from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
 import AddCar from "@/pages/add-car";
 import CarDetails from "@/pages/car-details";
+import DealershipPage from "@/pages/dealership";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/add-car" component={AddCar} />
       <Route path="/car/:id" component={CarDetails} />
+      <Route path="/dealership/:id" component={DealershipPage} />
       <Route component={NotFound} />
     </Switch>
   );
