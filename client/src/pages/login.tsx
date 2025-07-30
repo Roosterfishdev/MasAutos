@@ -51,6 +51,7 @@ export default function Login() {
       
       // Store user data in localStorage
       localStorage.setItem("user", JSON.stringify(data));
+      localStorage.setItem("currentUser", JSON.stringify(data.user));
       
       // Navigate to dashboard
       navigate("/dashboard");

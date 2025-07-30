@@ -112,9 +112,10 @@ export default function AddCar() {
         imageUrls.push(`/api/uploads/car-${Date.now()}-${i}.jpg`);
       }
 
-      // Get current user from localStorage (for development)
-      const currentUser = localStorage.getItem('currentUser');
-      const userId = currentUser ? JSON.parse(currentUser).id : "3fa233a2-6a65-4c3b-97bb-1fdacc72b7a5";
+      // Get current user from localStorage
+      const storedUser = localStorage.getItem('user');
+      const currentUser = storedUser ? JSON.parse(storedUser) : null;
+      const userId = currentUser?.user?.id || "61cca5f5-7d08-43fd-bf8e-38269a0a7112"; // Use your actual user ID as fallback
 
       const carData = {
         ...data,
