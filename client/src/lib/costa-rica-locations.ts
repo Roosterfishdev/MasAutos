@@ -37,3 +37,9 @@ export const provincias = Object.keys(costaRicaLocations);
 export const getCantonesByProvincia = (provincia: string): string[] => {
   return costaRicaLocations[provincia as keyof typeof costaRicaLocations] || [];
 };
+
+// Export for form components that expect this format
+export const costaRicaProvinces = Object.keys(costaRicaLocations).map(name => ({
+  name,
+  cantones: costaRicaLocations[name as keyof typeof costaRicaLocations]
+}));
