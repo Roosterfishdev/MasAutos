@@ -187,14 +187,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new car
   app.post("/api/cars", async (req, res) => {
     try {
-      const carData = carListingSchema.parse(req.body);
+      const { userId, ...carData } = req.body;
       
-      // For development, use a default user ID if not provided
-      const userId = req.body.userId || "d41a65fe-6876-4b91-885e-13244ac2ad71";
+      if (!userId) {
+        return res.status(400).json({ message: "User ID is required" });
+      }
+      
+      const validatedData = carListingSchema.parse(carData);
       
       const car = await storage.createCar({
-        ...carData,
-        userId
+        ...validatedData,
+        userId,
+        price: validatedData.price.toString()
       });
       
       res.status(201).json(car);

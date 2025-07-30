@@ -112,9 +112,14 @@ export default function AddCar() {
         imageUrls.push(`/api/uploads/car-${Date.now()}-${i}.jpg`);
       }
 
+      // Get current user from localStorage (for development)
+      const currentUser = localStorage.getItem('currentUser');
+      const userId = currentUser ? JSON.parse(currentUser).id : "sample-user-id";
+
       const carData = {
         ...data,
-        images: imageUrls
+        images: imageUrls,
+        userId
       };
 
       return await fetch("/api/cars", {

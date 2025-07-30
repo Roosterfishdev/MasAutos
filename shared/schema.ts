@@ -69,7 +69,6 @@ export const insertAgencySchema = createInsertSchema(agencies).omit({
 export const insertCarSchema = createInsertSchema(cars).omit({
   id: true,
   createdAt: true,
-  userId: true,
 });
 
 export const carListingSchema = z.object({
