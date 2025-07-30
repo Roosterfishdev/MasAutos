@@ -49,6 +49,7 @@ export const cars = pgTable("cars", {
   fuelType: text("fuel_type").notNull(), // hybrid, gas, diesel, electric
   images: text("images").array().default([]), // Array of image URLs
   videos: text("videos").array().default([]), // Array of video URLs
+  features: text("features").array().default([]), // Array of car features
   status: text("status").notNull().default("available"), // available, sold, pending
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -86,6 +87,7 @@ export const carListingSchema = z.object({
   fuelType: z.enum(["hybrid", "gas", "diesel", "electric"]),
   images: z.array(z.string()).default([]),
   videos: z.array(z.string()).default([]),
+  features: z.array(z.string()).default([]),
 });
 
 export const loginSchema = z.object({

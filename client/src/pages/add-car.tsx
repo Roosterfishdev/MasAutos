@@ -16,6 +16,7 @@ import { carListingSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
 import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
+import { getFeaturesByCategory } from "@/lib/car-features";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -74,6 +75,7 @@ export default function AddCar() {
   const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
   const availableModels = selectedMake ? getModelsByMake(selectedMake) : [];
   const hasModels = selectedMake ? hasModelsForMake(selectedMake) : false;
+  const featureCategories = getFeaturesByCategory();
 
   const form = useForm<CarListingData>({
     resolver: zodResolver(carListingSchema),
@@ -91,7 +93,8 @@ export default function AddCar() {
       acceptsTrade: false,
       fuelType: "gas",
       images: [],
-      videos: []
+      videos: [],
+      features: []
     }
   });
 
@@ -539,6 +542,57 @@ export default function AddCar() {
                             Check this if you're willing to accept another vehicle as part of the payment
                           </p>
                         </div>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Features Section */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900">Características del Vehículo</h3>
+                  
+                  <FormField
+                    control={form.control}
+                    name="features"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border rounded-lg p-4 bg-gray-50">
+                          {Object.entries(featureCategories).map(([category, features]) => (
+                            <div key={category} className="space-y-3">
+                              <h4 className="font-semibold text-sm text-blue-700 border-b border-blue-200 pb-1">
+                                {category}
+                              </h4>
+                              <div className="space-y-2">
+                                {features.map((feature) => (
+                                  <div key={feature} className="flex items-center space-x-2">
+                                    <Checkbox
+                                      id={feature}
+                                      checked={field.value?.includes(feature) || false}
+                                      onCheckedChange={(checked) => {
+                                        const currentFeatures = field.value || [];
+                                        if (checked) {
+                                          field.onChange([...currentFeatures, feature]);
+                                        } else {
+                                          field.onChange(currentFeatures.filter(f => f !== feature));
+                                        }
+                                      }}
+                                    />
+                                    <label
+                                      htmlFor={feature}
+                                      className="text-sm leading-none cursor-pointer hover:text-blue-600"
+                                    >
+                                      {feature}
+                                    </label>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Seleccione todas las características que apliquen a su vehículo
+                        </p>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
