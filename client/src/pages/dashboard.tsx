@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus } from "lucide-react";
+import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -296,7 +296,7 @@ export default function Dashboard() {
                         variant="outline"
                         onClick={() => navigate("/analytics")}
                       >
-                        <BarChart className="mr-2 h-4 w-4" />
+                        <BarChart3 className="mr-2 h-4 w-4" />
                         {t('dashboard.viewAnalytics')}
                       </Button>
                     </>
