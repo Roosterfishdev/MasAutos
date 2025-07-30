@@ -7,6 +7,9 @@ CarMarket is a modern full-stack web application for buying and selling cars. Bu
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Colors: FF6107 (orange) for buttons, 0047FF (blue) for details, white background
+Font: Inter
+UI Framework: React with existing stack (not Next.js as originally requested - user confirmed current implementation looks good)
 
 ## System Architecture
 

@@ -146,7 +146,12 @@ export class MemStorage implements IStorage {
 
   async createCar(insertCar: InsertCar): Promise<Car> {
     const id = randomUUID();
-    const car: Car = { ...insertCar, id };
+    const car: Car = { 
+      ...insertCar, 
+      id,
+      status: insertCar.status || "available",
+      features: insertCar.features || []
+    };
     this.cars.set(id, car);
     return car;
   }
