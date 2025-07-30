@@ -1,4 +1,7 @@
 import { users, agencies, cars, type InsertUser, type InsertAgency, type InsertCar } from "@shared/schema";
+import { drizzle } from "drizzle-orm/neon-serverless";
+import { neon } from "@neondatabase/serverless";
+import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import bcrypt from "bcrypt";
 
@@ -222,4 +225,118 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Database Storage Implementation
+export class DatabaseStorage implements IStorage {
+  private db;
+
+  constructor() {
+    const sql = neon(process.env.DATABASE_URL!);
+    this.db = drizzle(sql);
+  }
+
+  // Users
+  async getUser(id: string): Promise<SelectUser | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.id, id));
+    return result[0];
+  }
+
+  async getUserByEmail(email: string): Promise<SelectUser | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.email, email));
+    return result[0];
+  }
+
+  async createUser(insertUser: InsertUser): Promise<SelectUser> {
+    const result = await this.db.insert(users).values(insertUser).returning();
+    return result[0];
+  }
+
+  async validateUserCredentials(email: string, password: string): Promise<SelectUser | null> {
+    const user = await this.getUserByEmail(email);
+    if (!user) return null;
+    
+    const isValid = await bcrypt.compare(password, user.password);
+    return isValid ? user : null;
+  }
+
+  // Agencies
+  async getAgency(id: string): Promise<SelectAgency | undefined> {
+    const result = await this.db.select().from(agencies).where(eq(agencies.id, id));
+    return result[0];
+  }
+
+  async getAgencyByUserId(userId: string): Promise<SelectAgency | undefined> {
+    const result = await this.db.select().from(agencies).where(eq(agencies.userId, userId));
+    return result[0];
+  }
+
+  async createAgency(insertAgency: InsertAgency): Promise<SelectAgency> {
+    const result = await this.db.insert(agencies).values(insertAgency).returning();
+    return result[0];
+  }
+
+  async updateAgency(id: string, updateData: Partial<InsertAgency>): Promise<SelectAgency | undefined> {
+    const result = await this.db.update(agencies)
+      .set(updateData)
+      .where(eq(agencies.id, id))
+      .returning();
+    return result[0];
+  }
+
+  // Cars
+  async getCars(): Promise<SelectCar[]> {
+    return await this.db.select().from(cars);
+  }
+
+  async getCarsByUserId(userId: string): Promise<SelectCar[]> {
+    return await this.db.select().from(cars).where(eq(cars.userId, userId));
+  }
+
+  async getCar(id: string): Promise<SelectCar | undefined> {
+    const result = await this.db.select().from(cars).where(eq(cars.id, id));
+    return result[0];
+  }
+
+  async createCar(insertCar: InsertCar): Promise<SelectCar> {
+    const result = await this.db.insert(cars).values(insertCar).returning();
+    return result[0];
+  }
+
+  async updateCar(id: string, updateData: Partial<InsertCar>): Promise<SelectCar | undefined> {
+    const result = await this.db.update(cars)
+      .set(updateData)
+      .where(eq(cars.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deleteCar(id: string): Promise<boolean> {
+    const result = await this.db.delete(cars).where(eq(cars.id, id)).returning();
+    return result.length > 0;
+  }
+}
+
+// Use database storage if DATABASE_URL is available and accessible, otherwise fall back to memory storage
+let storage: IStorage;
+
+async function initializeStorage() {
+  if (process.env.DATABASE_URL) {
+    try {
+      const dbStorage = new DatabaseStorage();
+      // Test the connection
+      await dbStorage.getCars();
+      storage = dbStorage;
+      console.log("✅ Connected to database storage");
+    } catch (error) {
+      console.log("❌ Database connection failed, using memory storage:", error);
+      storage = new MemStorage();
+    }
+  } else {
+    console.log("🔧 No DATABASE_URL found, using memory storage");
+    storage = new MemStorage();
+  }
+}
+
+// Initialize storage
+initializeStorage();
+
+export { storage };
