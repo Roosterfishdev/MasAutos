@@ -1,11 +1,23 @@
-import { type User, type InsertUser, type Car, type InsertCar } from "@shared/schema";
+import { type User, type InsertUser, type Car, type InsertCar, type Agency, type InsertAgency } from "@shared/schema";
 import { randomUUID } from "crypto";
+import bcrypt from "bcrypt";
 
 export interface IStorage {
+  // User management
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  validateUserCredentials(email: string, password: string): Promise<User | null>;
+  
+  // Agency management
+  getAgency(id: string): Promise<Agency | undefined>;
+  getAgencyByUserId(userId: string): Promise<Agency | undefined>;
+  createAgency(agency: InsertAgency): Promise<Agency>;
+  updateAgency(id: string, agency: Partial<InsertAgency>): Promise<Agency | undefined>;
+  
+  // Car management
   getCars(): Promise<Car[]>;
+  getCarsByUserId(userId: string): Promise<Car[]>;
   getCar(id: string): Promise<Car | undefined>;
   createCar(car: InsertCar): Promise<Car>;
   updateCar(id: string, car: Partial<InsertCar>): Promise<Car | undefined>;
@@ -15,16 +27,59 @@ export interface IStorage {
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private cars: Map<string, Car>;
+  private agencies: Map<string, Agency>;
 
   constructor() {
     this.users = new Map();
     this.cars = new Map();
-    this.initializeSampleCars();
+    this.agencies = new Map();
+    this.initializeSampleData();
   }
 
-  private initializeSampleCars() {
+  private async initializeSampleData() {
+    // Create sample users
+    const sampleUser: InsertUser = {
+      email: "demo@example.com",
+      password: bcrypt.hashSync("password123", 10),
+      role: "individual",
+      firstName: "Demo",
+      lastName: "User",
+      phone: "555-0123"
+    };
+    await this.createUser(sampleUser);
+
+    const agencyUser: InsertUser = {
+      email: "agency@example.com", 
+      password: bcrypt.hashSync("password123", 10),
+      role: "agency",
+      firstName: "Agency",
+      lastName: "Owner",
+      phone: "555-0456"
+    };
+    const createdAgencyUser = await this.createUser(agencyUser);
+
+    // Create sample agency
+    const sampleAgency: InsertAgency = {
+      userId: createdAgencyUser.id,
+      name: "Premium Motors",
+      address: "123 Car Lot Lane",
+      city: "Los Angeles",
+      state: "CA",
+      zipCode: "90210",
+      contactEmail: "contact@premiummotors.com",
+      contactPhone: "555-MOTORS",
+      website: "https://premiummotors.com",
+      description: "Your trusted source for quality pre-owned vehicles"
+    };
+    await this.createAgency(sampleAgency);
+
+    // Get the first user ID for sample cars
+    const firstUser = Array.from(this.users.values())[0];
+    const userId = firstUser ? firstUser.id : randomUUID();
+
     const sampleCars: InsertCar[] = [
       {
+        userId,
         make: "BMW",
         model: "3 Series",
         year: 2022,
@@ -114,30 +169,87 @@ export class MemStorage implements IStorage {
       }
     ];
 
-    sampleCars.forEach(car => {
-      this.createCar(car);
-    });
+    // Add userId to all sample cars and create them
+    for (const carData of sampleCars) {
+      if (!carData.userId) {
+        carData.userId = userId;
+      }
+      await this.createCar(carData);
+    }
   }
 
+  // User management methods
   async getUser(id: string): Promise<User | undefined> {
     return this.users.get(id);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
+  async getUserByEmail(email: string): Promise<User | undefined> {
     return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+      (user) => user.email === email,
     );
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      createdAt: new Date()
+    };
     this.users.set(id, user);
     return user;
   }
 
+  async validateUserCredentials(email: string, password: string): Promise<User | null> {
+    const user = await this.getUserByEmail(email);
+    if (!user) return null;
+    
+    const isValid = bcrypt.compareSync(password, user.password);
+    return isValid ? user : null;
+  }
+
+  // Agency management methods
+  async getAgency(id: string): Promise<Agency | undefined> {
+    return this.agencies.get(id);
+  }
+
+  async getAgencyByUserId(userId: string): Promise<Agency | undefined> {
+    return Array.from(this.agencies.values()).find(
+      (agency) => agency.userId === userId,
+    );
+  }
+
+  async createAgency(insertAgency: InsertAgency): Promise<Agency> {
+    const id = randomUUID();
+    const agency: Agency = { 
+      ...insertAgency, 
+      id,
+      isTrialActive: true,
+      trialEndsAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
+      createdAt: new Date()
+    };
+    this.agencies.set(id, agency);
+    return agency;
+  }
+
+  async updateAgency(id: string, updateData: Partial<InsertAgency>): Promise<Agency | undefined> {
+    const agency = this.agencies.get(id);
+    if (!agency) return undefined;
+    
+    const updatedAgency = { ...agency, ...updateData };
+    this.agencies.set(id, updatedAgency);
+    return updatedAgency;
+  }
+
+  // Car management methods
   async getCars(): Promise<Car[]> {
     return Array.from(this.cars.values());
+  }
+
+  async getCarsByUserId(userId: string): Promise<Car[]> {
+    return Array.from(this.cars.values()).filter(
+      (car) => car.userId === userId,
+    );
   }
 
   async getCar(id: string): Promise<Car | undefined> {
@@ -150,7 +262,8 @@ export class MemStorage implements IStorage {
       ...insertCar, 
       id,
       status: insertCar.status || "available",
-      features: insertCar.features || []
+      features: insertCar.features || [],
+      createdAt: new Date()
     };
     this.cars.set(id, car);
     return car;

@@ -37,27 +37,33 @@ UI Framework: React with existing stack (not Next.js as originally requested - u
 ## Key Components
 
 ### Data Models
-- **Users**: Basic user authentication system with username/password
-- **Cars**: Comprehensive car listings with make, model, year, price, mileage, transmission, images, status, and features
+- **Users**: Complete authentication system with email/password, roles (individual/agency), personal info
+- **Agencies**: Business profiles for dealers with contact info, trial billing, location details
+- **Cars**: Comprehensive car listings with make, model, year, price, mileage, transmission, images, status, features, and owner association
 
 ### Frontend Components
-- **Layout Components**: Header with navigation, Hero section, Footer
+- **Layout Components**: Header with authentication state, Hero section, Footer
+- **Authentication Pages**: Login, Signup with role selection (individual vs agency), Dashboard
 - **Car Components**: CarCard for displaying individual listings
-- **UI Components**: Complete shadcn/ui component library (buttons, forms, dialogs, etc.)
-- **Pages**: Home page with featured cars, 404 error page
+- **UI Components**: Complete shadcn/ui component library (buttons, forms, dialogs, dropdowns, etc.)
+- **Pages**: Home, Login, Signup, Dashboard, 404 error page
 
 ### Backend Services
+- **Authentication**: Login/signup with bcrypt password hashing, role-based access
 - **Storage Layer**: Abstracted storage interface with in-memory implementation for development
-- **API Routes**: CRUD operations for cars (GET, POST, PATCH, DELETE)
-- **Validation**: Zod schema validation for request/response data
+- **API Routes**: 
+  - Authentication: POST /api/auth/login, /api/auth/signup, GET /api/auth/profile/:userId
+  - Cars: CRUD operations (GET, POST, PATCH, DELETE)
+- **Validation**: Zod schema validation for all request/response data
 
 ## Data Flow
 
-1. **Client Requests**: React components use TanStack Query to fetch data
-2. **API Layer**: Express routes handle HTTP requests with validation
-3. **Storage Layer**: Abstracted storage interface manages data persistence
-4. **Database**: PostgreSQL stores persistent data (schema defined, ready for implementation)
-5. **Response**: JSON data flows back through the same chain
+1. **Authentication**: Users sign up/login through forms with role selection (individual/agency)
+2. **Client Requests**: React components use TanStack Query and fetch for API calls
+3. **API Layer**: Express routes handle HTTP requests with Zod validation and bcrypt authentication
+4. **Storage Layer**: In-memory storage with user sessions managed via localStorage
+5. **Database**: Supabase PostgreSQL (schema ready, using in-memory for development)
+6. **Response**: JSON data flows back with user profiles and agency details
 
 ## External Dependencies
 

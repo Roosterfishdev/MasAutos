@@ -1,9 +1,166 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCarSchema } from "@shared/schema";
+import { insertCarSchema, loginSchema, signupSchema, agencySignupSchema } from "@shared/schema";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Authentication routes
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { email, password } = loginSchema.parse(req.body);
+      const user = await storage.validateUserCredentials(email, password);
+      
+      if (!user) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      // Get agency info if user is an agency
+      let agency = null;
+      if (user.role === "agency") {
+        agency = await storage.getAgencyByUserId(user.id);
+      }
+
+      res.json({ 
+        user: {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          phone: user.phone
+        },
+        agency
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        res.status(400).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Login failed" });
+      }
+    }
+  });
+
+  app.post("/api/auth/signup", async (req, res) => {
+    try {
+      const userData = req.body;
+      
+      // Check if this is an agency signup
+      if (userData.role === "agency") {
+        const { email, password, role, firstName, lastName, phone, agencyName, address, city, state, zipCode, contactEmail, contactPhone, website, description } = agencySignupSchema.parse(userData);
+        
+        // Check if user already exists
+        const existingUser = await storage.getUserByEmail(email);
+        if (existingUser) {
+          return res.status(409).json({ message: "User with this email already exists" });
+        }
+
+        // Hash password and create user
+        const hashedPassword = bcrypt.hashSync(password, 10);
+        const user = await storage.createUser({
+          email,
+          password: hashedPassword,
+          role,
+          firstName,
+          lastName,
+          phone
+        });
+
+        // Create agency profile
+        const agency = await storage.createAgency({
+          userId: user.id,
+          name: agencyName,
+          address,
+          city,
+          state,
+          zipCode,
+          contactEmail: contactEmail || email,
+          contactPhone: contactPhone || phone,
+          website,
+          description
+        });
+
+        res.status(201).json({ 
+          user: {
+            id: user.id,
+            email: user.email,
+            role: user.role,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            phone: user.phone
+          },
+          agency
+        });
+      } else {
+        // Individual user signup
+        const { email, password, role, firstName, lastName, phone } = signupSchema.parse(userData);
+        
+        // Check if user already exists
+        const existingUser = await storage.getUserByEmail(email);
+        if (existingUser) {
+          return res.status(409).json({ message: "User with this email already exists" });
+        }
+
+        // Hash password and create user
+        const hashedPassword = bcrypt.hashSync(password, 10);
+        const user = await storage.createUser({
+          email,
+          password: hashedPassword,
+          role,
+          firstName,
+          lastName,
+          phone
+        });
+
+        res.status(201).json({ 
+          user: {
+            id: user.id,
+            email: user.email,
+            role: user.role,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            phone: user.phone
+          }
+        });
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        res.status(400).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Signup failed" });
+      }
+    }
+  });
+
+  // Get current user profile
+  app.get("/api/auth/profile/:userId", async (req, res) => {
+    try {
+      const user = await storage.getUser(req.params.userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      let agency = null;
+      if (user.role === "agency") {
+        agency = await storage.getAgencyByUserId(user.id);
+      }
+
+      res.json({ 
+        user: {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          phone: user.phone
+        },
+        agency
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
   // Get all cars
   app.get("/api/cars", async (req, res) => {
     try {
