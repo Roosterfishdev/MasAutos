@@ -38,6 +38,7 @@ const resources = {
       "home.searchPlaceholder": "Search by make, model, or keyword...",
       "home.browseAll": "Browse All Cars",
       "home.featuredCars": "Featured Cars",
+      "home.featuredDescription": "Discover our handpicked selection of quality vehicles",
       "home.howItWorks": "How It Works",
       "home.step1": "Search & Filter",
       "home.step1Desc": "Find cars that match your criteria",
@@ -252,7 +253,8 @@ const resources = {
       "home.subtitle": "Explora miles de autos de concesionarios y particulares confiables",
       "home.searchPlaceholder": "Buscar por marca, modelo o palabra clave...",
       "home.browseAll": "Ver Todos los Autos",
-      "home.featuredCars": "Autos Destacados",
+      "home.featuredCars": "Autos Destacados", 
+      "home.featuredDescription": "Descubre nuestra selección de vehículos de calidad",
       "home.howItWorks": "Cómo Funciona",
       "home.step1": "Buscar y Filtrar",
       "home.step1Desc": "Encuentra autos que coincidan con tus criterios",
@@ -443,6 +445,7 @@ i18n
     resources,
     lng: 'es', // Default to Spanish for Costa Rica
     fallbackLng: 'en',
+    debug: true, // Enable debug mode
     interpolation: {
       escapeValue: false
     },

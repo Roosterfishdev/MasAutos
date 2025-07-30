@@ -8,8 +8,10 @@ import { type Car } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
+  const { t } = useTranslation();
   const { data: cars, isLoading, error } = useQuery<Car[]>({
     queryKey: ["/api/cars"],
   });
@@ -24,8 +26,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-2">Featured Cars</h3>
-              <p className="text-gray-600">Discover our handpicked selection of quality vehicles</p>
+              <h3 className="text-3xl font-bold text-gray-900 mb-2">{t('home.featuredCars')}</h3>
+              <p className="text-gray-600">{t('home.featuredDescription')}</p>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-500">Sort by:</span>
