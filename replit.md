@@ -10,6 +10,7 @@ Preferred communication style: Simple, everyday language.
 Colors: FF6107 (orange) for buttons, 0047FF (blue) for details, white background
 Font: Inter
 UI Framework: React with existing stack (not Next.js as originally requested - user confirmed current implementation looks good)
+Target Market: Costa Rica exclusively - forms and location fields customized for Costa Rican geography
 
 ## System Architecture
 
@@ -38,7 +39,7 @@ UI Framework: React with existing stack (not Next.js as originally requested - u
 
 ### Data Models
 - **Users**: Complete authentication system with email/password, roles (individual/agency), personal info
-- **Agencies**: Business profiles for dealers with contact info, trial billing, location details
+- **Agencies**: Business profiles for dealers with Costa Rica location fields (Provincia/Cantón), WhatsApp contact, trial billing
 - **Cars**: Comprehensive car listings with make, model, year, price, mileage, transmission, images, status, features, and owner association
 
 ### Frontend Components

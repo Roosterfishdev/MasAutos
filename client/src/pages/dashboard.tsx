@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin } from "lucide-react";
+import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,11 +20,11 @@ interface UserData {
     name: string;
     logoUrl?: string;
     address?: string;
-    city?: string;
-    state?: string;
-    zipCode?: string;
+    provincia?: string;
+    canton?: string;
     contactEmail?: string;
     contactPhone?: string;
+    whatsapp?: string;
     website?: string;
     description?: string;
     isTrialActive: boolean;
@@ -154,8 +154,8 @@ export default function Dashboard() {
                       <MapPin className="mr-1 h-4 w-4 mt-0.5 flex-shrink-0" />
                       <div>
                         {agency.address}<br />
-                        {agency.city && agency.state && 
-                          `${agency.city}, ${agency.state} ${agency.zipCode || ""}`
+                        {agency.provincia && agency.canton && 
+                          `${agency.canton}, ${agency.provincia}`
                         }
                       </div>
                     </div>
@@ -172,6 +172,20 @@ export default function Dashboard() {
                     <div className="flex items-center text-sm text-gray-600">
                       <Phone className="mr-1 h-4 w-4" />
                       {agency.contactPhone}
+                    </div>
+                  )}
+
+                  {agency.whatsapp && (
+                    <div className="flex items-center text-sm text-gray-600">
+                      <MessageCircle className="mr-1 h-4 w-4" />
+                      <a 
+                        href={`https://wa.me/506${agency.whatsapp.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-green-600 hover:underline"
+                      >
+                        {agency.whatsapp} (WhatsApp)
+                      </a>
                     </div>
                   )}
 

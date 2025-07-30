@@ -20,11 +20,11 @@ export const agencies = pgTable("agencies", {
   name: text("name").notNull(),
   logoUrl: text("logo_url"),
   address: text("address"),
-  city: text("city"),
-  state: text("state"),
-  zipCode: text("zip_code"),
+  provincia: text("provincia"), // Costa Rica province
+  canton: text("canton"), // Costa Rica canton
   contactEmail: text("contact_email"),
   contactPhone: text("contact_phone"),
+  whatsapp: text("whatsapp"), // WhatsApp number for Costa Rica
   website: text("website"),
   description: text("description"),
   isTrialActive: boolean("is_trial_active").default(true),
@@ -81,11 +81,11 @@ export const signupSchema = z.object({
 export const agencySignupSchema = signupSchema.extend({
   agencyName: z.string().min(1),
   address: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zipCode: z.string().optional(),
+  provincia: z.string().optional(), // Costa Rica province
+  canton: z.string().optional(), // Costa Rica canton
   contactEmail: z.string().email().optional(),
   contactPhone: z.string().optional(),
+  whatsapp: z.string().optional(), // WhatsApp number
   website: z.string().url().optional(),
   description: z.string().optional(),
 });

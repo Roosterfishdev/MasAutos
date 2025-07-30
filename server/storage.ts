@@ -61,15 +61,15 @@ export class MemStorage implements IStorage {
     // Create sample agency
     const sampleAgency: InsertAgency = {
       userId: createdAgencyUser.id,
-      name: "Premium Motors",
-      address: "123 Car Lot Lane",
-      city: "Los Angeles",
-      state: "CA",
-      zipCode: "90210",
-      contactEmail: "contact@premiummotors.com",
-      contactPhone: "555-MOTORS",
-      website: "https://premiummotors.com",
-      description: "Your trusted source for quality pre-owned vehicles"
+      name: "Premium Motors CR",
+      address: "200m norte del BCR, Escazú",
+      provincia: "San José",
+      canton: "Escazú",
+      contactEmail: "contact@premiummotors.co.cr",
+      contactPhone: "2289-5678",
+      whatsapp: "8888-9999",
+      website: "https://premiummotors.co.cr",
+      description: "Su fuente confiable para vehículos usados de calidad en Costa Rica"
     };
     await this.createAgency(sampleAgency);
 

@@ -47,7 +47,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Check if this is an agency signup
       if (userData.role === "agency") {
-        const { email, password, role, firstName, lastName, phone, agencyName, address, city, state, zipCode, contactEmail, contactPhone, website, description } = agencySignupSchema.parse(userData);
+        const { email, password, role, firstName, lastName, phone, agencyName, address, provincia, canton, contactEmail, contactPhone, whatsapp, website, description } = agencySignupSchema.parse(userData);
         
         // Check if user already exists
         const existingUser = await storage.getUserByEmail(email);
@@ -71,11 +71,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           userId: user.id,
           name: agencyName,
           address,
-          city,
-          state,
-          zipCode,
+          provincia,
+          canton,
           contactEmail: contactEmail || email,
           contactPhone: contactPhone || phone,
+          whatsapp,
           website,
           description
         });

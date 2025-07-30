@@ -11,14 +11,17 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Car, User, Building } from "lucide-react";
+import { provincias, getCantonesByProvincia } from "@/lib/costa-rica-locations";
 
 
 export default function Signup() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const [userRole, setUserRole] = useState<"individual" | "agency">("individual");
+  const [selectedProvincia, setSelectedProvincia] = useState<string>("");
 
   const form = useForm<AgencySignupData>({
     resolver: zodResolver(userRole === "agency" ? agencySignupSchema : signupSchema),
@@ -31,11 +34,11 @@ export default function Signup() {
       phone: "",
       agencyName: "",
       address: "",
-      city: "",
-      state: "",
-      zipCode: "",
+      provincia: "",
+      canton: "",
       contactEmail: "",
       contactPhone: "",
+      whatsapp: "",
       website: "",
       description: "",
     },
@@ -89,6 +92,13 @@ export default function Signup() {
     const role = value as "individual" | "agency";
     setUserRole(role);
     form.setValue("role", role);
+  };
+
+  const handleProvinciaChange = (provincia: string) => {
+    setSelectedProvincia(provincia);
+    form.setValue("provincia", provincia);
+    // Reset canton when provincia changes
+    form.setValue("canton", "");
   };
 
   return (
@@ -258,17 +268,35 @@ export default function Signup() {
                         )}
                       />
 
+                      <FormField
+                        control={form.control}
+                        name="contactEmail"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Contact Email</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="email"
+                                placeholder="contact@agency.com"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         <FormField
                           control={form.control}
-                          name="contactEmail"
+                          name="contactPhone"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Contact Email (Optional)</FormLabel>
+                              <FormLabel>Phone Number</FormLabel>
                               <FormControl>
                                 <Input
-                                  type="email"
-                                  placeholder="contact@agency.com"
+                                  type="tel"
+                                  placeholder="2234-5678"
                                   {...field}
                                 />
                               </FormControl>
@@ -279,14 +307,14 @@ export default function Signup() {
 
                         <FormField
                           control={form.control}
-                          name="contactPhone"
+                          name="whatsapp"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Contact Phone (Optional)</FormLabel>
+                              <FormLabel>WhatsApp</FormLabel>
                               <FormControl>
                                 <Input
                                   type="tel"
-                                  placeholder="(555) 123-4567"
+                                  placeholder="8888-9999"
                                   {...field}
                                 />
                               </FormControl>
@@ -301,25 +329,60 @@ export default function Signup() {
                         name="address"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Address (Optional)</FormLabel>
+                            <FormLabel>Address</FormLabel>
                             <FormControl>
-                              <Input placeholder="123 Main Street" {...field} />
+                              <Input placeholder="200m norte del BCR, Escazú" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
 
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                      <FormField
+                        control={form.control}
+                        name="website"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Website (Optional)</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="url"
+                                placeholder="https://agency.co.cr"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         <FormField
                           control={form.control}
-                          name="city"
+                          name="provincia"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>City</FormLabel>
-                              <FormControl>
-                                <Input placeholder="Los Angeles" {...field} />
-                              </FormControl>
+                              <FormLabel>Provincia</FormLabel>
+                              <Select 
+                                onValueChange={(value) => {
+                                  field.onChange(value);
+                                  handleProvinciaChange(value);
+                                }}
+                                value={field.value}
+                              >
+                                <FormControl>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Select provincia" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {provincias.map((provincia) => (
+                                    <SelectItem key={provincia} value={provincia}>
+                                      {provincia}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                               <FormMessage />
                             </FormItem>
                           )}
@@ -327,45 +390,28 @@ export default function Signup() {
 
                         <FormField
                           control={form.control}
-                          name="state"
+                          name="canton"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>State</FormLabel>
-                              <FormControl>
-                                <Input placeholder="CA" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-
-                        <FormField
-                          control={form.control}
-                          name="zipCode"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>ZIP Code</FormLabel>
-                              <FormControl>
-                                <Input placeholder="90210" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-
-                        <FormField
-                          control={form.control}
-                          name="website"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Website</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="url"
-                                  placeholder="https://agency.com"
-                                  {...field}
-                                />
-                              </FormControl>
+                              <FormLabel>Cantón</FormLabel>
+                              <Select 
+                                onValueChange={field.onChange}
+                                value={field.value}
+                                disabled={!selectedProvincia}
+                              >
+                                <FormControl>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Select cantón" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {selectedProvincia && getCantonesByProvincia(selectedProvincia).map((canton) => (
+                                    <SelectItem key={canton} value={canton}>
+                                      {canton}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                               <FormMessage />
                             </FormItem>
                           )}
