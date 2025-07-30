@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Car, Upload, X, DollarSign } from "lucide-react";
 import { carListingSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
+import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -66,6 +67,9 @@ export default function AddCar() {
   const queryClient = useQueryClient();
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
+  const [showAllMakes, setShowAllMakes] = useState(false);
+  
+  const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
 
   const form = useForm<CarListingData>({
     resolver: zodResolver(carListingSchema),
@@ -229,9 +233,52 @@ export default function AddCar() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Make *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Toyota" {...field} />
-                          </FormControl>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select car make" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="max-h-[300px]">
+                              {/* Popular makes in Costa Rica */}
+                              <div className="px-2 py-1.5 text-sm font-semibold text-gray-500">
+                                Popular in Costa Rica
+                              </div>
+                              {popularMakes.map((make) => (
+                                <SelectItem key={make} value={make}>
+                                  {make}
+                                </SelectItem>
+                              ))}
+                              
+                              {/* Separator */}
+                              <div className="my-1 h-px bg-gray-200" />
+                              
+                              {/* Button to show all makes */}
+                              {!showAllMakes && (
+                                <button
+                                  type="button"
+                                  onClick={() => setShowAllMakes(true)}
+                                  className="w-full px-2 py-1.5 text-left text-sm text-blue-600 hover:bg-gray-100"
+                                >
+                                  Show all manufacturers ({otherMakes.length} more)
+                                </button>
+                              )}
+                              
+                              {/* All other makes */}
+                              {showAllMakes && (
+                                <>
+                                  <div className="px-2 py-1.5 text-sm font-semibold text-gray-500">
+                                    All Manufacturers
+                                  </div>
+                                  {otherMakes.map((make) => (
+                                    <SelectItem key={make} value={make}>
+                                      {make}
+                                    </SelectItem>
+                                  ))}
+                                </>
+                              )}
+                            </SelectContent>
+                          </Select>
                           <FormMessage />
                         </FormItem>
                       )}
