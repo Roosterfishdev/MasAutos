@@ -18,6 +18,7 @@ import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
 import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
 import { getFeaturesByCategory } from "@/lib/car-features";
 import { useTranslation } from "react-i18next";
+import Header from "@/components/Header";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
