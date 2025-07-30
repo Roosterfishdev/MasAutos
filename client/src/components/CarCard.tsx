@@ -2,6 +2,7 @@ import { type Car } from "@shared/schema";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "wouter";
 
 interface CarCardProps {
   car: Car;
@@ -21,6 +22,7 @@ function getStatusBadge(features: string[]) {
 
 export default function CarCard({ car }: CarCardProps) {
   const { t } = useTranslation();
+  const [, navigate] = useLocation();
   const statusBadge = getStatusBadge(car.features || []);
   const formattedPrice = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -30,7 +32,10 @@ export default function CarCard({ car }: CarCardProps) {
   }).format(parseFloat(car.price));
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+    <div 
+      className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+      onClick={() => navigate(`/car/${car.id}`)}
+    >
       <img 
         src={car.imageUrl} 
         alt={`${car.year} ${car.make} ${car.model}`}
@@ -70,7 +75,13 @@ export default function CarCard({ car }: CarCardProps) {
             <span className="text-blue-primary font-medium">{car.transmission}</span>
           </div>
         </div>
-        <Button className="w-full mt-4 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+        <Button 
+          className="w-full mt-4 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate(`/car/${car.id}`);
+          }}
+        >
           {t('common.view')} Details
         </Button>
       </div>

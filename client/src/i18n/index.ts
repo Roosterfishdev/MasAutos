@@ -433,7 +433,17 @@ const resources = {
       "success.saved": "Cambios guardados exitosamente",
       "success.deleted": "Eliminado exitosamente",
       "success.created": "Creado exitosamente",
-      "success.updated": "Actualizado exitosamente"
+      "success.updated": "Actualizado exitosamente",
+
+      // Seller Information
+      "seller.info": "Información del Vendedor",
+      "seller.agency": "Agencia",
+      "seller.individual": "Vendedor Individual",
+      "seller.call": "Llamar",
+      "seller.whatsapp": "WhatsApp",
+      "seller.email": "Enviar Email",
+      "seller.safetyTitle": "Consejo de Seguridad",
+      "seller.safetyTip": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera."
     }
   }
 };
