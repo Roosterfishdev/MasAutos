@@ -90,6 +90,11 @@ const resources = {
       "dashboard.manageCars": "Manage Your Cars",
       "dashboard.viewProfile": "View Profile",
       "dashboard.accountSettings": "Account Settings",
+      "dashboard.quickActions": "Quick Actions",
+      "dashboard.quickActionsDesc": "Get started with your agency account",
+      "dashboard.editProfile": "Edit Profile",
+      "dashboard.manageInventory": "Manage Inventory",
+      "dashboard.viewAnalytics": "View Analytics",
       
       // Car Listing Form
       "car.addTitle": "Add New Car Listing",
@@ -306,6 +311,11 @@ const resources = {
       "dashboard.manageCars": "Administrar tus Autos",
       "dashboard.viewProfile": "Ver Perfil",
       "dashboard.accountSettings": "Configuración de Cuenta",
+      "dashboard.quickActions": "Acciones Rápidas",
+      "dashboard.quickActionsDesc": "Comienza con tu cuenta de agencia",
+      "dashboard.editProfile": "Editar Perfil",
+      "dashboard.manageInventory": "Administrar Inventario",
+      "dashboard.viewAnalytics": "Ver Analíticas",
       
       // Car Listing Form
       "car.addTitle": "Agregar Nuevo Anuncio de Auto",

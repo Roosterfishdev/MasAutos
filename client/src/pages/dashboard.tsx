@@ -262,29 +262,42 @@ export default function Dashboard() {
             {/* Quick Actions */}
             <Card>
               <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle>{t('dashboard.quickActions')}</CardTitle>
                 <CardDescription>
-                  Get started with your {isAgency ? "agency" : "selling"} account
+                  {t('dashboard.quickActionsDesc')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Button className="bg-orange-primary text-white hover:bg-orange-600">
+                  <Button 
+                    className="bg-orange-primary text-white hover:bg-orange-600"
+                    onClick={() => navigate("/add-car")}
+                  >
                     <Car className="mr-2 h-4 w-4" />
-                    Add New Car Listing
+                    {t('dashboard.addNewListing')}
                   </Button>
-                  <Button variant="outline">
+                  <Button 
+                    variant="outline"
+                    onClick={() => navigate("/profile/edit")}
+                  >
                     <User className="mr-2 h-4 w-4" />
-                    Edit Profile
+                    {t('dashboard.editProfile')}
                   </Button>
                   {isAgency && (
                     <>
-                      <Button variant="outline">
+                      <Button 
+                        variant="outline"
+                        onClick={() => navigate("/manage-inventory")}
+                      >
                         <Building className="mr-2 h-4 w-4" />
-                        Manage Agency
+                        {t('dashboard.manageInventory')}
                       </Button>
-                      <Button variant="outline">
-                        View Analytics
+                      <Button 
+                        variant="outline"
+                        onClick={() => navigate("/analytics")}
+                      >
+                        <BarChart className="mr-2 h-4 w-4" />
+                        {t('dashboard.viewAnalytics')}
                       </Button>
                     </>
                   )}
