@@ -21,8 +21,8 @@ import { getFeaturesByCategory } from "@/lib/car-features";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
 import ListingSuccess from "@/components/ListingSuccess";
-import { supabase } from "@/lib/supabase";
 import { Progress } from "@/components/ui/progress";
+import { uploadCarImage } from "@/lib/storage";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -109,24 +109,17 @@ export default function AddCar() {
     }
   });
 
-  // Upload images to Supabase Storage
+  // Upload images to Supabase Storage with enhanced error handling
   const uploadImageToSupabase = async (file: File, carId: string, index: number): Promise<string> => {
-    const fileExt = file.name.split('.').pop();
-    const fileName = `${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}_${Date.now()}`;
-    const filePath = `cars/${carId}/${fileName}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from('car-images')
-      .upload(filePath, file, {
-        cacheControl: '3600',
-        upsert: true
-      });
-
-    if (uploadError) {
-      throw new Error(`Failed to upload image ${index + 1}: ${uploadError.message}`);
+    try {
+      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 10 }));
+      const filePath = await uploadCarImage(file, carId);
+      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
+      return filePath;
+    } catch (error) {
+      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: -1 }));
+      throw new Error(`Failed to upload image ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
-
-    return filePath;
   };
 
   const createCarMutation = useMutation({

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getCarImageUrl } from '@/lib/storage';
 
 interface CarImageProps {
   imagePath: string;
@@ -13,38 +13,22 @@ export default function CarImage({ imagePath, alt, className = '' }: CarImagePro
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const getSignedUrl = async () => {
+    const loadImage = async () => {
       try {
         setLoading(true);
         setError(false);
         
-        // If the path is already a full URL (like our current Unsplash URLs), use it directly
-        if (imagePath.startsWith('http')) {
-          setImageUrl(imagePath);
-          setLoading(false);
-          return;
-        }
-        
-        // Generate signed URL for Supabase Storage paths
-        const { data, error } = await supabase.storage
-          .from('car-images')
-          .createSignedUrl(imagePath, 24 * 60 * 60); // 24 hours
-        
-        if (error) {
-          console.error('Error generating signed URL:', error);
-          setError(true);
-        } else if (data?.signedUrl) {
-          setImageUrl(data.signedUrl);
-        }
+        const url = await getCarImageUrl(imagePath);
+        setImageUrl(url);
       } catch (err) {
-        console.error('Error:', err);
+        console.error('Error loading image:', err);
         setError(true);
       } finally {
         setLoading(false);
       }
     };
 
-    getSignedUrl();
+    loadImage();
   }, [imagePath]);
 
   if (loading) {
