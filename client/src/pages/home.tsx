@@ -30,12 +30,12 @@ export default function Home() {
               <p className="text-gray-600">{t('home.featuredDescription')}</p>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-500">Sort by:</span>
+              <span className="text-sm text-gray-500">{t('common.sortBy')}:</span>
               <select className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-primary focus:border-transparent">
-                <option>Price: Low to High</option>
-                <option>Price: High to Low</option>
-                <option>Year: Newest First</option>
-                <option>Mileage: Low to High</option>
+                <option>{t('sort.priceLowToHigh')}</option>
+                <option>{t('sort.priceHighToLow')}</option>
+                <option>{t('sort.yearNewestFirst')}</option>
+                <option>{t('sort.mileageLowToHigh')}</option>
               </select>
             </div>
           </div>
@@ -44,7 +44,7 @@ export default function Home() {
             <Alert className="mb-8">
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
-                Failed to load cars. Please try again later.
+                {t('error.failedToLoadCars')}
               </AlertDescription>
             </Alert>
           )}
@@ -77,7 +77,7 @@ export default function Home() {
               
               <div className="text-center mt-12">
                 <button className="bg-orange-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
-                  Load More Cars
+                  {t('home.loadMoreCars')}
                 </button>
               </div>
             </>

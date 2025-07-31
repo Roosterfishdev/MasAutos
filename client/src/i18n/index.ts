@@ -31,6 +31,7 @@ const resources = {
       "common.view": "View",
       "common.required": "Required",
       "common.optional": "Optional",
+      "common.backToHome": "Back to Home",
       
       // Home Page
       "home.title": "Find Your Perfect Car in Costa Rica",
@@ -108,6 +109,37 @@ const resources = {
       "dashboard.noRecentActivity": "No recent activity",
       "dashboard.activityDescription": "Your listings and inquiries will appear here",
       
+      // Navigation
+      "nav.buy": "Buy",
+      "nav.sell": "Sell", 
+      "nav.finance": "Finance",
+      "nav.about": "About",
+      "nav.profile": "Profile",
+      
+      // Search & Sorting
+      "common.sortBy": "Sort by",
+      "sort.priceLowToHigh": "Price: Low to High",
+      "sort.priceHighToLow": "Price: High to Low", 
+      "sort.yearNewestFirst": "Year: Newest First",
+      "sort.mileageLowToHigh": "Mileage: Low to High",
+      "search.anyMake": "Any Make",
+      "search.anyModel": "Any Model",
+      "search.anyPrice": "Any Price",
+      "search.anyYear": "Any Year",
+      "search.maxPrice": "Max Price",
+      
+      // Car Details
+      "car.viewDetails": "View Details",
+      "car.miles": "mi",
+      "car.notFound": "Car Not Found",
+      "car.notFoundDesc": "The listing you're looking for doesn't exist or has been removed.",
+      
+      // Home Page
+      "home.loadMoreCars": "Load More Cars",
+      
+      // Errors
+      "error.failedToLoadCars": "Failed to load cars. Please try again later.",
+      
       // Car Listing Form
       "car.addTitle": "Add New Car Listing",
       "car.basicInfo": "Basic Information",
@@ -142,7 +174,10 @@ const resources = {
       
       // Car Conditions
       "condition.new": "New",
+      "condition.excellent": "Excellent", 
       "condition.likeNew": "Like New",
+      "condition.good": "Good",
+      "condition.fair": "Fair",
       "condition.used": "Used",
       "condition.damaged": "Damaged",
       
@@ -264,6 +299,7 @@ const resources = {
       "common.view": "Ver",
       "common.required": "Requerido",
       "common.optional": "Opcional",
+      "common.backToHome": "Volver al Inicio",
       
       // Home Page
       "home.title": "Encuentra tu Auto Perfecto en Costa Rica",
@@ -341,6 +377,37 @@ const resources = {
       "dashboard.noRecentActivity": "Sin actividad reciente",
       "dashboard.activityDescription": "Sus anuncios y consultas aparecerán aquí",
       
+      // Navigation
+      "nav.buy": "Comprar",
+      "nav.sell": "Vender",
+      "nav.finance": "Financiamiento", 
+      "nav.about": "Acerca de",
+      "nav.profile": "Perfil",
+      
+      // Search & Sorting
+      "common.sortBy": "Ordenar por",
+      "sort.priceLowToHigh": "Precio: Menor a Mayor",
+      "sort.priceHighToLow": "Precio: Mayor a Menor",
+      "sort.yearNewestFirst": "Año: Más Reciente Primero",
+      "sort.mileageLowToHigh": "Kilometraje: Menor a Mayor",
+      "search.anyMake": "Cualquier Marca",
+      "search.anyModel": "Cualquier Modelo",
+      "search.anyPrice": "Cualquier Precio",
+      "search.anyYear": "Cualquier Año", 
+      "search.maxPrice": "Precio Máximo",
+      
+      // Car Details
+      "car.viewDetails": "Ver Detalles",
+      "car.miles": "km", 
+      "car.notFound": "Vehículo No Encontrado",
+      "car.notFoundDesc": "El anuncio que busca no existe o ha sido eliminado.",
+      
+      // Home Page
+      "home.loadMoreCars": "Cargar Más Autos",
+      
+      // Errors
+      "error.failedToLoadCars": "Error al cargar autos. Inténtelo de nuevo más tarde.",
+      
       // Car Listing Form
       "car.addTitle": "Crear Nuevo Anuncio de Vehículo",
       "car.basicInfo": "Información Básica",
@@ -375,7 +442,10 @@ const resources = {
       
       // Car Conditions
       "condition.new": "Nuevo",
+      "condition.excellent": "Excelente",
       "condition.likeNew": "Como Nuevo",
+      "condition.good": "Bueno",
+      "condition.fair": "Regular",
       "condition.used": "Usado",
       "condition.damaged": "Dañado",
       

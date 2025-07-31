@@ -58,18 +58,18 @@ export default function CarCard({ car }: CarCardProps) {
         </div>
         <div className="space-y-2 text-sm text-gray-600">
           <div className="flex justify-between">
-            <span>Year:</span>
+            <span>{t('car.year')}:</span>
             <span className="text-blue-primary font-medium">{car.year}</span>
           </div>
           <div className="flex justify-between">
-            <span>Mileage:</span>
+            <span>{t('car.mileage')}:</span>
             <span className="text-blue-primary font-medium">
-              {car.mileage.toLocaleString()} mi
+              {car.mileage.toLocaleString()} {t('car.miles')}
             </span>
           </div>
           <div className="flex justify-between">
-            <span>Condition:</span>
-            <span className="text-blue-primary font-medium">{car.condition}</span>
+            <span>{t('car.condition')}:</span>
+            <span className="text-blue-primary font-medium">{t(`condition.${car.condition}`)}</span>
           </div>
         </div>
         <Button 
@@ -79,7 +79,7 @@ export default function CarCard({ car }: CarCardProps) {
             navigate(`/car/${car.id}`);
           }}
         >
-          {t('common.view')} Details
+          {t('car.viewDetails')}
         </Button>
       </div>
     </div>

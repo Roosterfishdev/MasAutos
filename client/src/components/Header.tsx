@@ -43,10 +43,10 @@ export default function Header() {
           <nav className="hidden md:block">
             <div className="flex items-center space-x-8">
               <LanguageSwitcher />
-              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Buy</a>
-              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Sell</a>
-              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Finance</a>
-              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">About</a>
+              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.buy')}</a>
+              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.sell')}</a>
+              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.finance')}</a>
+              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.about')}</a>
               
               {user ? (
                 <DropdownMenu>
@@ -62,7 +62,7 @@ export default function Header() {
                         <span className="cursor-pointer">{t('nav.dashboard')}</span>
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
+                    <DropdownMenuItem>{t('nav.profile')}</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout}>
                       {t('nav.logout')}

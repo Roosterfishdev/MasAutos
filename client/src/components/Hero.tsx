@@ -21,13 +21,13 @@ export default function Hero() {
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Make</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('car.make')}</label>
               <Select>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Any Make" />
+                  <SelectValue placeholder={t('search.anyMake')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Make</SelectItem>
+                  <SelectItem value="any">{t('search.anyMake')}</SelectItem>
                   <SelectItem value="toyota">Toyota</SelectItem>
                   <SelectItem value="honda">Honda</SelectItem>
                   <SelectItem value="ford">Ford</SelectItem>
@@ -40,13 +40,13 @@ export default function Hero() {
               </Select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Model</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('car.model')}</label>
               <Select>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Any Model" />
+                  <SelectValue placeholder={t('search.anyModel')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Model</SelectItem>
+                  <SelectItem value="any">{t('search.anyModel')}</SelectItem>
                   <SelectItem value="camry">Camry</SelectItem>
                   <SelectItem value="civic">Civic</SelectItem>
                   <SelectItem value="f-150">F-150</SelectItem>
@@ -54,13 +54,13 @@ export default function Hero() {
               </Select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Max Price</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('search.maxPrice')}</label>
               <Select>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Any Price" />
+                  <SelectValue placeholder={t('search.anyPrice')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Price</SelectItem>
+                  <SelectItem value="any">{t('search.anyPrice')}</SelectItem>
                   <SelectItem value="15000">$15,000</SelectItem>
                   <SelectItem value="25000">$25,000</SelectItem>
                   <SelectItem value="35000">$35,000</SelectItem>
@@ -69,13 +69,13 @@ export default function Hero() {
               </Select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Year</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('car.year')}</label>
               <Select>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Any Year" />
+                  <SelectValue placeholder={t('search.anyYear')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Year</SelectItem>
+                  <SelectItem value="any">{t('search.anyYear')}</SelectItem>
                   <SelectItem value="2023">2023</SelectItem>
                   <SelectItem value="2022">2022</SelectItem>
                   <SelectItem value="2021">2021</SelectItem>

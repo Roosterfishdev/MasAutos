@@ -117,10 +117,10 @@ export default function CarDetails() {
       <div className="min-h-screen bg-gray-50">
         <Header />
         <div className="max-w-7xl mx-auto px-4 py-8 text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Car Not Found</h1>
-          <p className="text-gray-600 mb-8">The listing you're looking for doesn't exist or has been removed.</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('car.notFound')}</h1>
+          <p className="text-gray-600 mb-8">{t('car.notFoundDesc')}</p>
           <Button onClick={() => navigate("/")} className="bg-orange-primary hover:bg-orange-600">
-            Back to Home
+            {t('common.backToHome')}
           </Button>
         </div>
       </div>
