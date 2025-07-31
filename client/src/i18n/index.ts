@@ -440,7 +440,7 @@ const resources = {
       "car.description": "Descripción",
       "car.type": "Tipo de Vehículo",
       "car.fuelType": "Tipo de Combustible",
-      "car.acceptsTrade": "Acepta Permuta",
+      "car.acceptsTrade": "Recibe",
       "car.acceptsTradeDesc": "Marque si está dispuesto a aceptar otro vehículo como parte de pago",
       "car.features": "Características del Vehículo",
       "car.featuresDesc": "Selecciona todas las características que apliquen a tu vehículo",

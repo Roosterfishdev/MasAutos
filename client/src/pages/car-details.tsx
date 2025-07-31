@@ -269,11 +269,21 @@ export default function CarDetails() {
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-gray-600">{t('car.type')}:</span>
-                    <span className="font-medium text-blue-primary">{t(`type.${carData.vehicleType?.toLowerCase()}`) || carData.vehicleType || t('type.car')}</span>
+                    <span className="font-medium text-blue-primary">
+                      {carData.vehicleType && carData.vehicleType !== 'undefined' 
+                        ? (t(`type.${carData.vehicleType.toLowerCase()}`) || carData.vehicleType)
+                        : t('type.car')
+                      }
+                    </span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-gray-600">{t('car.fuelType')}:</span>
-                    <span className="font-medium text-blue-primary">{t(`fuel.${carData.fuelType?.toLowerCase()}`) || carData.fuelType || t('fuel.gas')}</span>
+                    <span className="font-medium text-blue-primary">
+                      {carData.fuelType && carData.fuelType !== 'undefined'
+                        ? (t(`fuel.${carData.fuelType.toLowerCase()}`) || carData.fuelType)
+                        : t('fuel.gasoline')
+                      }
+                    </span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-gray-600">{t('car.acceptsTrade')}:</span>
