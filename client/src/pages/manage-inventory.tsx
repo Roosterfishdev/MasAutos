@@ -9,18 +9,27 @@ import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import { useTranslation } from "react-i18next";
 
+// Use the Car type from the database schema
 interface Car {
   id: string;
+  userId: string;
+  title: string;
   make: string;
   model: string;
   year: number;
-  price: number;
   mileage: number;
-  transmission: string;
-  status: 'active' | 'sold' | 'pending';
+  condition: string;
+  price: string; // Decimal stored as string
+  currency: string;
+  description?: string;
+  type: string;
+  acceptsTrade: boolean;
+  fuelType: string;
   images: string[];
+  videos: string[];
+  features: string[];
+  status: string; // available, sold, pending
   createdAt: string;
-  userId: string;
 }
 
 export default function ManageInventory() {
@@ -110,9 +119,9 @@ export default function ManageInventory() {
               <div className="flex items-center">
                 <Car className="h-8 w-8 text-green-600" />
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Active</p>
+                  <p className="text-sm font-medium text-gray-600">Available</p>
                   <p className="text-2xl font-bold text-gray-900">
-                    {userCars.filter(car => car.status === 'active').length}
+                    {userCars.filter(car => car.status === 'available').length}
                   </p>
                 </div>
               </div>
@@ -197,20 +206,20 @@ export default function ManageInventory() {
                             {car.year} {car.make} {car.model}
                           </h3>
                           <p className="text-sm text-gray-600">
-                            {car.mileage.toLocaleString()} km • {car.transmission}
+                            {car.mileage.toLocaleString()} km • {car.fuelType}
                           </p>
                           <p className="text-lg font-bold text-orange-primary">
-                            ₡{car.price.toLocaleString()}
+                            {car.currency === 'USD' ? '$' : '₡'}{Number(car.price).toLocaleString()}
                           </p>
                         </div>
                       </div>
                       
                       <div className="flex items-center space-x-3">
                         <Badge 
-                          variant={car.status === 'active' ? 'default' : 
+                          variant={car.status === 'available' ? 'default' : 
                                   car.status === 'pending' ? 'secondary' : 'outline'}
                           className={
-                            car.status === 'active' ? 'bg-green-100 text-green-800' :
+                            car.status === 'available' ? 'bg-green-100 text-green-800' :
                             car.status === 'pending' ? 'bg-blue-100 text-blue-800' :
                             'bg-gray-100 text-gray-800'
                           }
