@@ -18,13 +18,15 @@ import {
   User,
   Building,
   Shield,
-  Clock
+  Clock,
+  Check
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import Header from "@/components/Header";
+import CarImage from "@/components/CarImage";
 import { type Car } from "@shared/schema";
 
 interface UserData {
@@ -59,60 +61,71 @@ export default function CarDetails() {
   const { t } = useTranslation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
-  // Mock car data based on the screenshot
-  const carData: Car = {
-    id: id || "1",
-    title: "2022 BMW X2 M35i - Like New",
-    make: "BMW",
-    model: "X2 M35i",
-    year: 2022,
-    price: "45000",
-    mileage: 22500,
-    transmission: "Automatic",
-    imageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    description: "Excellent condition BMW X2 M35i with all premium features. Well maintained with full service history. Perfect for Costa Rican roads.",
-    features: ["AWD", "Premium Audio", "Navigation", "Leather Seats", "Sunroof", "Backup Camera", "Bluetooth", "Climate Control"],
-    status: "available",
-    userId: "seller-123",
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
-  };
-
-  // Mock seller data
-  const sellerData: UserData = {
-    user: {
-      id: "seller-123",
-      email: "carlos.mendez@email.com",
-      role: "agency",
-      firstName: "Carlos",
-      lastName: "Méndez",
-      phone: "+506 8888-9999"
+  // Fetch real car data from API
+  const { data: carData, isLoading: carLoading, error: carError } = useQuery({
+    queryKey: ['/api/cars', id],
+    queryFn: async () => {
+      const response = await fetch(`/api/cars/${id}`);
+      if (!response.ok) {
+        throw new Error('Car not found');
+      }
+      return response.json();
     },
-    agency: {
-      id: "agency-1",
-      name: "Auto Premium Costa Rica",
-      logoUrl: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
-      address: "Avenida Central 123",
-      provincia: "San José",
-      canton: "San José",
-      contactEmail: "ventas@autopremium.cr",
-      contactPhone: "+506 2222-3333",
-      whatsapp: "+506 8888-9999",
-      website: "www.autopremium.cr",
-      description: "Concesionario especializado en vehículos premium con más de 15 años de experiencia en Costa Rica.",
-      isTrialActive: false,
-      trialEndsAt: ""
-    }
-  };
+    enabled: !!id
+  });
 
-  // Mock images for the carousel
-  const carImages = [
-    "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    "https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    "https://images.unsplash.com/photo-1544829099-b9a0c5303bea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    "https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-  ];
+  // Fetch seller data from API
+  const { data: sellerData, isLoading: sellerLoading } = useQuery({
+    queryKey: ['/api/auth/profile', carData?.userId],
+    queryFn: async () => {
+      const response = await fetch(`/api/auth/profile/${carData.userId}`);
+      if (!response.ok) {
+        throw new Error('Seller not found');
+      }
+      return response.json();
+    },
+    enabled: !!carData?.userId
+  });
+
+  if (carLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Header />
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="animate-pulse">
+            <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+              <div className="lg:col-span-3">
+                <div className="h-96 bg-gray-200 rounded-lg mb-8"></div>
+                <div className="space-y-4">
+                  <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                </div>
+              </div>
+              <div className="lg:col-span-1">
+                <div className="h-64 bg-gray-200 rounded-lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (carError || !carData) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Header />
+        <div className="max-w-7xl mx-auto px-4 py-8 text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Car Not Found</h1>
+          <p className="text-gray-600 mb-8">The listing you're looking for doesn't exist or has been removed.</p>
+          <Button onClick={() => navigate("/")} className="bg-orange-primary hover:bg-orange-600">
+            Back to Home
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   const formatPrice = (price: string) => {
     return new Intl.NumberFormat('en-US', {
@@ -160,15 +173,25 @@ export default function CarDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Main Content - Images and Details */}
           <div className="lg:col-span-3">
+            {/* Title Section */}
+            <div className="mb-6">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                {carData.year} {carData.make} {carData.model}
+              </h1>
+              <p className="text-3xl font-bold text-orange-primary">
+                {formatPrice(carData.price)}
+              </p>
+            </div>
+
             {/* Image Gallery */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
               {/* Thumbnail Images */}
               <div className="md:col-span-1 order-2 md:order-1">
                 <div className="grid grid-cols-4 md:grid-cols-1 gap-2">
-                  {carImages.map((image, index) => (
-                    <img
+                  {(carData.images || []).map((image: string, index: number) => (
+                    <CarImage
                       key={index}
-                      src={image}
+                      imagePath={image}
                       alt={`${carData.make} ${carData.model} view ${index + 1}`}
                       className={`w-full h-20 object-cover rounded-lg cursor-pointer border-2 transition-all ${
                         selectedImageIndex === index 
@@ -184,8 +207,8 @@ export default function CarDetails() {
               {/* Main Image */}
               <div className="md:col-span-3 order-1 md:order-2">
                 <div className="relative">
-                  <img
-                    src={carImages[selectedImageIndex]}
+                  <CarImage
+                    imagePath={carData.images?.[selectedImageIndex] || carData.images?.[0] || ""}
                     alt={`${carData.make} ${carData.model}`}
                     className="w-full h-80 md:h-96 object-cover rounded-xl"
                   />
@@ -201,61 +224,73 @@ export default function CarDetails() {
               </div>
             </div>
 
-            {/* Car Title and Price */}
-            <div className="mb-8">
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                {carData.year} {carData.make} {carData.model}
-              </h1>
-              <div className="text-4xl font-bold text-[#FF6107] mb-4">
-                {formatPrice(carData.price)}
-              </div>
-              <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <Calendar className="mr-1 h-4 w-4" />
-                  {carData.year}
-                </div>
-                <div className="flex items-center">
-                  <Gauge className="mr-1 h-4 w-4" />
-                  {formatMileage(carData.mileage)}
-                </div>
-                <div className="flex items-center">
-                  <Settings className="mr-1 h-4 w-4" />
-                  {carData.transmission}
-                </div>
-              </div>
-            </div>
-
-            {/* Description */}
+            {/* General Information Block */}
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>Descripción</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-700 leading-relaxed">
-                  {carData.description}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Additional Information */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Información Adicional</CardTitle>
+                <CardTitle>General Information</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {additionalSpecs.map((spec, index) => (
-                    <div key={index} className="flex items-center justify-between py-2">
-                      <div className="flex items-center text-gray-600">
-                        <spec.icon className="mr-2 h-4 w-4 text-[#FF6107]" />
-                        <span>{spec.label}</span>
-                      </div>
-                      <span className="text-[#0047FF] font-medium">{spec.value}</span>
-                    </div>
-                  ))}
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Make:</span>
+                    <span className="font-medium text-blue-primary">{carData.make}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Model:</span>
+                    <span className="font-medium text-blue-primary">{carData.model}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Year:</span>
+                    <span className="font-medium text-blue-primary">{carData.year}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Vehicle Type:</span>
+                    <span className="font-medium text-blue-primary">{carData.vehicleType || 'Car'}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Fuel Type:</span>
+                    <span className="font-medium text-blue-primary">{carData.fuelType || 'Gasoline'}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Accept Trades:</span>
+                    <span className="font-medium text-blue-primary">{carData.acceptsTrade ? 'Yes' : 'No'}</span>
+                  </div>
                 </div>
               </CardContent>
             </Card>
+
+            {/* Characteristics Section */}
+            {carData.features && carData.features.length > 0 && (
+              <Card className="mb-8">
+                <CardHeader>
+                  <CardTitle>Characteristics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {carData.features.map((feature: string, index: number) => (
+                      <div key={index} className="flex items-center py-1">
+                        <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
+                        <span className="text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Description */}
+            {carData.description && (
+              <Card className="mb-8">
+                <CardHeader>
+                  <CardTitle>Description</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 leading-relaxed">
+                    {carData.description}
+                  </p>
+                </CardContent>
+              </Card>
+            )}
           </div>
 
           {/* Seller Information Sidebar */}
@@ -263,22 +298,18 @@ export default function CarDetails() {
             <div className="sticky top-8 space-y-6">
               {/* Seller Profile Card */}
               <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    {sellerData.user.role === 'agency' ? (
-                      <Building className="mr-2 h-5 w-5 text-[#FF6107]" />
-                    ) : (
-                      <User className="mr-2 h-5 w-5 text-[#FF6107]" />
-                    )}
-                    Información del Vendedor
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {sellerData.agency ? (
+                <CardContent className="space-y-4 pt-6">
+                  {sellerLoading ? (
+                    <div className="animate-pulse space-y-4">
+                      <div className="w-16 h-16 bg-gray-200 rounded-full mx-auto"></div>
+                      <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto"></div>
+                      <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
+                    </div>
+                  ) : sellerData && sellerData.agency ? (
                     <>
                       {/* Agency Info */}
                       <div className="text-center">
-                        {sellerData.agency.logoUrl && (
+                        {sellerData.agency?.logoUrl && (
                           <img
                             src={sellerData.agency.logoUrl}
                             alt={sellerData.agency.name}
@@ -290,10 +321,10 @@ export default function CarDetails() {
                           className="font-semibold text-gray-900 cursor-pointer hover:text-[#FF6107] transition-colors"
                           onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                         >
-                          {sellerData.agency.name}
+                          {sellerData.agency?.name}
                         </h3>
                         <Badge variant="secondary" className="mt-1">
-                          Agencia
+                          Agency
                         </Badge>
                       </div>
 
@@ -301,7 +332,7 @@ export default function CarDetails() {
 
                       {/* Contact Information */}
                       <div className="space-y-3">
-                        {sellerData.agency.contactPhone && (
+                        {sellerData.agency?.contactPhone && (
                           <div className="flex items-center text-sm">
                             <Phone className="mr-2 h-4 w-4 text-[#FF6107]" />
                             <span>{sellerData.agency.contactPhone}</span>
@@ -349,7 +380,7 @@ export default function CarDetails() {
                         </>
                       )}
                     </>
-                  ) : (
+                  ) : sellerData && sellerData.user ? (
                     <>
                       {/* Individual Seller Info */}
                       <div className="text-center">
@@ -360,7 +391,7 @@ export default function CarDetails() {
                           {sellerData.user.firstName} {sellerData.user.lastName}
                         </h3>
                         <Badge variant="outline" className="mt-1">
-                          Vendedor Individual
+                          Individual Seller
                         </Badge>
                       </div>
 
@@ -380,6 +411,10 @@ export default function CarDetails() {
                         </div>
                       </div>
                     </>
+                  ) : (
+                    <div className="text-center text-gray-500">
+                      <p>Seller information not available</p>
+                    </div>
                   )}
 
                   <Separator />
@@ -391,7 +426,7 @@ export default function CarDetails() {
                       Llamar
                     </Button>
                     
-                    {(sellerData.agency?.whatsapp || sellerData.user.phone) && (
+                    {(sellerData?.agency?.whatsapp || sellerData?.user?.phone) && (
                       <Button variant="outline" className="w-full">
                         <MessageCircle className="mr-2 h-4 w-4" />
                         WhatsApp
@@ -403,7 +438,7 @@ export default function CarDetails() {
                       Enviar Email
                     </Button>
 
-                    {sellerData.agency && (
+                    {sellerData?.agency && (
                       <Button 
                         variant="outline" 
                         className="w-full"

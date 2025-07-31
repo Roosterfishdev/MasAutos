@@ -70,6 +70,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get single car by ID
+  app.get("/api/cars/:id", async (req, res) => {
+    try {
+      const car = await storage.getCar(req.params.id);
+      if (!car) {
+        return res.status(404).json({ message: "Car not found" });
+      }
+      res.json(car);
+    } catch (error) {
+      console.error("Error fetching car:", error);
+      res.status(500).json({ message: "Failed to fetch car" });
+    }
+  });
+
   // Get all cars
   app.get("/api/cars", async (req, res) => {
     try {

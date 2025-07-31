@@ -5,9 +5,10 @@ interface CarImageProps {
   imagePath: string;
   alt: string;
   className?: string;
+  onClick?: () => void;
 }
 
-export default function CarImage({ imagePath, alt, className = '' }: CarImageProps) {
+export default function CarImage({ imagePath, alt, className = '', onClick }: CarImageProps) {
   const [imageUrl, setImageUrl] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -52,6 +53,7 @@ export default function CarImage({ imagePath, alt, className = '' }: CarImagePro
       src={imageUrl}
       alt={alt}
       className={className}
+      onClick={onClick}
       onError={() => setError(true)}
     />
   );

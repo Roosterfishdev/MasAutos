@@ -45,7 +45,7 @@ export default function CarCard({ car }: CarCardProps) {
       <div className="p-5">
         <div className="flex justify-between items-start mb-3">
           <h4 className="text-lg font-semibold text-gray-900">
-            {car.make} {car.model}
+            {car.year} {car.make} {car.model}
           </h4>
           {statusBadge && (
             <Badge variant={statusBadge.variant} className="text-xs">
