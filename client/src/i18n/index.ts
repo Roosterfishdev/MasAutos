@@ -237,6 +237,28 @@ const resources = {
       "stats.whyChoose": "Why Choose MasAutos?",
       "stats.description": "Join thousands of satisfied customers who found their perfect car through our platform",
       
+      // Footer section
+      "footer.browse": "Browse",
+      "footer.searchCars": "Search Cars",
+      "footer.advancedSearch": "Advanced Search",
+      "footer.popularMakes": "Popular Makes",
+      "footer.featuredDealers": "Featured Dealers",
+      "footer.sell": "Sell",
+      "footer.sellYourCar": "Sell Your Car",
+      "footer.instantValuation": "Instant Valuation",
+      "footer.sellingTips": "Selling Tips",
+      "footer.dealerPortal": "Dealer Portal",
+      "footer.support": "Support",
+      "footer.helpCenter": "Help Center",
+      "footer.contactUs": "Contact Us",
+      "footer.financing": "Financing",
+      "footer.warranty": "Warranty",
+      "footer.description": "Find your perfect car with confidence. We connect buyers and sellers with quality vehicles and transparent pricing.",
+      "footer.copyright": "© 2024 MasAutos. All rights reserved.",
+      "footer.privacyPolicy": "Privacy Policy",
+      "footer.termsOfService": "Terms of Service",
+      "footer.cookiePolicy": "Cookie Policy",
+      
       // Car Conditions
       "condition.new": "New",
       "condition.excellent": "Excellent", 
@@ -565,6 +587,28 @@ const resources = {
       // Stats section
       "stats.whyChoose": "¿Por qué elegir MasAutos?",
       "stats.description": "Únase a miles de clientes satisfechos que encontraron su auto perfecto a través de nuestra plataforma",
+      
+      // Footer section
+      "footer.browse": "Navegar",
+      "footer.searchCars": "Buscar Autos",
+      "footer.advancedSearch": "Búsqueda Avanzada",
+      "footer.popularMakes": "Marcas Populares",
+      "footer.featuredDealers": "Concesionarios Destacados",
+      "footer.sell": "Vender",
+      "footer.sellYourCar": "Vender tu Auto",
+      "footer.instantValuation": "Valuación Instantánea",
+      "footer.sellingTips": "Consejos de Venta",
+      "footer.dealerPortal": "Portal de Concesionarios",
+      "footer.support": "Soporte",
+      "footer.helpCenter": "Centro de Ayuda",
+      "footer.contactUs": "Contáctanos",
+      "footer.financing": "Financiamiento",
+      "footer.warranty": "Garantía",
+      "footer.description": "Encuentra tu auto perfecto con confianza. Conectamos compradores y vendedores con vehículos de calidad y precios transparentes.",
+      "footer.copyright": "© 2024 MasAutos. Todos los derechos reservados.",
+      "footer.privacyPolicy": "Política de Privacidad",
+      "footer.termsOfService": "Términos de Servicio",
+      "footer.cookiePolicy": "Política de Cookies",
       
       // Car Conditions
       "condition.new": "Nuevo",

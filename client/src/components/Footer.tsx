@@ -1,33 +1,36 @@
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 import masautosLogoWhite from "../assets/masautos-logo-white.png";
 
 export default function Footer() {
+  const { t } = useTranslation();
+  
   const footerSections = [
     {
-      title: "Browse",
+      title: t('footer.browse'),
       links: [
-        "Search Cars",
-        "Advanced Search", 
-        "Popular Makes",
-        "Featured Dealers"
+        t('footer.searchCars'),
+        t('footer.advancedSearch'), 
+        t('footer.popularMakes'),
+        t('footer.featuredDealers')
       ]
     },
     {
-      title: "Sell",
+      title: t('footer.sell'),
       links: [
-        "Sell Your Car",
-        "Instant Valuation",
-        "Selling Tips", 
-        "Dealer Portal"
+        t('footer.sellYourCar'),
+        t('footer.instantValuation'),
+        t('footer.sellingTips'), 
+        t('footer.dealerPortal')
       ]
     },
     {
-      title: "Support",
+      title: t('footer.support'),
       links: [
-        "Help Center",
-        "Contact Us",
-        "Financing",
-        "Warranty"
+        t('footer.helpCenter'),
+        t('footer.contactUs'),
+        t('footer.financing'),
+        t('footer.warranty')
       ]
     }
   ];
@@ -45,7 +48,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-400 mb-4">
-              Find your perfect car with confidence. We connect buyers and sellers with quality vehicles and transparent pricing.
+              {t('footer.description')}
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-orange-primary transition-colors">
@@ -77,11 +80,11 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">© 2024 MasAutos. All rights reserved.</p>
+          <p className="text-gray-400 text-sm">{t('footer.copyright')}</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Cookie Policy</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">{t('footer.privacyPolicy')}</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">{t('footer.termsOfService')}</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">{t('footer.cookiePolicy')}</a>
           </div>
         </div>
       </div>
