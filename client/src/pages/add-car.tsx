@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 import { Car, Upload, X, DollarSign } from "lucide-react";
 import { carListingSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
@@ -68,6 +69,7 @@ const containsSpamOrLinks = (text: string): boolean => {
 export default function AddCar() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
@@ -113,8 +115,10 @@ export default function AddCar() {
       }
 
       // Get current user from Supabase Auth context
-      // For now, using a fallback user ID until full auth integration is complete
-      const userId = "61cca5f5-7d08-43fd-bf8e-38269a0a7112";
+      if (!user) {
+        throw new Error("You must be logged in to create a car listing");
+      }
+      const userId = user.id;
 
       const carData = {
         ...data,

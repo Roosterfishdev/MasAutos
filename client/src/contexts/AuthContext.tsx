@@ -50,20 +50,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Create user profile in our custom table
     if (data.user) {
+      const profileData = {
+        id: data.user.id,
+        email: data.user.email!,
+        role: userData.role,
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        phone: userData.phone,
+        ...(userData.agencyData && { agencyData: userData.agencyData })
+      };
+
       const response = await fetch('/api/auth/profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          id: data.user.id,
-          email: data.user.email,
-          ...userData,
-        }),
+        body: JSON.stringify(profileData),
       })
 
       if (!response.ok) {
-        throw new Error('Failed to create user profile')
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to create user profile');
       }
     }
   }

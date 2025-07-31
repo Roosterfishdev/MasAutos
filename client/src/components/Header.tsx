@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Car, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,44 +9,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useAuth } from "@/contexts/AuthContext";
 import { useTranslation } from "react-i18next";
 
-interface UserData {
-  user: {
-    id: string;
-    email: string;
-    role: string;
-    firstName: string;
-    lastName: string;
-  };
-}
-
 export default function Header() {
-  const [userData, setUserData] = useState<UserData | null>(null);
+  const { user, signOut } = useAuth();
   const { t } = useTranslation();
 
-  useEffect(() => {
-    const checkUser = () => {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        try {
-          setUserData(JSON.parse(storedUser));
-        } catch (error) {
-          localStorage.removeItem("user");
-        }
-      }
-    };
-
-    checkUser();
-    // Listen for storage changes (logout from other tabs)
-    window.addEventListener("storage", checkUser);
-    return () => window.removeEventListener("storage", checkUser);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    setUserData(null);
-    window.location.href = "/";
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
   };
 
   return (
@@ -73,12 +48,12 @@ export default function Header() {
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">Finance</a>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">About</a>
               
-              {userData ? (
+              {user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" className="flex items-center space-x-2">
                       <User className="h-4 w-4" />
-                      <span>{userData.user.firstName}</span>
+                      <span>{user.email}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
