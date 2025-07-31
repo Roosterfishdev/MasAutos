@@ -78,6 +78,9 @@ const resources = {
       "agency.website": "Website",
       "agency.description": "Description",
       "agency.trialInfo": "30-day free trial, then ₡10,000/month",
+      "agency.freeTrial": "Free Trial",
+      "agency.trialEnds": "Trial ends",
+      "agency.billingAfterTrial": "$10/month billing starts after trial",
       
       // Dashboard
       "dashboard.welcome": "Welcome to your dashboard",
@@ -95,6 +98,15 @@ const resources = {
       "dashboard.editProfile": "Edit Profile",
       "dashboard.manageInventory": "Manage Inventory",
       "dashboard.viewAnalytics": "View Analytics",
+      "dashboard.manageAgencyDesc": "Manage your agency and inventory",
+      "dashboard.manageListingsDesc": "Manage your car listings",
+      "dashboard.agencyProfile": "Agency Profile",
+      "dashboard.yourProfile": "Your Profile",
+      "dashboard.inquiries": "Inquiries",
+      "dashboard.thisMonth": "This Month",
+      "dashboard.recentActivity": "Recent Activity",
+      "dashboard.noRecentActivity": "No recent activity",
+      "dashboard.activityDescription": "Your listings and inquiries will appear here",
       
       // Car Listing Form
       "car.addTitle": "Add New Car Listing",
@@ -284,8 +296,8 @@ const resources = {
       "auth.signupSuccess": "¡Cuenta creada exitosamente!",
       "auth.loginError": "Credenciales inválidas",
       "auth.signupError": "Error al crear la cuenta",
-      "auth.alreadyHaveAccount": "¿Ya tienes una cuenta?",
-      "auth.dontHaveAccount": "¿No tienes una cuenta?",
+      "auth.alreadyHaveAccount": "¿Ya tenés una cuenta?",
+      "auth.dontHaveAccount": "¿No tenés una cuenta?",
       
       // Agency Signup
       "agency.title": "Información de la Agencia",
@@ -299,6 +311,9 @@ const resources = {
       "agency.website": "Sitio Web",
       "agency.description": "Descripción",
       "agency.trialInfo": "Prueba gratuita de 30 días, luego ₡10,000/mes",
+      "agency.freeTrial": "Prueba Gratuita",
+      "agency.trialEnds": "Prueba termina",
+      "agency.billingAfterTrial": "Facturación de ₡10,000/mes inicia después de la prueba",
       
       // Dashboard
       "dashboard.welcome": "Bienvenido a tu panel",
@@ -316,6 +331,15 @@ const resources = {
       "dashboard.editProfile": "Editar Perfil",
       "dashboard.manageInventory": "Administrar Inventario",
       "dashboard.viewAnalytics": "Ver Estadísticas",
+      "dashboard.manageAgencyDesc": "Administre su agencia e inventario",
+      "dashboard.manageListingsDesc": "Administre sus anuncios de vehículos",
+      "dashboard.agencyProfile": "Perfil de Agencia",
+      "dashboard.yourProfile": "Su Perfil",
+      "dashboard.inquiries": "Consultas",
+      "dashboard.thisMonth": "Este Mes",
+      "dashboard.recentActivity": "Actividad Reciente",
+      "dashboard.noRecentActivity": "Sin actividad reciente",
+      "dashboard.activityDescription": "Sus anuncios y consultas aparecerán aquí",
       
       // Car Listing Form
       "car.addTitle": "Crear Nuevo Anuncio de Vehículo",

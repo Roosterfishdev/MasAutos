@@ -39,7 +39,7 @@ export default function Dashboard() {
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>{t('common.loading')}</div>;
   }
 
   if (!authUser) {
@@ -61,7 +61,7 @@ export default function Dashboard() {
               {t('dashboard.welcome')}, {user.firstName || user.email?.split('@')[0]}!
             </h1>
             <p className="text-gray-600 mt-2">
-              {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
+              {isAgency ? t('dashboard.manageAgencyDesc') : t('dashboard.manageListingsDesc')}
             </p>
           </div>
           <Button
@@ -80,7 +80,7 @@ export default function Dashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   {isAgency ? <Building className="mr-2 h-5 w-5" /> : <User className="mr-2 h-5 w-5" />}
-                  {isAgency ? "Agency Profile" : "Your Profile"}
+                  {isAgency ? t('dashboard.agencyProfile') : t('dashboard.yourProfile')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -102,7 +102,7 @@ export default function Dashboard() {
                 
                 <div className="flex items-center">
                   <Badge variant={isAgency ? "default" : "secondary"}>
-                    {isAgency ? "Agency" : "Individual Seller"}
+                    {isAgency ? t('auth.agency') : t('auth.individual')}
                   </Badge>
                 </div>
 
@@ -111,7 +111,7 @@ export default function Dashboard() {
                   className="w-full"
                   onClick={handleLogout}
                 >
-                  Logout
+                  {t('nav.logout')}
                 </Button>
               </CardContent>
             </Card>
@@ -124,7 +124,7 @@ export default function Dashboard() {
                     <span>{agency.name}</span>
                     {agency.isTrialActive && (
                       <Badge variant="outline" className="text-blue-primary">
-                        Free Trial
+                        {t('agency.freeTrial')}
                       </Badge>
                     )}
                   </CardTitle>
@@ -137,10 +137,10 @@ export default function Dashboard() {
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
                       <div className="flex items-center text-sm text-blue-700">
                         <Calendar className="mr-1 h-4 w-4" />
-                        Trial ends: {new Date(agency.trialEndsAt).toLocaleDateString()}
+                        {t('agency.trialEnds')}: {new Date(agency.trialEndsAt).toLocaleDateString()}
                       </div>
                       <p className="text-xs text-blue-600 mt-1">
-                        $10/month billing starts after trial
+                        {t('agency.billingAfterTrial')}
                       </p>
                     </div>
                   )}
@@ -212,7 +212,7 @@ export default function Dashboard() {
                   <div className="flex items-center">
                     <Car className="h-8 w-8 text-orange-primary" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Active Listings</p>
+                      <p className="text-sm font-medium text-gray-600">{t('dashboard.activeCars')}</p>
                       <p className="text-2xl font-bold text-gray-900">{userCars.length}</p>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export default function Dashboard() {
                   <div className="flex items-center">
                     <User className="h-8 w-8 text-blue-primary" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Inquiries</p>
+                      <p className="text-sm font-medium text-gray-600">{t('dashboard.inquiries')}</p>
                       <p className="text-2xl font-bold text-gray-900">0</p>
                     </div>
                   </div>
@@ -236,7 +236,7 @@ export default function Dashboard() {
                   <div className="flex items-center">
                     <Calendar className="h-8 w-8 text-green-600" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">This Month</p>
+                      <p className="text-sm font-medium text-gray-600">{t('dashboard.thisMonth')}</p>
                       <p className="text-2xl font-bold text-gray-900">0</p>
                     </div>
                   </div>
@@ -293,13 +293,13 @@ export default function Dashboard() {
             {/* Recent Activity */}
             <Card>
               <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
+                <CardTitle>{t('dashboard.recentActivity')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-8 text-gray-500">
                   <Car className="mx-auto h-12 w-12 text-gray-300 mb-4" />
-                  <p>No recent activity</p>
-                  <p className="text-sm">Your listings and inquiries will appear here</p>
+                  <p>{t('dashboard.noRecentActivity')}</p>
+                  <p className="text-sm">{t('dashboard.activityDescription')}</p>
                 </div>
               </CardContent>
             </Card>
