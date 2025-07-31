@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
+import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +15,13 @@ export default function Dashboard() {
   const { user: authUser, loading, signOut } = useAuth();
   const [, navigate] = useLocation();
   const { t } = useTranslation();
+
+  // Fetch user's cars count
+  const { data: userCars = [] } = useQuery({
+    queryKey: ['/api/cars', authUser?.id],
+    queryFn: () => fetch(`/api/cars?userId=${authUser?.id}`).then(res => res.json()),
+    enabled: !!authUser,
+  });
 
   useEffect(() => {
     if (!loading && !authUser) {
@@ -205,7 +213,7 @@ export default function Dashboard() {
                     <Car className="h-8 w-8 text-orange-primary" />
                     <div className="ml-4">
                       <p className="text-sm font-medium text-gray-600">Active Listings</p>
-                      <p className="text-2xl font-bold text-gray-900">0</p>
+                      <p className="text-2xl font-bold text-gray-900">{userCars.length}</p>
                     </div>
                   </div>
                 </CardContent>
