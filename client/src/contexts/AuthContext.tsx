@@ -72,6 +72,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to create user profile');
       }
+
+      // User should be automatically set by onAuthStateChange listener
+      // since email confirmation is disabled
     }
   }
 
