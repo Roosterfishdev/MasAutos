@@ -183,6 +183,33 @@ const resources = {
       "car.listingCreated": "Car listing created successfully!",
       "car.listingError": "Failed to create listing",
       
+      // Multi-step form
+      "steps.basicInfoDesc": "Make, model, year, and pricing",
+      "steps.vehicleDetails": "Vehicle Details", 
+      "steps.vehicleDetailsDesc": "Description and features",
+      "steps.uploadImagesDesc": "Add photos of your vehicle",
+      "steps.reviewPublish": "Review & Publish",
+      "steps.reviewPublishDesc": "Final review before publishing",
+      
+      // Form validation
+      "validation.completeRequired": "Please complete required fields",
+      "validation.fillRequired": "Fill in all required information before proceeding",
+      "validation.invalidDescription": "Invalid Description", 
+      "validation.descriptionSpam": "Description cannot contain links, spam, or inappropriate content",
+      "validation.imagesRequired": "Images Required",
+      "validation.uploadOneImage": "Please upload at least one image of your car",
+      
+      // Contact & Seller
+      "seller.agency": "Agency",
+      "seller.individual": "Individual Seller", 
+      "seller.infoNotAvailable": "Seller information not available",
+      "contact.call": "Call",
+      "contact.whatsapp": "WhatsApp",
+      "contact.sendEmail": "Send Email",
+      "contact.viewAgency": "View Agency",
+      "safety.title": "Safety Tip",
+      "safety.message": "Always verify the seller's identity and the vehicle before making any financial transaction",
+      
       // Car Conditions
       "condition.new": "New",
       "condition.excellent": "Excellent", 
@@ -457,6 +484,33 @@ const resources = {
       "car.createListing": "Crear Anuncio",
       "car.listingCreated": "¡Anuncio de auto creado exitosamente!",
       "car.listingError": "Error al crear el anuncio",
+      
+      // Multi-step form
+      "steps.basicInfoDesc": "Marca, modelo, año y precio",
+      "steps.vehicleDetails": "Detalles del Vehículo",
+      "steps.vehicleDetailsDesc": "Descripción y características",
+      "steps.uploadImagesDesc": "Agregue fotos de su vehículo",
+      "steps.reviewPublish": "Revisar y Publicar",
+      "steps.reviewPublishDesc": "Revisión final antes de publicar",
+      
+      // Form validation
+      "validation.completeRequired": "Por favor complete los campos requeridos",
+      "validation.fillRequired": "Complete toda la información requerida antes de continuar",
+      "validation.invalidDescription": "Descripción Inválida",
+      "validation.descriptionSpam": "La descripción no puede contener enlaces, spam o contenido inapropiado", 
+      "validation.imagesRequired": "Imágenes Requeridas",
+      "validation.uploadOneImage": "Por favor suba al menos una imagen de su auto",
+      
+      // Contact & Seller
+      "seller.agency": "Agencia",
+      "seller.individual": "Vendedor Individual",
+      "seller.infoNotAvailable": "Información del vendedor no disponible",
+      "contact.call": "Llamar",
+      "contact.whatsapp": "WhatsApp", 
+      "contact.sendEmail": "Enviar Email",
+      "contact.viewAgency": "Ver Agencia",
+      "safety.title": "Consejo de Seguridad",
+      "safety.message": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera",
       
       // Car Conditions
       "condition.new": "Nuevo",

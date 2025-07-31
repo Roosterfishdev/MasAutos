@@ -326,7 +326,7 @@ export default function CarDetails() {
             {carData.description && (
               <Card className="mb-8">
                 <CardHeader>
-                  <CardTitle>Description</CardTitle>
+                  <CardTitle>{t('car.description')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-700 leading-relaxed">
@@ -368,7 +368,7 @@ export default function CarDetails() {
                           {sellerData.agency?.name}
                         </h3>
                         <Badge variant="secondary" className="mt-1">
-                          Agency
+                          {t('seller.agency')}
                         </Badge>
                       </div>
 
@@ -435,7 +435,7 @@ export default function CarDetails() {
                           {sellerData.user.firstName} {sellerData.user.lastName}
                         </h3>
                         <Badge variant="outline" className="mt-1">
-                          Individual Seller
+                          {t('seller.individual')}
                         </Badge>
                       </div>
 
@@ -457,7 +457,7 @@ export default function CarDetails() {
                     </>
                   ) : (
                     <div className="text-center text-gray-500">
-                      <p>Seller information not available</p>
+                      <p>{t('seller.infoNotAvailable')}</p>
                     </div>
                   )}
 
@@ -467,19 +467,19 @@ export default function CarDetails() {
                   <div className="space-y-2">
                     <Button className="w-full bg-[#FF6107] hover:bg-[#E55A06] text-white">
                       <Phone className="mr-2 h-4 w-4" />
-                      Llamar
+                      {t('contact.call')}
                     </Button>
                     
                     {(sellerData?.agency?.whatsapp || sellerData?.user?.phone) && (
                       <Button variant="outline" className="w-full">
                         <MessageCircle className="mr-2 h-4 w-4" />
-                        WhatsApp
+                        {t('contact.whatsapp')}
                       </Button>
                     )}
 
                     <Button variant="outline" className="w-full">
                       <Mail className="mr-2 h-4 w-4" />
-                      Enviar Email
+                      {t('contact.sendEmail')}
                     </Button>
 
                     {sellerData?.agency && (
@@ -489,7 +489,7 @@ export default function CarDetails() {
                         onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                       >
                         <Building className="mr-2 h-4 w-4" />
-                        Ver Agencia
+                        {t('contact.viewAgency')}
                       </Button>
                     )}
                   </div>
@@ -503,10 +503,10 @@ export default function CarDetails() {
                     <Shield className="h-5 w-5 text-amber-600 mt-0.5" />
                     <div>
                       <h4 className="font-medium text-amber-800 mb-1">
-                        Consejo de Seguridad
+                        {t('safety.title')}
                       </h4>
                       <p className="text-sm text-amber-700">
-                        Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera.
+                        {t('safety.message')}
                       </p>
                     </div>
                   </div>

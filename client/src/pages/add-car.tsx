@@ -27,31 +27,31 @@ import type { z } from "zod";
 
 type CarListingData = z.infer<typeof insertCarSchema>;
 
-const carConditions = [
-  { value: "new", label: "New" },
-  { value: "like new", label: "Like New" },
-  { value: "used", label: "Used" },
-  { value: "damaged", label: "Damaged" }
+const getCarConditions = (t: any) => [
+  { value: "new", label: t('condition.new') },
+  { value: "like new", label: t('condition.likenew') },
+  { value: "used", label: t('condition.used') },
+  { value: "damaged", label: t('condition.damaged') }
 ];
 
-const carTypes = [
-  { value: "suv", label: "SUV" },
-  { value: "small suv", label: "Small SUV" },
-  { value: "pickup 4x4", label: "Pickup 4x4" },
-  { value: "pickup 4x2", label: "Pickup 4x2" },
-  { value: "hatchback", label: "Hatchback" },
-  { value: "crossover", label: "Crossover" },
-  { value: "convertible", label: "Convertible" },
-  { value: "sedan", label: "Sedan" },
-  { value: "van", label: "Van" },
-  { value: "coupe", label: "Coupe" }
+const getCarTypes = (t: any) => [
+  { value: "suv", label: t('type.suv') },
+  { value: "small suv", label: t('type.smallsuv') },
+  { value: "pickup 4x4", label: t('type.pickup4x4') },
+  { value: "pickup 4x2", label: t('type.pickup4x2') },
+  { value: "hatchback", label: t('type.hatchback') },
+  { value: "crossover", label: t('type.crossover') },
+  { value: "convertible", label: t('type.convertible') },
+  { value: "sedan", label: t('type.sedan') },
+  { value: "van", label: t('type.van') },
+  { value: "coupe", label: t('type.coupe') }
 ];
 
-const fuelTypes = [
-  { value: "gas", label: "Gasoline" },
-  { value: "diesel", label: "Diesel" },
-  { value: "hybrid", label: "Hybrid" },
-  { value: "electric", label: "Electric" }
+const getFuelTypes = (t: any) => [
+  { value: "gas", label: t('fuel.gas') },
+  { value: "diesel", label: t('fuel.diesel') },
+  { value: "hybrid", label: t('fuel.hybrid') },
+  { value: "electric", label: t('fuel.electric') }
 ];
 
 // Content filter function
@@ -69,11 +69,11 @@ const containsSpamOrLinks = (text: string): boolean => {
   return spamWords.some(word => lowerText.includes(word));
 };
 
-const steps = [
-  { id: 1, title: "Basic Information", description: "Make, model, year, and pricing" },
-  { id: 2, title: "Vehicle Details", description: "Description and features" },
-  { id: 3, title: "Upload Images", description: "Add photos of your vehicle" },
-  { id: 4, title: "Review & Publish", description: "Final review before publishing" }
+const getSteps = (t: any) => [
+  { id: 1, title: t('car.basicInfo'), description: t('steps.basicInfoDesc') },
+  { id: 2, title: t('steps.vehicleDetails'), description: t('steps.vehicleDetailsDesc') },
+  { id: 3, title: t('car.images'), description: t('steps.uploadImagesDesc') },
+  { id: 4, title: t('steps.reviewPublish'), description: t('steps.reviewPublishDesc') }
 ];
 
 export default function AddCar() {
@@ -82,6 +82,12 @@ export default function AddCar() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
+  
+  // Get translated options
+  const carConditions = getCarConditions(t);
+  const carTypes = getCarTypes(t);
+  const fuelTypes = getFuelTypes(t);
+  const steps = getSteps(t);
 
   // Multi-step state
   const [currentStep, setCurrentStep] = useState(1);
@@ -352,8 +358,8 @@ export default function AddCar() {
       }
     } else {
       toast({
-        title: "Please complete required fields",
-        description: "Fill in all required information before proceeding.",
+        title: t('validation.completeRequired'),
+        description: t('validation.fillRequired'),
         variant: "destructive"
       });
     }
@@ -375,8 +381,8 @@ export default function AddCar() {
     // Validate description for spam/links
     if (data.description && containsSpamOrLinks(data.description)) {
       toast({
-        title: "Invalid Description",
-        description: "Description cannot contain links, spam, or inappropriate content.",
+        title: t('validation.invalidDescription'),
+        description: t('validation.descriptionSpam'),
         variant: "destructive"
       });
       return;
@@ -384,8 +390,8 @@ export default function AddCar() {
 
     if (uploadedFiles.length === 0) {
       toast({
-        title: "Images Required",
-        description: "Please upload at least one image of your car.",
+        title: t('validation.imagesRequired'),
+        description: t('validation.uploadOneImage'),
         variant: "destructive"
       });
       return;
