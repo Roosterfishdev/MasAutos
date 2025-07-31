@@ -109,26 +109,33 @@ export default function AddCar() {
     }
   });
 
-  // Simulate image upload for development
+  // Upload image to Supabase Storage with fallback for development
   const uploadImageToSupabase = async (file: File, carId: string, index: number): Promise<string> => {
     setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 10 }));
     
-    // Simulate upload delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 50 }));
-    
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
-    
-    // For development, return a placeholder image URL based on car details
-    const carImages = [
-      'https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
-      'https://images.unsplash.com/photo-1559416523-140ddc3d238c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
-      'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80'
-    ];
-    
-    return carImages[index % carImages.length];
+    try {
+      // Try to upload to Supabase Storage first
+      const result = await uploadCarImage(file, carId);
+      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 50 }));
+      
+      // Simulate realistic upload time
+      await new Promise(resolve => setTimeout(resolve, 800));
+      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
+      
+      return result;
+    } catch (error) {
+      console.log('Supabase upload failed, using local file URL:', error);
+      
+      // Fallback: Convert file to data URL for development
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
+          resolve(reader.result as string);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
   };
 
   const createCarMutation = useMutation({

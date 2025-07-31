@@ -21,23 +21,38 @@ export async function checkBucketAccess() {
 }
 
 export async function uploadCarImage(file: File, carId: string): Promise<string> {
-  // For now, return a placeholder URL since Supabase Storage requires manual bucket setup
-  // In a production environment, the bucket would be created via Supabase dashboard
-  console.log('Would upload file:', file.name, 'for car:', carId);
+  // Check if bucket exists first
+  const bucketExists = await checkBucketAccess();
   
-  // Generate a realistic path that would be used for the uploaded file
+  if (!bucketExists) {
+    console.log('Supabase bucket not available, will use data URL fallback');
+    throw new Error('Storage bucket not available');
+  }
+  
+  // Generate file path
   const fileExt = file.name.split('.').pop()?.toLowerCase();
   const fileName = `${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}_${Date.now()}.${fileExt}`;
   const filePath = `cars/${carId}/${fileName}`;
   
-  // For development, return the path so the system works
-  // The CarImage component will handle the fallback to placeholder images
-  return filePath;
+  // Upload to Supabase Storage
+  const { data, error } = await supabase.storage
+    .from('car-images')
+    .upload(filePath, file, {
+      cacheControl: '3600',
+      upsert: false
+    });
+
+  if (error) {
+    console.error('Error uploading to Supabase:', error);
+    throw error;
+  }
+
+  return data.path;
 }
 
 export async function getCarImageUrl(imagePath: string): Promise<string> {
-  // If the path is already a full URL (like our current Unsplash URLs), use it directly
-  if (imagePath.startsWith('http')) {
+  // If the path is already a full URL (like data URLs or external URLs), use it directly
+  if (imagePath.startsWith('http') || imagePath.startsWith('data:')) {
     return imagePath;
   }
 
@@ -48,7 +63,7 @@ export async function getCarImageUrl(imagePath: string): Promise<string> {
 
   if (error) {
     console.error('Error generating signed URL:', error);
-    // Return a fallback image if URL generation fails
+    // Return a high-quality car placeholder image if URL generation fails
     return 'https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600';
   }
 
