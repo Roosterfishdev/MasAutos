@@ -73,7 +73,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all cars
   app.get("/api/cars", async (req, res) => {
     try {
-      const cars = await storage.getCars();
+      const { userId } = req.query;
+      let cars;
+      
+      if (userId) {
+        // Filter cars by user ID if provided
+        cars = await storage.getCarsByUserId(userId as string);
+      } else {
+        // Get all cars if no user filter
+        cars = await storage.getCars();
+      }
+      
       res.json(cars);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch cars" });

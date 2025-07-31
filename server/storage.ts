@@ -223,7 +223,8 @@ export class MemStorage implements IStorage {
       images: insertCar.images || [],
       videos: insertCar.videos || [],
       features: insertCar.features || [],
-      currency: insertCar.currency || "CRC"
+      currency: insertCar.currency || "CRC",
+      acceptsTrade: insertCar.acceptsTrade ?? false
     };
     this.cars.set(id, car);
     return car;

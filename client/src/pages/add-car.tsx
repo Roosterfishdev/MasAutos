@@ -20,6 +20,7 @@ import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
 import { getFeaturesByCategory } from "@/lib/car-features";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
+import ListingSuccess from "@/components/ListingSuccess";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -76,6 +77,8 @@ export default function AddCar() {
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [showAllMakes, setShowAllMakes] = useState(false);
   const [selectedMake, setSelectedMake] = useState<string>("");
+  const [createdCar, setCreatedCar] = useState<{ id: string; title: string } | null>(null);
+  const [showSuccess, setShowSuccess] = useState(false);
   
   const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
   const availableModels = selectedMake ? getModelsByMake(selectedMake) : [];
@@ -138,12 +141,9 @@ export default function AddCar() {
       });
     },
     onSuccess: (data) => {
-      toast({
-        title: t('success.created'),
-        description: t('car.listingCreated')
-      });
       queryClient.invalidateQueries({ queryKey: ["/api/cars"] });
-      navigate(`/dashboard`);
+      setCreatedCar({ id: data.id, title: data.title });
+      setShowSuccess(true);
     },
     onError: (error: any) => {
       toast({
@@ -729,6 +729,16 @@ export default function AddCar() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Success Dialog */}
+      {createdCar && (
+        <ListingSuccess
+          carId={createdCar.id}
+          carTitle={createdCar.title}
+          isOpen={showSuccess}
+          onClose={() => setShowSuccess(false)}
+        />
+      )}
     </div>
   );
 }

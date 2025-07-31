@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 // Use the Car type from the database schema
 interface Car {
   id: string;
-  userId: string;
+  user_id: string;
   title: string;
   make: string;
   model: string;
@@ -38,12 +38,11 @@ export default function ManageInventory() {
   const { t } = useTranslation();
 
   // Fetch user's cars
-  const { data: cars = [], isLoading, error } = useQuery<Car[]>({
-    queryKey: ['/api/cars'],
+  const { data: userCars = [], isLoading, error } = useQuery<Car[]>({
+    queryKey: ['/api/cars', authUser?.id],
+    queryFn: () => fetch(`/api/cars?userId=${authUser?.id}`).then(res => res.json()),
     enabled: !!authUser,
   });
-
-  const userCars = cars.filter(car => car.userId === authUser?.id);
 
   const handleEditCar = (carId: string) => {
     navigate(`/edit-car/${carId}`);
