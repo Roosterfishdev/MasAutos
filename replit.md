@@ -118,6 +118,14 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 
 ## Recent Changes (July 31, 2025)
 
+### Multi-Step Listing Creation (NEW)
+- **Added**: Complete 4-step listing creation process with progress indicator
+- **Added**: Step navigation with clickable progress circles and completion indicators
+- **Added**: Step validation to ensure required fields are completed before advancing
+- **Added**: Review & Publish step with comprehensive listing summary
+- **Added**: Smooth user experience with back/next navigation and step completion tracking
+- **Status**: Intuitive step-by-step car listing creation replacing single-page form
+
 ### Image Upload System Resolution (COMPLETED)
 - **Fixed**: Critical image display issue - listings now show actual uploaded images instead of placeholder images
 - **Fixed**: "Request entity too large" error by increasing server payload limits to 50MB
