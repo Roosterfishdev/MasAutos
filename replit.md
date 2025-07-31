@@ -195,7 +195,8 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 ### Logo and Branding Update (COMPLETED - July 31, 2025)
 - **Replaced**: "CarMarket" text logo with MasAutos PNG logo throughout application
 - **Updated**: Header, Footer, Login, Signup, and all brand references
-- **Stored**: Logo locally in client/src/assets/masautos-logo.png
+- **Stored**: Logo locally in client/src/assets/masautos-logo.png and masautos-logo-white.png
+- **Design Choice**: Footer uses white logo version for better contrast on dark background
 - **Maintained**: Professional, consistent branding across all pages
 - **Translated**: Brand-related text to reference "MasAutos" instead of "CarMarket"
 - **Status**: Complete rebrand with proper logo integration and translation support

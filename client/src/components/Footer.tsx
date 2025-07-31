@@ -1,5 +1,5 @@
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
-import masautosLogo from "../assets/masautos-logo.png";
+import masautosLogoWhite from "../assets/masautos-logo-white.png";
 
 export default function Footer() {
   const footerSections = [
@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center mb-6">
               <img 
-                src={masautosLogo} 
+                src={masautosLogoWhite} 
                 alt="MasAutos" 
                 className="h-8 w-auto"
               />
