@@ -151,6 +151,10 @@ const resources = {
       "fuel.electric": "Electric",
       "fuel.hybrid": "Hybrid",
       
+      // Transmission Types
+      "transmission.manual": "Manual",
+      "transmission.automatic": "Automatic",
+      
       // Car Listing Form
       "car.addTitle": "Add New Car Listing",
       "car.basicInfo": "Basic Information",
@@ -165,6 +169,16 @@ const resources = {
       "car.description": "Description",
       "car.type": "Vehicle Type",
       "car.fuelType": "Fuel Type",
+      "car.plateNumber": "Plate Number",
+      "car.plateNumberPlaceholder": "Enter vehicle plate number",
+      "car.plateNumberDesc": "Only the last digit will be shown to buyers for privacy",
+      "car.transmission": "Transmission",
+      "car.engineSize": "Engine Size",
+      "car.engineSizePlaceholder": "e.g., 2000cc or 1.6L",
+      "car.exteriorColor": "Exterior Color",
+      "car.exteriorColorPlaceholder": "Enter exterior color",
+      "car.interiorColor": "Interior Color", 
+      "car.interiorColorPlaceholder": "Enter interior color",
       "car.acceptsTrade": "Accepts Trade",
       "car.acceptsTradeDesc": "Check if you're willing to accept another vehicle as part payment",
       "car.features": "Vehicle Features",
@@ -630,6 +644,16 @@ const resources = {
       "car.description": "Descripción",
       "car.type": "Tipo de Vehículo",
       "car.fuelType": "Tipo de Combustible",
+      "car.plateNumber": "Número de Placa",
+      "car.plateNumberPlaceholder": "Ingrese número de placa del vehículo",
+      "car.plateNumberDesc": "Solo se mostrará el último dígito a los compradores por privacidad",
+      "car.transmission": "Transmisión",
+      "car.engineSize": "Tamaño del Motor",
+      "car.engineSizePlaceholder": "ej., 2000cc o 1.6L",
+      "car.exteriorColor": "Color Exterior",
+      "car.exteriorColorPlaceholder": "Ingrese color exterior",
+      "car.interiorColor": "Color Interior",
+      "car.interiorColorPlaceholder": "Ingrese color interior",
       "car.acceptsTrade": "Recibe",
       "car.acceptsTradeDesc": "Marque si está dispuesto a aceptar otro vehículo como parte de pago",
       "car.features": "Características del Vehículo",
@@ -866,6 +890,10 @@ const resources = {
       "fuel.diesel": "Diésel",
       "fuel.electric": "Eléctrico",
       "fuel.hybrid": "Híbrido",
+      
+      // Transmission Types
+      "transmission.manual": "Manual",
+      "transmission.automatic": "Automática",
       
       // Car Features Categories
       "features.safety": "Seguridad",

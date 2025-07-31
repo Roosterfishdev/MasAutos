@@ -54,6 +54,11 @@ const getFuelTypes = (t: any) => [
   { value: "electric", label: t('fuel.electric') }
 ];
 
+const getTransmissionTypes = (t: any) => [
+  { value: "manual", label: t('transmission.manual') },
+  { value: "automatic", label: t('transmission.automatic') }
+];
+
 // Content filter function
 const containsSpamOrLinks = (text: string): boolean => {
   const linkPattern = /(https?:\/\/|www\.|[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi;
@@ -87,6 +92,7 @@ export default function AddCar() {
   const carConditions = getCarConditions(t);
   const carTypes = getCarTypes(t);
   const fuelTypes = getFuelTypes(t);
+  const transmissionTypes = getTransmissionTypes(t);
   const steps = getSteps(t);
 
   // Multi-step state
@@ -121,7 +127,11 @@ export default function AddCar() {
       currency: "USD",
       condition: "used",
       fuelType: "gas",
-
+      plateNumber: "",
+      transmission: "manual",
+      engineSize: "",
+      exteriorColor: "",
+      interiorColor: "",
       description: "",
       type: "sedan",
       acceptsTrade: false,
@@ -707,6 +717,121 @@ export default function AddCar() {
           )}
         />
       </div>
+
+      {/* New Additional Basic Information Fields */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <FormField
+          control={form.control}
+          name="plateNumber"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('car.plateNumber')}</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder={t('car.plateNumberPlaceholder')}
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
+                />
+              </FormControl>
+              <p className="text-xs text-gray-500">{t('car.plateNumberDesc')}</p>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="transmission"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('car.transmission')}</FormLabel>
+              <Select onValueChange={field.onChange} value={field.value || ""}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {transmissionTypes.map((transmission) => (
+                    <SelectItem key={transmission.value} value={transmission.value}>
+                      {transmission.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <FormField
+          control={form.control}
+          name="engineSize"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('car.engineSize')}</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder={t('car.engineSizePlaceholder')}
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="exteriorColor"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('car.exteriorColor')}</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder={t('car.exteriorColorPlaceholder')}
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="interiorColor"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('car.interiorColor')}</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder={t('car.interiorColorPlaceholder')}
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
     </div>
   );
 
@@ -725,7 +850,11 @@ export default function AddCar() {
                 <Textarea 
                   placeholder={t('car.descriptionPlaceholder')}
                   className="min-h-[120px]"
-                  {...field}
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
                 />
               </FormControl>
               <FormMessage />
@@ -865,6 +994,20 @@ export default function AddCar() {
                 {formData.mileage?.toLocaleString()} km • {formData.condition} • {formData.fuelType}
               </p>
               <p className="text-sm text-gray-600">Type: {formData.type}</p>
+              {formData.transmission && (
+                <p className="text-sm text-gray-600">Transmission: {formData.transmission}</p>
+              )}
+              {formData.engineSize && (
+                <p className="text-sm text-gray-600">Engine: {formData.engineSize}</p>
+              )}
+              {formData.plateNumber && (
+                <p className="text-sm text-gray-600">Plate: ***{formData.plateNumber.slice(-1)}</p>
+              )}
+              {(formData.exteriorColor || formData.interiorColor) && (
+                <p className="text-sm text-gray-600">
+                  Colors: {[formData.exteriorColor, formData.interiorColor].filter(Boolean).join(' / ')}
+                </p>
+              )}
             </div>
             
             <div>

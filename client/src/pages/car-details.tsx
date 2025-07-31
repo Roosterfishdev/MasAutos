@@ -299,6 +299,40 @@ export default function CarDetails() {
                     <span className="text-gray-600">{t('car.acceptsTrade')}:</span>
                     <span className="font-medium text-blue-primary">{carData.acceptsTrade ? t('common.yes') : t('common.no')}</span>
                   </div>
+                  {carData.plateNumber && (
+                    <div className="flex justify-between py-2">
+                      <span className="text-gray-600">{t('car.plateNumber')}:</span>
+                      <span className="font-medium text-blue-primary">
+                        {`***${carData.plateNumber.slice(-1)}`}
+                      </span>
+                    </div>
+                  )}
+                  {carData.transmission && (
+                    <div className="flex justify-between py-2">
+                      <span className="text-gray-600">{t('car.transmission')}:</span>
+                      <span className="font-medium text-blue-primary">
+                        {t(`transmission.${carData.transmission.toLowerCase()}`) || carData.transmission}
+                      </span>
+                    </div>
+                  )}
+                  {carData.engineSize && (
+                    <div className="flex justify-between py-2">
+                      <span className="text-gray-600">{t('car.engineSize')}:</span>
+                      <span className="font-medium text-blue-primary">{carData.engineSize}</span>
+                    </div>
+                  )}
+                  {carData.exteriorColor && (
+                    <div className="flex justify-between py-2">
+                      <span className="text-gray-600">{t('car.exteriorColor')}:</span>
+                      <span className="font-medium text-blue-primary">{carData.exteriorColor}</span>
+                    </div>
+                  )}
+                  {carData.interiorColor && (
+                    <div className="flex justify-between py-2">
+                      <span className="text-gray-600">{t('car.interiorColor')}:</span>
+                      <span className="font-medium text-blue-primary">{carData.interiorColor}</span>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>

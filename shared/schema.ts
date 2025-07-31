@@ -46,6 +46,11 @@ export const cars = pgTable("cars", {
   type: text("type").notNull(), // suv, small suv, pickup 4x4, etc.
   acceptsTrade: boolean("accepts_trade").default(false),
   fuelType: text("fuel_type").notNull(), // hybrid, gas, diesel, electric
+  plateNumber: text("plate_number"), // Vehicle plate number
+  transmission: text("transmission"), // manual, automatic
+  engineSize: text("engine_size"), // e.g., "2000cc", "1.6L"
+  exteriorColor: text("exterior_color"), // exterior color
+  interiorColor: text("interior_color"), // interior color
   images: text("images").array().default([]), // Array of image URLs
   videos: text("videos").array().default([]), // Array of video URLs
   features: text("features").array().default([]), // Array of car features
