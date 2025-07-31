@@ -1,5 +1,5 @@
-import { Car } from "lucide-react";
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
+import masautosLogo from "../assets/masautos-logo.png";
 
 export default function Footer() {
   const footerSections = [
@@ -38,8 +38,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-6">
-              <Car className="text-orange-primary h-8 w-8 mr-2" />
-              <h3 className="text-2xl font-bold">CarMarket</h3>
+              <img 
+                src={masautosLogo} 
+                alt="MasAutos" 
+                className="h-8 w-auto"
+              />
             </div>
             <p className="text-gray-400 mb-4">
               Find your perfect car with confidence. We connect buyers and sellers with quality vehicles and transparent pricing.
@@ -74,7 +77,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">© 2024 CarMarket. All rights reserved.</p>
+          <p className="text-gray-400 text-sm">© 2024 MasAutos. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a>
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>

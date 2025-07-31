@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { Car } from "lucide-react";
+import masautosLogo from "../assets/masautos-logo.png";
 import { useTranslation } from "react-i18next";
 
 export default function Login() {
@@ -53,8 +53,11 @@ export default function Login() {
         <div className="text-center">
           <Link href="/">
             <div className="flex items-center justify-center mb-6">
-              <Car className="text-orange-primary h-12 w-12 mr-3" />
-              <h1 className="text-3xl font-bold text-gray-900">CarMarket</h1>
+              <img 
+                src={masautosLogo} 
+                alt="MasAutos" 
+                className="h-12 w-auto cursor-pointer"
+              />
             </div>
           </Link>
           <h2 className="text-2xl font-bold text-gray-900">{t('auth.login')}</h2>

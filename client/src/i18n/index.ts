@@ -233,6 +233,10 @@ const resources = {
       "car.imageRequirements": "PNG, JPG, JPEG up to 2MB each. Maximum 10 images",
       "car.uploadedImages": "Uploaded Images",
       
+      // Stats section
+      "stats.whyChoose": "Why Choose MasAutos?",
+      "stats.description": "Join thousands of satisfied customers who found their perfect car through our platform",
+      
       // Car Conditions
       "condition.new": "New",
       "condition.excellent": "Excellent", 
@@ -557,6 +561,10 @@ const resources = {
       "car.dropImages": "Suelte imágenes aquí o haga clic para cargar",
       "car.imageRequirements": "PNG, JPG, JPEG hasta 2MB cada una. Máximo 10 imágenes",
       "car.uploadedImages": "Imágenes Subidas",
+      
+      // Stats section
+      "stats.whyChoose": "¿Por qué elegir MasAutos?",
+      "stats.description": "Únase a miles de clientes satisfechos que encontraron su auto perfecto a través de nuestra plataforma",
       
       // Car Conditions
       "condition.new": "Nuevo",

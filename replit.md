@@ -1,8 +1,8 @@
-# CarMarket - Full-Stack Car Marketplace Application
+# MasAutos - Full-Stack Car Marketplace Application
 
 ## Overview
 
-CarMarket is a modern full-stack web application for buying and selling cars. Built with React, Express.js, and PostgreSQL, it provides a complete marketplace experience with a responsive design and real-time data management.
+MasAutos is a modern full-stack web application for buying and selling cars. Built with React, Express.js, and PostgreSQL, it provides a complete marketplace experience with a responsive design and real-time data management.
 
 ## User Preferences
 
@@ -191,7 +191,14 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - **Implementation**: Use t('key.name') pattern for all user-facing text
 - **Consistency**: Maintain professional Costa Rican Spanish terminology
 - **Coverage**: Apply translations to titles, labels, placeholders, error messages, and descriptions
-- **Brand Exception**: "CarMarket" brand name remains in English as specified
+
+### Logo and Branding Update (COMPLETED - July 31, 2025)
+- **Replaced**: "CarMarket" text logo with MasAutos PNG logo throughout application
+- **Updated**: Header, Footer, Login, Signup, and all brand references
+- **Stored**: Logo locally in client/src/assets/masautos-logo.png
+- **Maintained**: Professional, consistent branding across all pages
+- **Translated**: Brand-related text to reference "MasAutos" instead of "CarMarket"
+- **Status**: Complete rebrand with proper logo integration and translation support
 
 ### Car Details Page Data Display (COMPLETED - July 31, 2025)
 - **Fixed**: Missing mileage display - now shows formatted numbers with "km" units (e.g., "125,000 km")

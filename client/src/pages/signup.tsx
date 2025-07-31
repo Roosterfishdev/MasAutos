@@ -13,7 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { Car, User, Building } from "lucide-react";
+import { User, Building } from "lucide-react";
+import masautosLogo from "../assets/masautos-logo.png";
 import { provincias, getCantonesByProvincia } from "@/lib/costa-rica-locations";
 import { useTranslation } from "react-i18next";
 
@@ -102,8 +103,11 @@ export default function Signup() {
         <div className="text-center mb-8">
           <Link href="/">
             <div className="flex items-center justify-center mb-6">
-              <Car className="text-orange-primary h-12 w-12 mr-3" />
-              <h1 className="text-3xl font-bold text-gray-900">CarMarket</h1>
+              <img 
+                src={masautosLogo} 
+                alt="MasAutos" 
+                className="h-12 w-auto cursor-pointer"
+              />
             </div>
           </Link>
           <h2 className="text-2xl font-bold text-gray-900">{t('auth.signup')}</h2>

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { Car, Menu, User } from "lucide-react";
+import { Menu, User } from "lucide-react";
+import masautosLogo from "../assets/masautos-logo.png";
 import { Button } from "@/components/ui/button";
 import { 
   DropdownMenu,
@@ -32,10 +33,11 @@ export default function Header() {
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <Link href="/">
-                <h1 className="text-2xl font-bold text-gray-900 flex items-center cursor-pointer">
-                  <Car className="text-orange-primary mr-2 h-8 w-8" />
-                  CarMarket
-                </h1>
+                <img 
+                  src={masautosLogo} 
+                  alt="MasAutos" 
+                  className="h-10 w-auto cursor-pointer"
+                />
               </Link>
             </div>
           </div>
