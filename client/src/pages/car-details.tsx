@@ -2,6 +2,30 @@ import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+
+// Feature translation mapping
+const getFeatureTranslation = (feature: string, t: any) => {
+  const featureMap: { [key: string]: string } = {
+    "Dirección Hidráulica/Electroasistida": t('feature.powerSteering'),
+    "Cierre central": t('feature.centralLocking'),
+    "Frenos ABS": t('feature.abs'),
+    "Bolsa de aire": t('feature.airbags'),
+    "Asientos eléctricos": t('feature.electricSeats'),
+    "Vidrios tintados": t('feature.tintedWindows'),
+    "Vidrios eléctricos": t('feature.electricWindows'),
+    "Aire acondicionado": t('feature.airConditioning'),
+    "Espejos eléctricos": t('feature.electricMirrors'),
+    "Retrovisores auto-retractibles": t('feature.foldingMirrors'),
+    "Luces de Xenón/Bixenón": t('feature.xenonLights'),
+    "Control de radio en el volante": t('feature.steeringControls'),
+    "Apple CarPlay": t('feature.carplay'),
+    "Turbo": t('feature.turbo'),
+    "Caja de cambios dual": t('feature.dualClutch'),
+    "Radio con USB/AUX": t('feature.usbAux')
+  };
+  
+  return featureMap[feature] || feature;
+};
 import { 
   ArrowLeft, 
   MapPin, 
@@ -270,7 +294,7 @@ export default function CarDetails() {
                     {carData.features.map((feature: string, index: number) => (
                       <div key={index} className="flex items-center py-1">
                         <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
-                        <span className="text-gray-700">{t(`features.${feature.toLowerCase().replace(/\s+/g, '')}`) || feature}</span>
+                        <span className="text-gray-700">{getFeatureTranslation(feature, t)}</span>
                       </div>
                     ))}
                   </div>
