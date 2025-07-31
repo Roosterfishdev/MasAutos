@@ -43,8 +43,8 @@ export class MemStorage implements IStorage {
   async initialize() {
     // Create sample individual user
     const individualUser: InsertUser = {
+      id: "sample-user-123",
       email: "user@example.com",
-      password: bcrypt.hashSync("password123", 10),
       role: "individual",
       firstName: "John",
       lastName: "Doe",
@@ -54,8 +54,8 @@ export class MemStorage implements IStorage {
 
     // Create sample agency user
     const agencyUser: InsertUser = {
+      id: "agency-user-456",
       email: "agency@premiummotors.co.cr",
-      password: bcrypt.hashSync("password123", 10),
       role: "agency",
       firstName: "Agency",
       lastName: "Owner",
@@ -133,22 +133,24 @@ export class MemStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<SelectUser> {
-    const id = randomUUID();
+    const id = insertUser.id || randomUUID();
     const user: SelectUser = { 
       ...insertUser, 
       id,
-      createdAt: new Date()
+      createdAt: new Date(),
+      // Ensure all required fields are present with proper types
+      firstName: insertUser.firstName || null,
+      lastName: insertUser.lastName || null,
+      phone: insertUser.phone || null
     };
     this.users.set(id, user);
     return user;
   }
 
   async validateUserCredentials(email: string, password: string): Promise<SelectUser | null> {
-    const user = await this.getUserByEmail(email);
-    if (!user) return null;
-    
-    const isValid = bcrypt.compareSync(password, user.password);
-    return isValid ? user : null;
+    // This method is no longer needed since we use Supabase Auth
+    // Keeping for interface compatibility
+    return null;
   }
 
   // Agency management methods
@@ -165,11 +167,21 @@ export class MemStorage implements IStorage {
   async createAgency(insertAgency: InsertAgency): Promise<SelectAgency> {
     const id = randomUUID();
     const agency: SelectAgency = { 
-      ...insertAgency, 
+      ...insertAgency,
       id,
       isTrialActive: true,
       trialEndsAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
-      createdAt: new Date()
+      createdAt: new Date(),
+      // Ensure all fields have proper null types
+      address: insertAgency.address || null,
+      provincia: insertAgency.provincia || null,
+      canton: insertAgency.canton || null,
+      contactEmail: insertAgency.contactEmail || null,
+      contactPhone: insertAgency.contactPhone || null,
+      whatsapp: insertAgency.whatsapp || null,
+      website: insertAgency.website || null,
+      description: insertAgency.description || null,
+      logoUrl: insertAgency.logoUrl || null
     };
     this.agencies.set(id, agency);
     return agency;
@@ -205,7 +217,13 @@ export class MemStorage implements IStorage {
       ...insertCar, 
       id,
       status: insertCar.status || "available",
-      createdAt: new Date()
+      createdAt: new Date(),
+      // Ensure proper null types
+      description: insertCar.description || null,
+      images: insertCar.images || [],
+      videos: insertCar.videos || [],
+      features: insertCar.features || [],
+      currency: insertCar.currency || "CRC"
     };
     this.cars.set(id, car);
     return car;
@@ -251,11 +269,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async validateUserCredentials(email: string, password: string): Promise<SelectUser | null> {
-    const user = await this.getUserByEmail(email);
-    if (!user) return null;
-    
-    const isValid = await bcrypt.compare(password, user.password);
-    return isValid ? user : null;
+    // This method is no longer used since we use Supabase Auth
+    // Keeping for interface compatibility
+    return null;
   }
 
   // Agencies

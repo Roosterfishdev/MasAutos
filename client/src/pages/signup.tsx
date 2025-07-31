@@ -31,7 +31,7 @@ export default function Signup() {
     defaultValues: {
       email: "",
       password: "",
-      role: "individual",
+      role: userRole, // Use userRole state
       firstName: "",
       lastName: "",
       phone: "",
@@ -51,7 +51,7 @@ export default function Signup() {
     setLoading(true);
     try {
       const userData = {
-        role: data.role,
+        role: userRole, // Use the userRole state instead of data.role
         firstName: data.firstName,
         lastName: data.lastName,
         phone: data.phone,

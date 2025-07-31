@@ -2,8 +2,18 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { User } from '@supabase/supabase-js'
 
+interface ExtendedUser {
+  id: string
+  email: string
+  role: string
+  firstName?: string
+  lastName?: string
+  phone?: string
+  agency?: any // Optional agency data for dealers
+}
+
 interface AuthContextType {
-  user: User | null
+  user: ExtendedUser | null
   signUp: (email: string, password: string, userData: any) => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
@@ -21,20 +31,54 @@ export function useAuth() {
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUser] = useState<ExtendedUser | null>(null)
   const [loading, setLoading] = useState(true)
+
+  const fetchUserProfile = async (supabaseUser: User) => {
+    try {
+      const response = await fetch(`/api/auth/profile/${supabaseUser.id}`)
+      if (response.ok) {
+        const profileData = await response.json()
+        const extendedUser: ExtendedUser = {
+          id: supabaseUser.id,
+          email: supabaseUser.email!,
+          role: profileData.user.role,
+          firstName: profileData.user.firstName,
+          lastName: profileData.user.lastName,
+          phone: profileData.user.phone,
+          ...(profileData.agency && { agency: profileData.agency })
+        }
+        setUser(extendedUser)
+      } else {
+        console.error('Failed to fetch user profile')
+        setUser(null)
+      }
+    } catch (error) {
+      console.error('Error fetching user profile:', error)
+      setUser(null)
+    }
+  }
 
   useEffect(() => {
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+      if (session?.user) {
+        fetchUserProfile(session.user)
+      } else {
+        setUser(null)
+      }
       setLoading(false)
     })
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       console.log('Auth state changed:', event, session?.user?.email)
-      setUser(session?.user ?? null)
+      
+      if (session?.user) {
+        await fetchUserProfile(session.user)
+      } else {
+        setUser(null)
+      }
       setLoading(false)
     })
 
