@@ -13,7 +13,7 @@ import CarDetails from "@/pages/car-details";
 import DealershipPage from "@/pages/dealership";
 import ManageInventory from "@/pages/manage-inventory";
 import Analytics from "@/pages/analytics";
-import EditProfile from "@/pages/edit-profile";
+import ProfileEdit from "@/pages/profile-edit";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -28,7 +28,7 @@ function Router() {
       <Route path="/dealership/:id" component={DealershipPage} />
       <Route path="/manage-inventory" component={ManageInventory} />
       <Route path="/analytics" component={Analytics} />
-      <Route path="/profile/edit" component={EditProfile} />
+      <Route path="/profile/edit" component={ProfileEdit} />
       <Route component={NotFound} />
     </Switch>
   );
