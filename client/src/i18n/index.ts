@@ -315,10 +315,10 @@ const resources = {
       "dashboard.quickActionsDesc": "Comienza con tu cuenta de agencia",
       "dashboard.editProfile": "Editar Perfil",
       "dashboard.manageInventory": "Administrar Inventario",
-      "dashboard.viewAnalytics": "Ver Analíticas",
+      "dashboard.viewAnalytics": "Ver Estadísticas",
       
       // Car Listing Form
-      "car.addTitle": "Agregar Nuevo Anuncio de Auto",
+      "car.addTitle": "Crear Nuevo Anuncio de Vehículo",
       "car.basicInfo": "Información Básica",
       "car.title": "Título del Anuncio",
       "car.make": "Marca",
@@ -332,7 +332,7 @@ const resources = {
       "car.type": "Tipo de Vehículo",
       "car.fuelType": "Tipo de Combustible",
       "car.acceptsTrade": "Acepta Permuta",
-      "car.acceptsTradeDesc": "Marca si estás dispuesto a aceptar otro vehículo como parte del pago",
+      "car.acceptsTradeDesc": "Marque si está dispuesto a aceptar otro vehículo como parte de pago",
       "car.features": "Características del Vehículo",
       "car.featuresDesc": "Selecciona todas las características que apliquen a tu vehículo",
       "car.images": "Imágenes y Videos",
