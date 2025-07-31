@@ -179,7 +179,18 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - **Fixed**: Error messages and loading states throughout the app
 - **Added**: Complete Spanish translations using professional Costa Rican terminology
 - **Added**: Condition status translations (excellent, good, fair, etc.)
+- **Fixed**: Car details page feature translations - features now show "Frenos ABS" instead of "features.frenosabs"
+- **Fixed**: Car details General Information section - all fields now display properly (mileage, condition, vehicle type)
 - **Status**: Translation system now works flawlessly - 100% consistent language switching with no mixed English/Spanish
+
+### Car Details Page Data Display (COMPLETED - July 31, 2025)
+- **Fixed**: Missing mileage display - now shows formatted numbers with "km" units (e.g., "125,000 km")
+- **Fixed**: Missing condition display - shows properly translated conditions (Excelente, Bueno, Como Nuevo, etc.)
+- **Fixed**: Vehicle type error - corrected database field mapping from "vehicleType" to "type"
+- **Fixed**: Feature translation system - comprehensive mapping function for all automotive features
+- **Fixed**: "type.undefined" and similar translation key display issues with proper fallback handling
+- **Added**: Proper space and punctuation handling for multi-word vehicle types and conditions
+- **Status**: All General Information fields display correctly with proper Costa Rican Spanish translations
 
 ### Image Upload System (FIXED)
 - **Fixed**: Car listings now display actual uploaded images instead of placeholder images
