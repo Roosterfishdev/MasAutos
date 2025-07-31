@@ -32,6 +32,8 @@ const resources = {
       "common.required": "Required",
       "common.optional": "Optional",
       "common.backToHome": "Back to Home",
+      "common.yes": "Yes",
+      "common.no": "No",
       
       // Home Page
       "home.title": "Find Your Perfect Car in Costa Rica",
@@ -133,12 +135,21 @@ const resources = {
       "car.miles": "mi",
       "car.notFound": "Car Not Found",
       "car.notFoundDesc": "The listing you're looking for doesn't exist or has been removed.",
+      "car.generalInformation": "General Information",
+      "car.characteristics": "Characteristics",
       
       // Home Page
       "home.loadMoreCars": "Load More Cars",
       
       // Errors
       "error.failedToLoadCars": "Failed to load cars. Please try again later.",
+      
+      // Fuel Types
+      "fuel.gas": "Gas",
+      "fuel.gasoline": "Gasoline",
+      "fuel.diesel": "Diesel",
+      "fuel.electric": "Electric",
+      "fuel.hybrid": "Hybrid",
       
       // Car Listing Form
       "car.addTitle": "Add New Car Listing",
@@ -193,11 +204,7 @@ const resources = {
       "type.van": "Van",
       "type.coupe": "Coupe",
       
-      // Fuel Types
-      "fuel.hybrid": "Hybrid",
-      "fuel.gas": "Gasoline",
-      "fuel.diesel": "Diesel",
-      "fuel.electric": "Electric",
+
       
       // Car Features Categories
       "features.safety": "Safety",
@@ -300,6 +307,8 @@ const resources = {
       "common.required": "Requerido",
       "common.optional": "Opcional",
       "common.backToHome": "Volver al Inicio",
+      "common.yes": "Sí",
+      "common.no": "No",
       
       // Home Page
       "home.title": "Encuentra tu Auto Perfecto en Costa Rica",
@@ -401,12 +410,21 @@ const resources = {
       "car.miles": "km", 
       "car.notFound": "Vehículo No Encontrado",
       "car.notFoundDesc": "El anuncio que busca no existe o ha sido eliminado.",
+      "car.generalInformation": "Información General",
+      "car.characteristics": "Características",
       
       // Home Page
       "home.loadMoreCars": "Cargar Más Autos",
       
       // Errors
       "error.failedToLoadCars": "Error al cargar autos. Inténtelo de nuevo más tarde.",
+      
+      // Fuel Types
+      "fuel.gas": "Gasolina",
+      "fuel.gasoline": "Gasolina",
+      "fuel.diesel": "Diésel",
+      "fuel.electric": "Eléctrico",
+      "fuel.hybrid": "Híbrido",
       
       // Car Listing Form
       "car.addTitle": "Crear Nuevo Anuncio de Vehículo",
@@ -460,12 +478,14 @@ const resources = {
       "type.sedan": "Sedán",
       "type.van": "Van",
       "type.coupe": "Coupé",
+      "type.car": "Auto",
       
       // Fuel Types
-      "fuel.hybrid": "Híbrido",
       "fuel.gas": "Gasolina",
+      "fuel.gasoline": "Gasolina",
       "fuel.diesel": "Diésel",
       "fuel.electric": "Eléctrico",
+      "fuel.hybrid": "Híbrido",
       
       // Car Features Categories
       "features.safety": "Seguridad",

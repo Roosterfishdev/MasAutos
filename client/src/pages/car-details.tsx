@@ -167,7 +167,7 @@ export default function CarDetails() {
           className="mb-6 text-gray-600 hover:text-gray-900"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Volver
+          {t('common.back')}
         </Button>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -227,33 +227,33 @@ export default function CarDetails() {
             {/* General Information Block */}
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>General Information</CardTitle>
+                <CardTitle>{t('car.generalInformation')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Make:</span>
+                    <span className="text-gray-600">{t('car.make')}:</span>
                     <span className="font-medium text-blue-primary">{carData.make}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Model:</span>
+                    <span className="text-gray-600">{t('car.model')}:</span>
                     <span className="font-medium text-blue-primary">{carData.model}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Year:</span>
+                    <span className="text-gray-600">{t('car.year')}:</span>
                     <span className="font-medium text-blue-primary">{carData.year}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Vehicle Type:</span>
-                    <span className="font-medium text-blue-primary">{carData.vehicleType || 'Car'}</span>
+                    <span className="text-gray-600">{t('car.type')}:</span>
+                    <span className="font-medium text-blue-primary">{t(`type.${carData.vehicleType?.toLowerCase()}`) || carData.vehicleType || t('type.car')}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Fuel Type:</span>
-                    <span className="font-medium text-blue-primary">{carData.fuelType || 'Gasoline'}</span>
+                    <span className="text-gray-600">{t('car.fuelType')}:</span>
+                    <span className="font-medium text-blue-primary">{t(`fuel.${carData.fuelType?.toLowerCase()}`) || carData.fuelType || t('fuel.gas')}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-600">Accept Trades:</span>
-                    <span className="font-medium text-blue-primary">{carData.acceptsTrade ? 'Yes' : 'No'}</span>
+                    <span className="text-gray-600">{t('car.acceptsTrade')}:</span>
+                    <span className="font-medium text-blue-primary">{carData.acceptsTrade ? t('common.yes') : t('common.no')}</span>
                   </div>
                 </div>
               </CardContent>
@@ -263,14 +263,14 @@ export default function CarDetails() {
             {carData.features && carData.features.length > 0 && (
               <Card className="mb-8">
                 <CardHeader>
-                  <CardTitle>Characteristics</CardTitle>
+                  <CardTitle>{t('car.characteristics')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {carData.features.map((feature: string, index: number) => (
                       <div key={index} className="flex items-center py-1">
                         <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
-                        <span className="text-gray-700">{feature}</span>
+                        <span className="text-gray-700">{t(`features.${feature.toLowerCase().replace(/\s+/g, '')}`) || feature}</span>
                       </div>
                     ))}
                   </div>
