@@ -349,7 +349,7 @@ export default function CarDetails() {
                       <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto"></div>
                       <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
                     </div>
-                  ) : sellerData && sellerData.agency ? (
+                  ) : sellerData && sellerData.user && sellerData.user.role === 'agency' && sellerData.agency ? (
                     <>
                       {/* Agency Info */}
                       <div className="text-center">
@@ -424,7 +424,7 @@ export default function CarDetails() {
                         </>
                       )}
                     </>
-                  ) : sellerData && sellerData.user ? (
+                  ) : sellerData && sellerData.user && sellerData.user.role === 'individual' ? (
                     <>
                       {/* Individual Seller Info */}
                       <div className="text-center">
