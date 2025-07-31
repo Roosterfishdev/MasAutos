@@ -181,7 +181,17 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - **Added**: Condition status translations (excellent, good, fair, etc.)
 - **Fixed**: Car details page feature translations - features now show "Frenos ABS" instead of "features.frenosabs"
 - **Fixed**: Car details General Information section - all fields now display properly (mileage, condition, vehicle type)
+- **Fixed**: Create listing form completely translated - all titles, labels, placeholders, and descriptions
+- **Fixed**: Multi-step form navigation buttons and validation messages
+- **Fixed**: Image upload section with proper translation coverage
 - **Status**: Translation system now works flawlessly - 100% consistent language switching with no mixed English/Spanish
+
+### Translation Development Guidelines (NEW - July 31, 2025)
+- **Policy**: All new content must use translation keys instead of hardcoded text
+- **Implementation**: Use t('key.name') pattern for all user-facing text
+- **Consistency**: Maintain professional Costa Rican Spanish terminology
+- **Coverage**: Apply translations to titles, labels, placeholders, error messages, and descriptions
+- **Brand Exception**: "CarMarket" brand name remains in English as specified
 
 ### Car Details Page Data Display (COMPLETED - July 31, 2025)
 - **Fixed**: Missing mileage display - now shows formatted numbers with "km" units (e.g., "125,000 km")
