@@ -268,10 +268,20 @@ export default function CarDetails() {
                     <span className="font-medium text-blue-primary">{carData.year}</span>
                   </div>
                   <div className="flex justify-between py-2">
+                    <span className="text-gray-600">{t('car.mileage')}:</span>
+                    <span className="font-medium text-blue-primary">{carData.mileage?.toLocaleString()} {t('car.miles')}</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">{t('car.condition')}:</span>
+                    <span className="font-medium text-blue-primary">
+                      {carData.condition ? t(`condition.${carData.condition.toLowerCase().replace(/\s+/g, '')}`) || carData.condition : '-'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-2">
                     <span className="text-gray-600">{t('car.type')}:</span>
                     <span className="font-medium text-blue-primary">
-                      {carData.vehicleType && carData.vehicleType !== 'undefined' 
-                        ? (t(`type.${carData.vehicleType.toLowerCase()}`) || carData.vehicleType)
+                      {carData.type && carData.type !== 'undefined' 
+                        ? (t(`type.${carData.type.toLowerCase().replace(/\s+/g, '')}`) || carData.type)
                         : t('type.car')
                       }
                     </span>

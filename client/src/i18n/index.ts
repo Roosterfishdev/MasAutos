@@ -186,7 +186,7 @@ const resources = {
       // Car Conditions
       "condition.new": "New",
       "condition.excellent": "Excellent", 
-      "condition.likeNew": "Like New",
+      "condition.likenew": "Like New",
       "condition.good": "Good",
       "condition.fair": "Fair",
       "condition.used": "Used",
@@ -194,7 +194,7 @@ const resources = {
       
       // Vehicle Types
       "type.suv": "SUV",
-      "type.smallSuv": "Small SUV",
+      "type.smallsuv": "Small SUV",
       "type.pickup4x4": "Pickup 4x4",
       "type.pickup4x2": "Pickup 4x2",
       "type.hatchback": "Hatchback",
@@ -461,7 +461,7 @@ const resources = {
       // Car Conditions
       "condition.new": "Nuevo",
       "condition.excellent": "Excelente",
-      "condition.likeNew": "Como Nuevo",
+      "condition.likenew": "Como Nuevo",
       "condition.good": "Bueno",
       "condition.fair": "Regular",
       "condition.used": "Usado",
@@ -469,7 +469,7 @@ const resources = {
       
       // Vehicle Types
       "type.suv": "SUV",
-      "type.smallSuv": "SUV Pequeño",
+      "type.smallsuv": "SUV Pequeño",
       "type.pickup4x4": "Pickup 4x4",
       "type.pickup4x2": "Pickup 4x2",
       "type.hatchback": "Hatchback",
