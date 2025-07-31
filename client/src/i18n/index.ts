@@ -233,6 +233,38 @@ const resources = {
       "car.imageRequirements": "PNG, JPG, JPEG up to 2MB each. Maximum 10 images",
       "car.uploadedImages": "Uploaded Images",
       
+      // Browse sections
+      "browse.byType": "Browse by Vehicle Type",
+      "browse.byTypeDesc": "Find the perfect vehicle type for your needs",
+      "browse.byManufacturer": "Browse by Manufacturer", 
+      "browse.byManufacturerDesc": "Explore vehicles from your favorite brands",
+      "browse.viewAll": "View All",
+      
+      // Blog section
+      "blog.title": "Latest News & Tips",
+      "blog.subtitle": "Stay informed with car buying tips and market insights",
+      "blog.readMore": "Read More",
+      "blog.post1.title": "5 Tips for Buying Your First Car in Costa Rica",
+      "blog.post1.excerpt": "Essential advice for first-time car buyers, from budgeting to inspection tips.",
+      "blog.post2.title": "Electric Vehicle Market Trends in Costa Rica",
+      "blog.post2.excerpt": "Explore the growing electric vehicle market and incentives available in Costa Rica.",
+      "blog.post3.title": "How to Sell Your Car for the Best Price",
+      "blog.post3.excerpt": "Maximize your car's value with these proven selling strategies and preparation tips.",
+      
+      // FAQ section
+      "faq.title": "Frequently Asked Questions",
+      "faq.subtitle": "Get answers to common questions about buying and selling cars",
+      "faq.q1": "How do I list my car for sale?",
+      "faq.a1": "Simply create an account, click 'Sell' and follow our step-by-step listing process. You can upload photos, add details, and set your price.",
+      "faq.q2": "Is it safe to buy cars through MasAutos?",
+      "faq.a2": "Yes, we verify all listings and provide safety tips. Always meet in public places, inspect the vehicle thoroughly, and verify documentation before purchase.",
+      "faq.q3": "What payment methods are accepted?",
+      "faq.a3": "Payment is handled directly between buyer and seller. We recommend bank transfers or cashier's checks for larger transactions.",
+      "faq.q4": "How much does it cost to list a car?",
+      "faq.a4": "Listing your car is completely free for individual sellers. Car agencies have premium plans with additional features.",
+      "faq.q5": "Can I edit my listing after it's published?",
+      "faq.a5": "Yes, you can edit your listing anytime from your dashboard. Update photos, price, description, and other details as needed.",
+      
       // Stats section
       "stats.whyChoose": "Why Choose MasAutos?",
       "stats.description": "Join thousands of satisfied customers who found their perfect car through our platform",
@@ -665,6 +697,38 @@ const resources = {
       "car.dropImages": "Suelte imágenes aquí o haga clic para cargar",
       "car.imageRequirements": "PNG, JPG, JPEG hasta 2MB cada una. Máximo 10 imágenes",
       "car.uploadedImages": "Imágenes Subidas",
+      
+      // Browse sections
+      "browse.byType": "Buscar por Tipo de Vehículo",
+      "browse.byTypeDesc": "Encuentra el tipo de vehículo perfecto para tus necesidades",
+      "browse.byManufacturer": "Buscar por Marca",
+      "browse.byManufacturerDesc": "Explora vehículos de tus marcas favoritas",
+      "browse.viewAll": "Ver Todos",
+      
+      // Blog section
+      "blog.title": "Últimas Noticias y Consejos",
+      "blog.subtitle": "Mantente informado con consejos de compra y perspectivas del mercado",
+      "blog.readMore": "Leer Más",
+      "blog.post1.title": "5 Consejos para Comprar tu Primer Auto en Costa Rica",
+      "blog.post1.excerpt": "Consejos esenciales para compradores primerizos, desde presupuesto hasta inspección.",
+      "blog.post2.title": "Tendencias del Mercado de Vehículos Eléctricos en Costa Rica",
+      "blog.post2.excerpt": "Explora el creciente mercado de vehículos eléctricos e incentivos disponibles en Costa Rica.",
+      "blog.post3.title": "Cómo Vender tu Auto al Mejor Precio",
+      "blog.post3.excerpt": "Maximiza el valor de tu auto con estas estrategias probadas de venta y preparación.",
+      
+      // FAQ section
+      "faq.title": "Preguntas Frecuentes",
+      "faq.subtitle": "Obtén respuestas a preguntas comunes sobre comprar y vender autos",
+      "faq.q1": "¿Cómo publico mi auto en venta?",
+      "faq.a1": "Simplemente crea una cuenta, haz clic en 'Vender' y sigue nuestro proceso paso a paso. Puedes subir fotos, agregar detalles y establecer tu precio.",
+      "faq.q2": "¿Es seguro comprar autos a través de MasAutos?",
+      "faq.a2": "Sí, verificamos todos los anuncios y proporcionamos consejos de seguridad. Siempre reúnete en lugares públicos, inspecciona bien el vehículo y verifica la documentación antes de comprar.",
+      "faq.q3": "¿Qué métodos de pago se aceptan?",
+      "faq.a3": "El pago se maneja directamente entre comprador y vendedor. Recomendamos transferencias bancarias o cheques de caja para transacciones grandes.",
+      "faq.q4": "¿Cuánto cuesta publicar un auto?",
+      "faq.a4": "Publicar tu auto es completamente gratis para vendedores individuales. Las agencias tienen planes premium con funciones adicionales.",
+      "faq.q5": "¿Puedo editar mi anuncio después de publicarlo?",
+      "faq.a5": "Sí, puedes editar tu anuncio en cualquier momento desde tu panel. Actualiza fotos, precio, descripción y otros detalles según necesites.",
       
       // Stats section
       "stats.whyChoose": "¿Por qué elegir MasAutos?",
