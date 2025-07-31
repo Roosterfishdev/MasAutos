@@ -253,6 +253,8 @@ const resources = {
       "auth.signupSuccessDesc": "Welcome to MasAutos! Let's set up your profile.",
       "auth.signupFailed": "Sign Up Failed",
       "auth.tryAgain": "Please try again or contact support if the problem persists.",
+      "auth.checkEmail": "Check Your Email",
+      "auth.checkEmailDesc": "We've sent you a confirmation link. Please check your email and click the link to verify your account.",
 
       // Onboarding section
       "onboarding.welcome": "Welcome to MasAutos!",
@@ -684,6 +686,8 @@ const resources = {
       "auth.signupSuccessDesc": "¡Bienvenido a MasAutos! Configuremos tu perfil.",
       "auth.signupFailed": "Error al Registrarse",
       "auth.tryAgain": "Por favor intenta de nuevo o contacta soporte si el problema persiste.",
+      "auth.checkEmail": "Revisa tu Correo",
+      "auth.checkEmailDesc": "Te hemos enviado un enlace de confirmación. Por favor revisa tu correo y haz clic en el enlace para verificar tu cuenta.",
 
       // Onboarding section
       "onboarding.welcome": "¡Bienvenido a MasAutos!",

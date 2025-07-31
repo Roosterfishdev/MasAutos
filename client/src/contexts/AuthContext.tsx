@@ -79,13 +79,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log('Auth state changed:', event, session?.user?.email)
+      console.log('Auth state changed:', event, session?.user?.email, session?.user?.id)
       
       if (session?.user) {
-        // Small delay to ensure profile creation is complete
-        setTimeout(async () => {
-          await fetchUserProfile(session.user)
-        }, 500)
+        // If this is a new signup, redirect to onboarding after profile fetch attempt
+        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+          try {
+            await fetchUserProfile(session.user)
+          } catch (error) {
+            console.log('Profile fetch failed, user might need onboarding')
+            // If we're not already on the onboarding page, redirect there
+            if (!window.location.pathname.includes('/onboarding') && !window.location.pathname.includes('/dashboard')) {
+              window.location.href = '/onboarding';
+            }
+          }
+        } else {
+          // Small delay to ensure profile creation is complete
+          setTimeout(async () => {
+            await fetchUserProfile(session.user)
+          }, 500)
+        }
       } else {
         setUser(null)
       }

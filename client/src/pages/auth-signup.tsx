@@ -37,21 +37,38 @@ export default function AuthSignup() {
   const onSubmit = async (data: AuthSignupData) => {
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpData, error } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
       });
 
       if (error) throw error;
 
-      toast({
-        title: t('auth.signupSuccess'),
-        description: t('auth.signupSuccessDesc'),
-      });
-      
-      // Navigate to onboarding flow
-      navigate("/onboarding");
+      console.log('Signup response:', signUpData);
+
+      // Check if user was created but needs email confirmation
+      if (signUpData.user && !signUpData.session) {
+        toast({
+          title: t('auth.checkEmail'),
+          description: t('auth.checkEmailDesc'),
+        });
+        return;
+      }
+
+      // If user is immediately authenticated (email confirmation disabled)
+      if (signUpData.user && signUpData.session) {
+        toast({
+          title: t('auth.signupSuccess'),
+          description: t('auth.signupSuccessDesc'),
+        });
+        
+        // Small delay to ensure auth state is updated
+        setTimeout(() => {
+          navigate("/onboarding");
+        }, 1000);
+      }
     } catch (error: any) {
+      console.error('Signup error:', error);
       toast({
         title: t('auth.signupFailed'),
         description: error.message || t('auth.tryAgain'),

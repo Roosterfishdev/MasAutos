@@ -34,6 +34,21 @@ export default function Onboarding() {
     }
   }, [user, navigate]);
 
+  // Handle auth state changes and potential redirects from email confirmation
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.includes('access_token') || hash.includes('type=signup')) {
+        // User came from email confirmation, clean up the URL
+        window.history.replaceState({}, document.title, '/onboarding');
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
