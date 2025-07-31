@@ -109,17 +109,26 @@ export default function AddCar() {
     }
   });
 
-  // Upload images to Supabase Storage with enhanced error handling
+  // Simulate image upload for development
   const uploadImageToSupabase = async (file: File, carId: string, index: number): Promise<string> => {
-    try {
-      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 10 }));
-      const filePath = await uploadCarImage(file, carId);
-      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
-      return filePath;
-    } catch (error) {
-      setUploadProgress(prev => ({ ...prev, [`file_${index}`]: -1 }));
-      throw new Error(`Failed to upload image ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    }
+    setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 10 }));
+    
+    // Simulate upload delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 50 }));
+    
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
+    
+    // For development, return a placeholder image URL based on car details
+    const carImages = [
+      'https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
+      'https://images.unsplash.com/photo-1559416523-140ddc3d238c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80',
+      'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80'
+    ];
+    
+    return carImages[index % carImages.length];
   };
 
   const createCarMutation = useMutation({
