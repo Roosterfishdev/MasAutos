@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
+import CarImage from "@/components/CarImage";
 
 interface CarCardProps {
   car: Car;
@@ -36,14 +37,10 @@ export default function CarCard({ car }: CarCardProps) {
       className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
       onClick={() => navigate(`/car/${car.id}`)}
     >
-      <img 
-        src={car.imageUrl} 
+      <CarImage
+        imagePath={car.images?.[0] || "https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"}
         alt={`${car.year} ${car.make} ${car.model}`}
         className="w-full h-48 object-cover"
-        onError={(e) => {
-          const img = e.target as HTMLImageElement;
-          img.src = "https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600";
-        }}
       />
       <div className="p-5">
         <div className="flex justify-between items-start mb-3">
@@ -71,8 +68,8 @@ export default function CarCard({ car }: CarCardProps) {
             </span>
           </div>
           <div className="flex justify-between">
-            <span>Transmission:</span>
-            <span className="text-blue-primary font-medium">{car.transmission}</span>
+            <span>Condition:</span>
+            <span className="text-blue-primary font-medium">{car.condition}</span>
           </div>
         </div>
         <Button 

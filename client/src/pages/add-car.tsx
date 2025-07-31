@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { Car, Upload, X, DollarSign } from "lucide-react";
+import { Car, Upload, X, DollarSign, Loader2 } from "lucide-react";
 import { carListingSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
@@ -21,6 +21,8 @@ import { getFeaturesByCategory } from "@/lib/car-features";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
 import ListingSuccess from "@/components/ListingSuccess";
+import { supabase } from "@/lib/supabase";
+import { Progress } from "@/components/ui/progress";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof carListingSchema>;
@@ -75,6 +77,7 @@ export default function AddCar() {
   const { t } = useTranslation();
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
+  const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [showAllMakes, setShowAllMakes] = useState(false);
   const [selectedMake, setSelectedMake] = useState<string>("");
   const [createdCar, setCreatedCar] = useState<{ id: string; title: string } | null>(null);
@@ -106,55 +109,88 @@ export default function AddCar() {
     }
   });
 
+  // Upload images to Supabase Storage
+  const uploadImageToSupabase = async (file: File, carId: string, index: number): Promise<string> => {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}_${Date.now()}`;
+    const filePath = `cars/${carId}/${fileName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('car-images')
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: true
+      });
+
+    if (uploadError) {
+      throw new Error(`Failed to upload image ${index + 1}: ${uploadError.message}`);
+    }
+
+    return filePath;
+  };
+
   const createCarMutation = useMutation({
     mutationFn: async (data: CarListingData) => {
-      // For now, use Unsplash placeholder images based on car make/model
-      const imageUrls: string[] = [];
-      
-      // Create realistic car placeholder images
-      const carImageQueries = [
-        `${data.make}+${data.model}+${data.year}`,
-        `${data.make}+car+exterior`,
-        `${data.make}+interior`,
-        `car+dashboard+${data.make}`
-      ];
-      
-      // Use varied car images based on the car type and make
-      const carImages = [
-        `https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80`, // Modern car exterior
-        `https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80`, // Car side view
-        `https://images.unsplash.com/photo-1559416523-140ddc3d238c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80`, // Car interior
-        `https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80`  // Car dashboard
-      ];
-      
-      // Use the number of uploaded files or default to 3 images
-      const numImages = Math.max(uploadedFiles.length, 3);
-      for (let i = 0; i < Math.min(numImages, carImages.length); i++) {
-        imageUrls.push(carImages[i]);
-      }
-
-      // Get current user from Supabase Auth context
       if (!user) {
         throw new Error("You must be logged in to create a car listing");
       }
-      const userId = user.id;
 
+      // First create the car record to get an ID
       const carData = {
         ...data,
-        images: imageUrls,
-        userId
+        images: [], // Start with empty images array
+        userId: user.id
       };
 
-      return await fetch("/api/cars", {
+      const carResponse = await fetch("/api/cars", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(carData)
-      }).then(res => {
-        if (!res.ok) throw new Error('Failed to create car listing');
-        return res.json();
       });
+
+      if (!carResponse.ok) {
+        throw new Error('Failed to create car listing');
+      }
+
+      const createdCar = await carResponse.json();
+      const carId = createdCar.id;
+
+      // Upload images to Supabase Storage
+      const imagePaths: string[] = [];
+      
+      if (uploadedFiles.length > 0) {
+        for (let i = 0; i < uploadedFiles.length; i++) {
+          setUploadProgress(prev => ({ ...prev, [`file_${i}`]: 0 }));
+          
+          try {
+            const filePath = await uploadImageToSupabase(uploadedFiles[i], carId, i);
+            imagePaths.push(filePath);
+            setUploadProgress(prev => ({ ...prev, [`file_${i}`]: 100 }));
+          } catch (error) {
+            setUploadProgress(prev => ({ ...prev, [`file_${i}`]: -1 })); // Error state
+            throw error;
+          }
+        }
+
+        // Update the car with image paths
+        const updateResponse = await fetch(`/api/cars/${carId}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ images: imagePaths })
+        });
+
+        if (!updateResponse.ok) {
+          throw new Error('Failed to update car with images');
+        }
+
+        return await updateResponse.json();
+      }
+
+      return createdCar;
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/cars"] });
@@ -173,10 +209,32 @@ export default function AddCar() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     
-    if (uploadedFiles.length + files.length > 20) {
+    if (uploadedFiles.length + files.length > 10) {
       toast({
         title: "Too many files",
-        description: "You can upload a maximum of 20 images and videos.",
+        description: "You can upload a maximum of 10 images.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Validate file sizes (2MB limit for images)
+    const invalidFiles = files.filter(file => file.size > 2 * 1024 * 1024);
+    if (invalidFiles.length > 0) {
+      toast({
+        title: "File too large",
+        description: "Each image must be under 2MB.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Only allow images
+    const invalidTypes = files.filter(file => !file.type.startsWith('image/'));
+    if (invalidTypes.length > 0) {
+      toast({
+        title: "Invalid file type",
+        description: "Only image files are allowed.",
         variant: "destructive"
       });
       return;
@@ -663,10 +721,10 @@ export default function AddCar() {
                       <div className="mt-4">
                         <label htmlFor="file-upload" className="cursor-pointer">
                           <span className="mt-2 block text-sm font-medium text-gray-900">
-                            Upload images and videos
+                            Upload images
                           </span>
                           <span className="mt-1 block text-sm text-gray-500">
-                            PNG, JPG, MP4 up to 10MB each. Maximum 20 files.
+                            JPG, PNG up to 2MB each. Maximum 10 images.
                           </span>
                         </label>
                         <input
@@ -674,7 +732,7 @@ export default function AddCar() {
                           name="file-upload"
                           type="file"
                           multiple
-                          accept="image/*,video/*"
+                          accept="image/*"
                           className="sr-only"
                           onChange={handleFileUpload}
                         />
@@ -696,20 +754,33 @@ export default function AddCar() {
                       {previewUrls.map((url, index) => (
                         <div key={index} className="relative group">
                           <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
-                            {uploadedFiles[index]?.type.startsWith('video/') ? (
-                              <video 
-                                src={url} 
-                                className="w-full h-full object-cover"
-                                controls
-                              />
-                            ) : (
-                              <img 
-                                src={url} 
-                                alt={`Preview ${index + 1}`}
-                                className="w-full h-full object-cover"
-                              />
-                            )}
+                            <img 
+                              src={url} 
+                              alt={`Preview ${index + 1}`}
+                              className="w-full h-full object-cover"
+                            />
                           </div>
+                          {/* Upload Progress */}
+                          {uploadProgress[`file_${index}`] !== undefined && uploadProgress[`file_${index}`] < 100 && uploadProgress[`file_${index}`] !== -1 && (
+                            <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                              <div className="text-white text-sm">
+                                {uploadProgress[`file_${index}`] === 0 ? (
+                                  <Loader2 className="h-6 w-6 animate-spin" />
+                                ) : (
+                                  <div className="text-center">
+                                    <div className="mb-2">{uploadProgress[`file_${index}`]}%</div>
+                                    <Progress value={uploadProgress[`file_${index}`]} className="w-20" />
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                          {/* Error State */}
+                          {uploadProgress[`file_${index}`] === -1 && (
+                            <div className="absolute inset-0 bg-red-500 bg-opacity-50 flex items-center justify-center">
+                              <div className="text-white text-sm">Failed</div>
+                            </div>
+                          )}
                           <button
                             type="button"
                             onClick={() => removeFile(index)}
@@ -737,7 +808,14 @@ export default function AddCar() {
                     disabled={createCarMutation.isPending}
                     className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
                   >
-                    {createCarMutation.isPending ? "Creating..." : "Create Listing"}
+                    {createCarMutation.isPending ? (
+                      <div className="flex items-center">
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Uploading Images...
+                      </div>
+                    ) : (
+                      "Create Listing"
+                    )}
                   </Button>
                 </div>
               </form>
