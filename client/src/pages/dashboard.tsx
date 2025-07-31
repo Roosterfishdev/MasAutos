@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/AuthContext";
 import Header from "@/components/Header";
 import { useTranslation } from "react-i18next";
 
@@ -34,36 +35,36 @@ interface UserData {
 }
 
 export default function Dashboard() {
-  const [userData, setUserData] = useState<UserData | null>(null);
+  const { user: authUser, loading, signOut } = useAuth();
   const [, navigate] = useLocation();
   const { t } = useTranslation();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (!storedUser) {
-      navigate("/login");
-      return;
-    }
-    
-    try {
-      const parsed = JSON.parse(storedUser);
-      setUserData(parsed);
-    } catch (error) {
+    if (!loading && !authUser) {
       navigate("/login");
     }
-  }, [navigate]);
+  }, [authUser, loading, navigate]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    navigate("/");
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      navigate("/");
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
   };
 
-  if (!userData) {
+  if (loading) {
     return <div>Loading...</div>;
   }
 
-  const { user, agency } = userData;
-  const isAgency = user.role === "agency";
+  if (!authUser) {
+    return null;
+  }
+
+  // For now, use basic user info from Supabase Auth
+  // Later we can fetch full profile data from our API
+  const isAgency = false; // We'll implement role detection later
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -73,7 +74,7 @@ export default function Dashboard() {
         <div className="mb-8 flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
-              {t('dashboard.welcome')}, {user.firstName}!
+              {t('dashboard.welcome')}, {authUser.email?.split('@')[0]}!
             </h1>
             <p className="text-gray-600 mt-2">
               {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
@@ -101,18 +102,12 @@ export default function Dashboard() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="font-medium text-gray-900">
-                    {user.firstName} {user.lastName}
+                    {authUser.email?.split('@')[0]}
                   </p>
                   <div className="flex items-center text-sm text-gray-600 mt-1">
                     <Mail className="mr-1 h-4 w-4" />
-                    {user.email}
+                    {authUser.email}
                   </div>
-                  {user.phone && (
-                    <div className="flex items-center text-sm text-gray-600 mt-1">
-                      <Phone className="mr-1 h-4 w-4" />
-                      {user.phone}
-                    </div>
-                  )}
                 </div>
                 
                 <div className="flex items-center">
@@ -131,8 +126,8 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Agency Details Card */}
-            {isAgency && agency && (
+            {/* Agency Details Card - Hidden for now */}
+            {false && (
               <Card className="mt-6">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
