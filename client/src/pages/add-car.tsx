@@ -189,13 +189,17 @@ export default function AddCar() {
         throw new Error("You must be logged in to create a car listing");
       }
 
-      // Auto-generate title and create car record
+      // Auto-generate title and prepare car data
       const title = `${data.year} ${data.make} ${data.model}`;
       const carData = {
         ...data,
         title,
         images: [], // Start with empty images array
-        userId: user.id
+        userId: user.id,
+        // Ensure numeric fields are properly typed
+        price: parseFloat(data.price || '0'),
+        year: parseInt(data.year?.toString() || '0'),
+        mileage: parseInt(data.mileage?.toString() || '0')
       };
 
       const carResponse = await fetch("/api/cars", {

@@ -126,7 +126,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "User ID is required" });
       }
       
-      const validatedData = carListingSchema.parse(carData);
+      // Convert string price to number for validation
+      const dataToValidate = {
+        ...carData,
+        price: parseFloat(carData.price),
+        year: parseInt(carData.year),
+        mileage: parseInt(carData.mileage)
+      };
+      
+      const validatedData = carListingSchema.parse(dataToValidate);
       
       const car = await storage.createCar({
         ...validatedData,
