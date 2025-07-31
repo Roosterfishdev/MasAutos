@@ -8,31 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import Header from "@/components/Header";
 import { useTranslation } from "react-i18next";
 
-interface UserData {
-  user: {
-    id: string;
-    email: string;
-    role: string;
-    firstName: string;
-    lastName: string;
-    phone?: string;
-  };
-  agency?: {
-    id: string;
-    name: string;
-    logoUrl?: string;
-    address?: string;
-    provincia?: string;
-    canton?: string;
-    contactEmail?: string;
-    contactPhone?: string;
-    whatsapp?: string;
-    website?: string;
-    description?: string;
-    isTrialActive: boolean;
-    trialEndsAt: string;
-  };
-}
+
 
 export default function Dashboard() {
   const { user: authUser, loading, signOut } = useAuth();
@@ -62,9 +38,9 @@ export default function Dashboard() {
     return null;
   }
 
-  // For now, use basic user info from Supabase Auth
-  // Later we can fetch full profile data from our API
-  const isAgency = false; // We'll implement role detection later
+  const user = authUser;
+  const agency = authUser.agency;
+  const isAgency = user.role === "agency";
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -74,7 +50,7 @@ export default function Dashboard() {
         <div className="mb-8 flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
-              {t('dashboard.welcome')}, {authUser.email?.split('@')[0]}!
+              {t('dashboard.welcome')}, {user.firstName || user.email?.split('@')[0]}!
             </h1>
             <p className="text-gray-600 mt-2">
               {isAgency ? "Manage your agency and inventory" : "Manage your car listings"}
@@ -102,12 +78,18 @@ export default function Dashboard() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="font-medium text-gray-900">
-                    {authUser.email?.split('@')[0]}
+                    {user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.email?.split('@')[0]}
                   </p>
                   <div className="flex items-center text-sm text-gray-600 mt-1">
                     <Mail className="mr-1 h-4 w-4" />
-                    {authUser.email}
+                    {user.email}
                   </div>
+                  {user.phone && (
+                    <div className="flex items-center text-sm text-gray-600 mt-1">
+                      <Phone className="mr-1 h-4 w-4" />
+                      {user.phone}
+                    </div>
+                  )}
                 </div>
                 
                 <div className="flex items-center">
@@ -126,8 +108,8 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Agency Details Card - Hidden for now */}
-            {false && (
+            {/* Agency Details Card */}
+            {isAgency && agency && (
               <Card className="mt-6">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">

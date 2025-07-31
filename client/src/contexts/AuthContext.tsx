@@ -34,7 +34,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<ExtendedUser | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const fetchUserProfile = async (supabaseUser: User) => {
+  const fetchUserProfile = async (supabaseUser: User, retryCount = 0) => {
     try {
       const response = await fetch(`/api/auth/profile/${supabaseUser.id}`)
       if (response.ok) {
@@ -49,6 +49,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ...(profileData.agency && { agency: profileData.agency })
         }
         setUser(extendedUser)
+
+      } else if (response.status === 404 && retryCount < 3) {
+        // Profile might not be created yet, retry after a short delay
+
+        setTimeout(() => {
+          fetchUserProfile(supabaseUser, retryCount + 1)
+        }, 1000)
       } else {
         console.error('Failed to fetch user profile')
         setUser(null)
@@ -75,7 +82,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.log('Auth state changed:', event, session?.user?.email)
       
       if (session?.user) {
-        await fetchUserProfile(session.user)
+        // Small delay to ensure profile creation is complete
+        setTimeout(async () => {
+          await fetchUserProfile(session.user)
+        }, 500)
       } else {
         setUser(null)
       }
@@ -86,19 +96,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const signUp = async (email: string, password: string, userData: any) => {
-    console.log('signUp called with:', { email, userData });
-    
     const { error, data } = await supabase.auth.signUp({
       email,
       password,
     })
 
-    console.log('Supabase signup result:', { error, user: data.user?.email });
-
-    if (error) {
-      console.error('Supabase signup error:', error);
-      throw error;
-    }
+    if (error) throw error;
 
     // Create user profile in our custom table
     if (data.user) {
@@ -112,8 +115,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ...(userData.agencyData && { agencyData: userData.agencyData })
       };
 
-      console.log('Creating profile with data:', profileData);
-
       const response = await fetch('/api/auth/profile', {
         method: 'POST',
         headers: {
@@ -124,17 +125,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!response.ok) {
         const errorData = await response.json();
-        console.error('Profile creation failed:', errorData);
         throw new Error(errorData.message || 'Failed to create user profile');
       }
 
-      const profileResult = await response.json();
-      console.log('Profile created successfully:', profileResult);
-
       // Since email confirmation is disabled, the user should be immediately authenticated
       // The onAuthStateChange listener will handle updating the user state
-    } else {
-      console.error('No user returned from Supabase signup');
     }
   }
 

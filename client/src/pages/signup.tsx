@@ -49,7 +49,6 @@ export default function Signup() {
   });
 
   const onSubmit = async (data: SignupData | AgencySignupData) => {
-    console.log('Form submitted with data:', { userRole, data });
     setLoading(true);
     try {
       const userData = {
@@ -71,7 +70,6 @@ export default function Signup() {
         description: (data as AgencySignupData).description,
       } : null;
 
-      console.log('Calling signUp with:', { email: data.email, userData, agencyData });
       await signUp(data.email, data.password, { ...userData, agencyData });
       
       toast({
@@ -81,10 +79,10 @@ export default function Signup() {
           : "Your account has been created successfully.",
       });
       
-      // Wait a moment for Supabase auth state to update, then navigate
+      // Wait longer for auth state and profile to be fully loaded
       setTimeout(() => {
         navigate("/dashboard");
-      }, 100);
+      }, 2000);
     } catch (error: any) {
       toast({
         title: "Signup failed",
@@ -335,11 +333,6 @@ export default function Signup() {
                   type="submit"
                   className="w-full bg-orange-primary text-white hover:bg-orange-600"
                   disabled={loading}
-                  onClick={() => {
-                    console.log('Submit button clicked');
-                    console.log('Form errors:', form.formState.errors);
-                    console.log('Form values:', form.getValues());
-                  }}
                 >
                   {loading ? t('common.loading') : t('auth.createAccount')}
                 </Button>
