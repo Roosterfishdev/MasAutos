@@ -2,13 +2,7 @@ import { Link } from "wouter";
 import { Menu, User } from "lucide-react";
 import masautosLogo from "../assets/masautos-logo.png";
 import { Button } from "@/components/ui/button";
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTranslation } from "react-i18next";
@@ -51,26 +45,12 @@ export default function Header() {
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.about')}</a>
               
               {user ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline" className="flex items-center space-x-2">
-                      <User className="h-4 w-4" />
-                      <span>{user.email}</span>
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild>
-                      <Link href="/dashboard">
-                        <span className="cursor-pointer">{t('nav.dashboard')}</span>
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>{t('nav.profile')}</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout}>
-                      {t('nav.logout')}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <Link href="/dashboard">
+                  <Button variant="outline" className="flex items-center space-x-2">
+                    <User className="h-4 w-4" />
+                    <span>{user.email}</span>
+                  </Button>
+                </Link>
               ) : (
                 <div className="flex items-center space-x-4">
                   <Link href="/login">
