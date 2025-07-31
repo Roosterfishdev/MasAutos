@@ -97,6 +97,7 @@ export default function AddCar() {
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
+  const [showAllFeatures, setShowAllFeatures] = useState(false);
 
   const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
   const availableModels = selectedMake ? getModelsByMake(selectedMake) : [];
@@ -857,7 +858,7 @@ export default function AddCar() {
             </div>
             
             <div>
-              <h4 className="font-medium text-gray-900">Pricing</h4>
+              <h4 className="font-medium text-gray-900">Price</h4>
               <p className="text-lg font-bold text-[#FF6107]">
                 {formData.currency === 'USD' ? '$' : '₡'}{formData.price}
               </p>
@@ -875,15 +876,28 @@ export default function AddCar() {
             <div>
               <h4 className="font-medium text-gray-900">Features ({formData.features.length})</h4>
               <div className="flex flex-wrap gap-2 mt-2">
-                {formData.features.slice(0, 6).map((feature, index) => (
+                {(showAllFeatures ? formData.features : formData.features.slice(0, 6)).map((feature, index) => (
                   <span key={index} className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
                     {feature}
                   </span>
                 ))}
-                {formData.features.length > 6 && (
-                  <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">
+                {formData.features.length > 6 && !showAllFeatures && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFeatures(true)}
+                    className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded hover:bg-gray-200 cursor-pointer"
+                  >
                     +{formData.features.length - 6} more
-                  </span>
+                  </button>
+                )}
+                {showAllFeatures && formData.features.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFeatures(false)}
+                    className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded hover:bg-gray-200 cursor-pointer"
+                  >
+                    Show less
+                  </button>
                 )}
               </div>
             </div>
@@ -981,8 +995,15 @@ export default function AddCar() {
                     ) : (
                       <Button
                         type="submit"
-                        disabled={createCarMutation.isPending}
-                        className="flex items-center gap-2 bg-[#FF6107] hover:bg-[#E55506]"
+                        disabled={createCarMutation.isPending || !validateCurrentStep()}
+                        className="flex items-center gap-2 bg-[#FF6107] hover:bg-[#E55506] disabled:opacity-50"
+                        onClick={() => {
+                          // Additional validation before submission
+                          if (validateCurrentStep()) {
+                            const formData = form.getValues();
+                            onSubmit(formData);
+                          }
+                        }}
                       >
                         {createCarMutation.isPending ? (
                           <>
