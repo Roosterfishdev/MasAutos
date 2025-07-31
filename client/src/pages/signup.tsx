@@ -78,7 +78,10 @@ export default function Signup() {
           : "Your account has been created successfully.",
       });
       
-      navigate("/dashboard");
+      // Wait a moment for Supabase auth state to update, then navigate
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 100);
     } catch (error: any) {
       toast({
         title: "Signup failed",

@@ -32,7 +32,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log('Auth state changed:', event, session?.user?.email)
       setUser(session?.user ?? null)
       setLoading(false)
     })
@@ -73,8 +74,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error(errorData.message || 'Failed to create user profile');
       }
 
-      // User should be automatically set by onAuthStateChange listener
-      // since email confirmation is disabled
+      // Since email confirmation is disabled, the user should be immediately authenticated
+      // The onAuthStateChange listener will handle updating the user state
     }
   }
 
