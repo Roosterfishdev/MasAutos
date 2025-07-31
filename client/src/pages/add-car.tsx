@@ -126,14 +126,45 @@ export default function AddCar() {
     } catch (error) {
       console.log('Supabase upload failed, using local file URL:', error);
       
-      // Fallback: Convert file to data URL for development
+      // Fallback: Compress and convert file to data URL for development
       return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        
+        img.onload = () => {
+          // Calculate new dimensions (max 800px width/height while maintaining aspect ratio)
+          const maxDimension = 800;
+          let { width, height } = img;
+          
+          if (width > height) {
+            if (width > maxDimension) {
+              height = (height * maxDimension) / width;
+              width = maxDimension;
+            }
+          } else {
+            if (height > maxDimension) {
+              width = (width * maxDimension) / height;
+              height = maxDimension;
+            }
+          }
+          
+          canvas.width = width;
+          canvas.height = height;
+          
+          // Draw and compress
+          ctx?.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          
+          // Clean up object URL
+          URL.revokeObjectURL(img.src);
+          
           setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
-          resolve(reader.result as string);
+          resolve(compressedDataUrl);
         };
-        reader.readAsDataURL(file);
+        
+        // Create object URL to load the image
+        img.src = URL.createObjectURL(file);
       });
     }
   };
