@@ -462,7 +462,7 @@ export default function AddCar() {
           name="make"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Make *</FormLabel>
+              <FormLabel>{t('car.make')} *</FormLabel>
               <Select 
                 onValueChange={(value) => {
                   field.onChange(value);
@@ -473,7 +473,7 @@ export default function AddCar() {
               >
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select car make" />
+                    <SelectValue placeholder={t('car.selectMake')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent className="max-h-[300px]">
@@ -522,12 +522,12 @@ export default function AddCar() {
           name="model"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Model *</FormLabel>
+              <FormLabel>{t('car.model')} *</FormLabel>
               {hasModels ? (
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={selectedMake ? `Select ${selectedMake} model` : "Select make first"} />
+                      <SelectValue placeholder={selectedMake ? t('car.selectModel', { make: selectedMake }) : t('car.selectMakeFirst')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-h-[300px]">
@@ -541,7 +541,7 @@ export default function AddCar() {
               ) : (
                 <FormControl>
                   <Input 
-                    placeholder={selectedMake ? `Enter ${selectedMake} model` : "Select make first"} 
+                    placeholder={selectedMake ? t('car.enterModel', { make: selectedMake }) : t('car.selectMakeFirst')} 
                     disabled={!selectedMake}
                     {...field} 
                   />
@@ -557,7 +557,7 @@ export default function AddCar() {
           name="year"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Year *</FormLabel>
+              <FormLabel>{t('car.year')} *</FormLabel>
               <FormControl>
                 <Input 
                   type="number" 
@@ -579,7 +579,7 @@ export default function AddCar() {
           name="mileage"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Mileage (km) *</FormLabel>
+              <FormLabel>{t('car.mileage')} (km) *</FormLabel>
               <FormControl>
                 <Input 
                   type="number" 
@@ -599,11 +599,11 @@ export default function AddCar() {
           name="condition"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Condition *</FormLabel>
+              <FormLabel>{t('car.condition')} *</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select condition" />
+                    <SelectValue placeholder={t('car.selectCondition')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -626,7 +626,7 @@ export default function AddCar() {
           name="price"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Price *</FormLabel>
+              <FormLabel>{t('car.price')} *</FormLabel>
               <div className="flex">
                 <FormField
                   control={form.control}
@@ -646,7 +646,7 @@ export default function AddCar() {
                 <FormControl>
                   <Input 
                     type="text" 
-                    placeholder="Enter price"
+                    placeholder={t('car.enterPrice')}
                     className="flex-1 ml-2"
                     {...field}
                   />
@@ -662,11 +662,11 @@ export default function AddCar() {
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Vehicle Type *</FormLabel>
+              <FormLabel>{t('car.type')} *</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select vehicle type" />
+                    <SelectValue placeholder={t('car.selectVehicleType')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -687,11 +687,11 @@ export default function AddCar() {
           name="fuelType"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Fuel Type *</FormLabel>
+              <FormLabel>{t('car.fuelType')} *</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select fuel type" />
+                    <SelectValue placeholder={t('car.selectFuelType')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -720,10 +720,10 @@ export default function AddCar() {
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{t('car.description')}</FormLabel>
               <FormControl>
                 <Textarea 
-                  placeholder="Describe your vehicle's condition, history, and any additional details..."
+                  placeholder={t('car.descriptionPlaceholder')}
                   className="min-h-[120px]"
                   {...field}
                 />
@@ -734,8 +734,8 @@ export default function AddCar() {
         />
 
         <div>
-          <FormLabel className="text-base font-semibold">Vehicle Features</FormLabel>
-          <p className="text-sm text-gray-600 mb-4">Select all features that apply to your vehicle</p>
+          <FormLabel className="text-base font-semibold">{t('car.features')}</FormLabel>
+          <p className="text-sm text-gray-600 mb-4">{t('car.featuresDesc')}</p>
           
           {Object.entries(featureCategories).map(([category, features]) => (
             <div key={category} className="mb-6">
@@ -781,8 +781,8 @@ export default function AddCar() {
   const renderImageUpload = () => (
     <div className="space-y-6">
       <div>
-        <FormLabel className="text-base font-semibold">Vehicle Images</FormLabel>
-        <p className="text-sm text-gray-600 mb-4">Upload up to 10 high-quality images of your vehicle</p>
+        <FormLabel className="text-base font-semibold">{t('car.images')}</FormLabel>
+        <p className="text-sm text-gray-600 mb-4">{t('car.imagesUploadDesc')}</p>
         
         <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
           <div className="text-center">
@@ -790,7 +790,7 @@ export default function AddCar() {
             <div className="mt-4">
               <label htmlFor="file-upload" className="cursor-pointer">
                 <span className="mt-2 block text-sm font-medium text-gray-900">
-                  Drop images here or click to upload
+                  {t('car.dropImages')}
                 </span>
                 <input
                   id="file-upload"
@@ -802,7 +802,7 @@ export default function AddCar() {
                 />
               </label>
               <p className="mt-1 text-xs text-gray-500">
-                PNG, JPG, JPEG up to 2MB each. Maximum 10 images.
+                {t('car.imageRequirements')}
               </p>
             </div>
           </div>
@@ -811,7 +811,7 @@ export default function AddCar() {
         {uploadedFiles.length > 0 && (
           <div className="mt-6">
             <h4 className="font-medium text-gray-900 mb-3">
-              Uploaded Images ({uploadedFiles.length}/10)
+              {t('car.uploadedImages')} ({uploadedFiles.length}/10)
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {previewUrls.map((url, index) => (
@@ -964,8 +964,8 @@ export default function AddCar() {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Create New Listing</h1>
-            <p className="text-gray-600">Follow the steps below to create your car listing</p>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('car.createListing')}</h1>
+            <p className="text-gray-600">{t('steps.followSteps')}</p>
           </div>
 
           {renderProgressIndicator()}
@@ -990,7 +990,7 @@ export default function AddCar() {
                       className="flex items-center gap-2"
                     >
                       <ArrowLeft className="w-4 h-4" />
-                      Previous
+                      {t('common.previous')}
                     </Button>
                     
                     {currentStep < 4 ? (
@@ -999,7 +999,7 @@ export default function AddCar() {
                         onClick={nextStep}
                         className="flex items-center gap-2 bg-[#FF6107] hover:bg-[#E55506]"
                       >
-                        Next
+                        {t('common.next')}
                         <ArrowRight className="w-4 h-4" />
                       </Button>
                     ) : (
@@ -1018,11 +1018,11 @@ export default function AddCar() {
                         {createCarMutation.isPending ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            Publishing...
+                            {t('car.publishing')}
                           </>
                         ) : (
                           <>
-                            Publish Listing
+                            {t('car.publishListing')}
                             <Upload className="w-4 h-4" />
                           </>
                         )}

@@ -210,6 +210,29 @@ const resources = {
       "safety.title": "Safety Tip",
       "safety.message": "Always verify the seller's identity and the vehicle before making any financial transaction",
       
+      // Common navigation
+      "common.previous": "Previous",
+      "common.next": "Next",
+      
+      // Car form additional fields  
+      "car.selectMake": "Select car make",
+      "car.selectCondition": "Select condition",
+      "car.enterPrice": "Enter price",
+      "car.selectVehicleType": "Select vehicle type", 
+      "car.selectFuelType": "Select fuel type",
+      "car.publishing": "Publishing...",
+      "car.publishListing": "Publish Listing",
+      
+      // Multi-step form guidance
+      "steps.followSteps": "Follow the steps below to create your car listing",
+      
+      // Form descriptions and placeholders
+      "car.descriptionPlaceholder": "Describe your vehicle's condition, history, and any additional details...",
+      "car.imagesUploadDesc": "Upload up to 10 high-quality images of your vehicle",
+      "car.dropImages": "Drop images here or click to upload",
+      "car.imageRequirements": "PNG, JPG, JPEG up to 2MB each. Maximum 10 images",
+      "car.uploadedImages": "Uploaded Images",
+      
       // Car Conditions
       "condition.new": "New",
       "condition.excellent": "Excellent", 
@@ -511,6 +534,29 @@ const resources = {
       "contact.viewAgency": "Ver Agencia",
       "safety.title": "Consejo de Seguridad",
       "safety.message": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera",
+      
+      // Common navigation
+      "common.previous": "Anterior",
+      "common.next": "Siguiente",
+      
+      // Car form additional fields
+      "car.selectMake": "Seleccione marca de auto",
+      "car.selectCondition": "Seleccione condición",
+      "car.enterPrice": "Ingrese precio",
+      "car.selectVehicleType": "Seleccione tipo de vehículo",
+      "car.selectFuelType": "Seleccione tipo de combustible", 
+      "car.publishing": "Publicando...",
+      "car.publishListing": "Publicar Anuncio",
+      
+      // Multi-step form guidance
+      "steps.followSteps": "Siga los pasos a continuación para crear su anuncio de auto",
+      
+      // Form descriptions and placeholders
+      "car.descriptionPlaceholder": "Describa la condición, historial y cualquier detalle adicional de su vehículo...",
+      "car.imagesUploadDesc": "Suba hasta 10 imágenes de alta calidad de su vehículo",
+      "car.dropImages": "Suelte imágenes aquí o haga clic para cargar",
+      "car.imageRequirements": "PNG, JPG, JPEG hasta 2MB cada una. Máximo 10 imágenes",
+      "car.uploadedImages": "Imágenes Subidas",
       
       // Car Conditions
       "condition.new": "Nuevo",
