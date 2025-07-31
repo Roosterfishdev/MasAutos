@@ -28,6 +28,7 @@ export default function Signup() {
 
   const form = useForm<AgencySignupData>({
     resolver: zodResolver(userRole === "agency" ? agencySignupSchema : signupSchema),
+    mode: "onChange", // Enable real-time validation
     defaultValues: {
       email: "",
       password: "",
@@ -48,6 +49,7 @@ export default function Signup() {
   });
 
   const onSubmit = async (data: SignupData | AgencySignupData) => {
+    console.log('Form submitted with data:', { userRole, data });
     setLoading(true);
     try {
       const userData = {
@@ -69,6 +71,7 @@ export default function Signup() {
         description: (data as AgencySignupData).description,
       } : null;
 
+      console.log('Calling signUp with:', { email: data.email, userData, agencyData });
       await signUp(data.email, data.password, { ...userData, agencyData });
       
       toast({
@@ -134,6 +137,11 @@ export default function Signup() {
                     onValueChange={(value: "individual" | "agency") => {
                       setUserRole(value);
                       form.setValue("role", value);
+                      // Clear form errors when switching roles
+                      form.clearErrors();
+                      // Reset resolver for new role type
+                      const newResolver = zodResolver(value === "agency" ? agencySignupSchema : signupSchema);
+                      // Don't reset form values, just update validation
                     }}
                     className="grid grid-cols-2 gap-4"
                   >
@@ -327,6 +335,11 @@ export default function Signup() {
                   type="submit"
                   className="w-full bg-orange-primary text-white hover:bg-orange-600"
                   disabled={loading}
+                  onClick={() => {
+                    console.log('Submit button clicked');
+                    console.log('Form errors:', form.formState.errors);
+                    console.log('Form values:', form.getValues());
+                  }}
                 >
                   {loading ? t('common.loading') : t('auth.createAccount')}
                 </Button>

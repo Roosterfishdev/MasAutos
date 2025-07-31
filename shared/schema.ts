@@ -106,10 +106,10 @@ export const agencySignupSchema = signupSchema.extend({
   address: z.string().optional(),
   provincia: z.string().optional(), // Costa Rica province
   canton: z.string().optional(), // Costa Rica canton
-  contactEmail: z.string().email().optional(),
+  contactEmail: z.string().email().optional().or(z.literal("")),
   contactPhone: z.string().optional(),
   whatsapp: z.string().optional(), // WhatsApp number
-  website: z.string().url().optional(),
+  website: z.string().url().optional().or(z.literal("")),
   description: z.string().optional(),
 });
 

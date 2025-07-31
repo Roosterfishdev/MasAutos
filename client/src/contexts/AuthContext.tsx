@@ -86,12 +86,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const signUp = async (email: string, password: string, userData: any) => {
+    console.log('signUp called with:', { email, userData });
+    
     const { error, data } = await supabase.auth.signUp({
       email,
       password,
     })
 
-    if (error) throw error
+    console.log('Supabase signup result:', { error, user: data.user?.email });
+
+    if (error) {
+      console.error('Supabase signup error:', error);
+      throw error;
+    }
 
     // Create user profile in our custom table
     if (data.user) {
@@ -105,6 +112,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ...(userData.agencyData && { agencyData: userData.agencyData })
       };
 
+      console.log('Creating profile with data:', profileData);
+
       const response = await fetch('/api/auth/profile', {
         method: 'POST',
         headers: {
@@ -115,11 +124,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!response.ok) {
         const errorData = await response.json();
+        console.error('Profile creation failed:', errorData);
         throw new Error(errorData.message || 'Failed to create user profile');
       }
 
+      const profileResult = await response.json();
+      console.log('Profile created successfully:', profileResult);
+
       // Since email confirmation is disabled, the user should be immediately authenticated
       // The onAuthStateChange listener will handle updating the user state
+    } else {
+      console.error('No user returned from Supabase signup');
     }
   }
 
