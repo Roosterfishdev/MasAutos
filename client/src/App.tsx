@@ -7,6 +7,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
+import AuthSignup from "@/pages/auth-signup";
+import Onboarding from "@/pages/onboarding";
 import Dashboard from "@/pages/dashboard";
 import AddCar from "@/pages/add-car";
 import CarDetails from "@/pages/car-details";
@@ -21,7 +23,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
-      <Route path="/signup" component={Signup} />
+      <Route path="/signup" component={AuthSignup} />
+      <Route path="/signup-old" component={Signup} />
+      <Route path="/onboarding" component={Onboarding} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/add-car" component={AddCar} />
       <Route path="/car/:id" component={CarDetails} />

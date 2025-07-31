@@ -1,0 +1,83 @@
+Refactor the current signup flow of a React app using Supabase. Currently, all information (authentication + profile details) is collected at once, but this needs to be separated into two distinct steps to improve conversion and reduce friction.
+
+New Flow:
+
+Step 0: Authentication
+
+Begin with a simple sign-up screen using Supabase Auth. Allow users to register via:
+
+Email and password
+
+Google sign-in
+
+Once the user is authenticated (session exists), continue to onboarding.
+
+Step 1: Account Type Selection
+
+Prompt the user to choose their role:
+
+Individual Seller
+
+Car Agency / Dealer
+
+Use visually distinct cards with icons and descriptions. Save the selection to the users table in Supabase under a role column ('individual' or 'agency').
+
+Step 2: Conditional Profile Form
+
+Depending on the selected role, display the appropriate form:
+
+For Car Agency / Dealer:
+
+Owner / Manager First Name
+
+Owner / Manager Last Name
+
+Owner / Manager ID Number (cedula jurídica or física)
+
+Agency Name
+
+About your agency (optional)
+
+Dealership Logo (upload to Supabase Storage under agencies/{user_id}/logo.png)
+
+WhatsApp
+
+Email
+
+Provincia (dropdown)
+
+Cantón (filtered by Provincia)
+
+For Individual Seller:
+
+Profile Picture (upload to Supabase Storage under users/{user_id}/profile.jpg)
+
+First Name
+
+Last Name
+
+WhatsApp
+
+ID Number (cedula)
+
+All data must be saved to the appropriate Supabase tables (users, agencies). For image uploads, use Supabase Storage and save only the file paths to the database. Use upsert: true to allow overwriting.
+
+Final Step: Confirmation Screen
+
+Show a friendly welcome message like:
+"Welcome to [App Name]! Your profile is ready."
+Include a CTA to "Create Your First Listing" or "Explore Listings".
+
+Additional Requirements:
+
+Input validation and error handling
+
+Progress bar or step indicator (e.g., Step 1 of 2)
+
+Optional fields should allow "Skip and continue"
+
+All interface text must be translatable with react-i18next
+
+Provide English and Spanish translations using translation files (en.json, es.json)
+
+The goal is to create a smooth and user-friendly onboarding experience that starts after authentication, not during it.
