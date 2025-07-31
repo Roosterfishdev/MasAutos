@@ -50,12 +50,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         setUser(extendedUser)
 
-      } else if (response.status === 404 && retryCount < 3) {
-        // Profile might not be created yet, retry after a short delay
-
-        setTimeout(() => {
-          fetchUserProfile(supabaseUser, retryCount + 1)
-        }, 1000)
+      } else if (response.status === 404) {
+        // User profile doesn't exist, this is a new user who needs onboarding
+        console.log('New user detected - profile not found, needs onboarding')
+        
+        // Create a minimal user object with just Supabase auth data
+        const newUser: ExtendedUser = {
+          id: supabaseUser.id,
+          email: supabaseUser.email!,
+          role: null, // No role set yet - indicates needs onboarding
+          firstName: null,
+          lastName: null,
+          phone: null,
+        }
+        setUser(newUser)
+        
+        // If we're not already on onboarding page, redirect there
+        if (!window.location.pathname.includes('/onboarding')) {
+          window.location.href = '/onboarding';
+        }
       } else {
         console.error('Failed to fetch user profile')
         setUser(null)
@@ -82,23 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.log('Auth state changed:', event, session?.user?.email, session?.user?.id)
       
       if (session?.user) {
-        // If this is a new signup, redirect to onboarding after profile fetch attempt
-        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-          try {
-            await fetchUserProfile(session.user)
-          } catch (error) {
-            console.log('Profile fetch failed, user might need onboarding')
-            // If we're not already on the onboarding page, redirect there
-            if (!window.location.pathname.includes('/onboarding') && !window.location.pathname.includes('/dashboard')) {
-              window.location.href = '/onboarding';
-            }
-          }
-        } else {
-          // Small delay to ensure profile creation is complete
-          setTimeout(async () => {
-            await fetchUserProfile(session.user)
-          }, 500)
-        }
+        await fetchUserProfile(session.user)
       } else {
         setUser(null)
       }
