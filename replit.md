@@ -118,6 +118,13 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 
 ## Recent Changes (July 31, 2025)
 
+### Seller Type Display Bug Fix (COMPLETED - July 31, 2025)
+- **Fixed**: Critical seller display issue where agency users incorrectly showed as "Individual Seller" in car details
+- **Root Cause**: Conditional logic in car-details.tsx was checking agency data existence instead of user.role
+- **Solution**: Updated logic to properly check user.role === 'agency' vs 'individual' for accurate seller type display
+- **Result**: Agency sellers now correctly display as "Car Agency" with proper agency information and badge
+- **Status**: All seller types now display correctly with appropriate translations and branding
+
 ### Multi-Step Listing Creation (COMPLETED)
 - **Added**: Complete 4-step listing creation process with progress indicator
 - **Added**: Step navigation with clickable progress circles and completion indicators
