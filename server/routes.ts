@@ -108,6 +108,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         maxPrice,
         minMileage,
         maxMileage,
+        minYear,
+        maxYear,
         bodyStyle,
         fuelType,
         transmission,
@@ -163,6 +165,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (maxMileage) {
         const max = parseInt(maxMileage.toString());
         cars = cars.filter(car => car.mileage <= max);
+      }
+
+      if (minYear) {
+        const min = parseInt(minYear.toString());
+        cars = cars.filter(car => car.year >= min);
+      }
+
+      if (maxYear) {
+        const max = parseInt(maxYear.toString());
+        cars = cars.filter(car => car.year <= max);
       }
 
       if (bodyStyle) {
