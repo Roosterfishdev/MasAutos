@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Search, Car as CarIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { popularMakesInCostaRica } from "@/lib/car-makes";
+import { CarLogo } from "@/components/CarLogo";
 import heroBackground from "@assets/pexels-kokorevas-29847092_1754091643782.jpg";
 
 const FUEL_TYPES = ['gasoline', 'diesel', 'electric', 'hybrid'];
@@ -79,7 +80,10 @@ export default function Hero() {
                           const makeObj = typeof make === 'object' ? make : { value: make, label: make };
                           return (
                             <SelectItem key={makeObj.value} value={makeObj.value}>
-                              {makeObj.label}
+                              <div className="flex items-center space-x-3">
+                                <CarLogo make={makeObj.label} size={20} />
+                                <span>{makeObj.label}</span>
+                              </div>
                             </SelectItem>
                           );
                         })}

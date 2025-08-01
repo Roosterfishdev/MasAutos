@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Filter, X, Search, SlidersHorizontal, Car as CarIcon } from "lucide-react";
 import { popularMakesInCostaRica } from "@/lib/car-makes";
+import { CarLogo } from "@/components/CarLogo";
 import { useDebounce } from "@/hooks/use-debounce";
 
 // Filter types
@@ -219,7 +220,10 @@ export default function BuyPage() {
               const makeObj = typeof make === 'object' ? make : { value: make, label: make };
               return (
                 <SelectItem key={makeObj.value} value={makeObj.value}>
-                  {makeObj.label}
+                  <div className="flex items-center space-x-3">
+                    <CarLogo make={makeObj.label} size={20} />
+                    <span>{makeObj.label}</span>
+                  </div>
                 </SelectItem>
               );
             })}
