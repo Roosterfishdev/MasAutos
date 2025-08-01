@@ -181,24 +181,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Panel - Lifestyle Image */}
+          {/* Right Panel - Empty Space */}
           <div className="hidden lg:block">
-            <div className="relative h-[600px] bg-gradient-to-br from-blue-50 to-orange-50 rounded-2xl overflow-hidden">
-              {/* Placeholder for lifestyle image */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center space-y-4">
-                  <CarIcon className="h-24 w-24 text-blue-primary mx-auto" />
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-gray-900">Tu Próximo Auto Te Espera</h3>
-                    <p className="text-gray-600">Miles de opciones verificadas</p>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Decorative elements */}
-              <div className="absolute top-8 right-8 w-16 h-16 bg-orange-primary/20 rounded-full"></div>
-              <div className="absolute bottom-12 left-8 w-12 h-12 bg-blue-primary/20 rounded-full"></div>
-              <div className="absolute top-1/3 left-12 w-8 h-8 bg-orange-primary/30 rounded-full"></div>
+            <div className="relative h-[600px]">
+              {/* Empty space for future content */}
             </div>
           </div>
         </div>
