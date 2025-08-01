@@ -1,6 +1,7 @@
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import masautosLogoWhite from "../assets/masautos-logo-white.png";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -80,7 +81,10 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">{t('footer.copyright')}</p>
+          <div className="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6">
+            <p className="text-gray-400 text-sm">{t('footer.copyright')}</p>
+            <LanguageSwitcher />
+          </div>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">{t('footer.privacyPolicy')}</a>
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">{t('footer.termsOfService')}</a>
