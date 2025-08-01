@@ -204,12 +204,12 @@ export default function BuyPage() {
       {/* Make & Model */}
       <div className="space-y-3">
         <Label>{t('buy.makeModel')}</Label>
-        <Select value={filters.make || ''} onValueChange={(value) => updateFilter('make', value || undefined)}>
+        <Select value={filters.make || 'all'} onValueChange={(value) => updateFilter('make', value === 'all' ? undefined : value)}>
           <SelectTrigger>
             <SelectValue placeholder={t('buy.selectMake')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">{t('buy.allMakes')}</SelectItem>
+            <SelectItem value="all">{t('buy.allMakes')}</SelectItem>
             {popularMakesInCostaRica.map((make) => {
               const makeObj = typeof make === 'object' ? make : { value: make, label: make };
               return (
@@ -222,12 +222,12 @@ export default function BuyPage() {
         </Select>
         
         {filters.make && (
-          <Select value={filters.model || ''} onValueChange={(value) => updateFilter('model', value || undefined)}>
+          <Select value={filters.model || 'all'} onValueChange={(value) => updateFilter('model', value === 'all' ? undefined : value)}>
             <SelectTrigger>
               <SelectValue placeholder={t('buy.selectModel')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">{t('buy.allModels')}</SelectItem>
+              <SelectItem value="all">{t('buy.allModels')}</SelectItem>
               {modelsForMake.map((model: string) => (
                 <SelectItem key={model} value={model}>
                   {model}
@@ -241,12 +241,12 @@ export default function BuyPage() {
       {/* Condition */}
       <div className="space-y-3">
         <Label>{t('buy.condition')}</Label>
-        <Select value={filters.condition || ''} onValueChange={(value) => updateFilter('condition', value || undefined)}>
+        <Select value={filters.condition || 'all'} onValueChange={(value) => updateFilter('condition', value === 'all' ? undefined : value)}>
           <SelectTrigger>
             <SelectValue placeholder={t('buy.selectCondition')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">{t('buy.allConditions')}</SelectItem>
+            <SelectItem value="all">{t('buy.allConditions')}</SelectItem>
             {CONDITIONS.map((condition) => (
               <SelectItem key={condition} value={condition}>
                 {t(`condition.${condition}`)}
@@ -264,12 +264,12 @@ export default function BuyPage() {
           <AccordionContent className="space-y-3">
             <div>
               <Label className="text-xs">{t('buy.bodyStyle')}</Label>
-              <Select value={filters.bodyStyle || ''} onValueChange={(value) => updateFilter('bodyStyle', value || undefined)}>
+              <Select value={filters.bodyStyle || 'all'} onValueChange={(value) => updateFilter('bodyStyle', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectBodyStyle')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">{t('buy.allBodyStyles')}</SelectItem>
+                  <SelectItem value="all">{t('buy.allBodyStyles')}</SelectItem>
                   {BODY_STYLES.map((style) => (
                     <SelectItem key={style} value={style}>
                       {t(`type.${style}`)}
@@ -281,12 +281,12 @@ export default function BuyPage() {
             
             <div>
               <Label className="text-xs">{t('buy.fuelType')}</Label>
-              <Select value={filters.fuelType || ''} onValueChange={(value) => updateFilter('fuelType', value || undefined)}>
+              <Select value={filters.fuelType || 'all'} onValueChange={(value) => updateFilter('fuelType', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectFuelType')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">{t('buy.allFuelTypes')}</SelectItem>
+                  <SelectItem value="all">{t('buy.allFuelTypes')}</SelectItem>
                   {FUEL_TYPES.map((fuel) => (
                     <SelectItem key={fuel} value={fuel}>
                       {t(`fuel.${fuel}`)}
@@ -298,12 +298,12 @@ export default function BuyPage() {
             
             <div>
               <Label className="text-xs">{t('buy.transmission')}</Label>
-              <Select value={filters.transmission || ''} onValueChange={(value) => updateFilter('transmission', value || undefined)}>
+              <Select value={filters.transmission || 'all'} onValueChange={(value) => updateFilter('transmission', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectTransmission')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">{t('buy.allTransmissions')}</SelectItem>
+                  <SelectItem value="all">{t('buy.allTransmissions')}</SelectItem>
                   {TRANSMISSIONS.map((trans) => (
                     <SelectItem key={trans} value={trans}>
                       {t(`transmission.${trans}`)}
