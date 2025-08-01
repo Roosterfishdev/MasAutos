@@ -991,8 +991,82 @@ const resources = {
           "title": "MasAutos - Compra y Venta de Autos en Costa Rica",
           "description": "Encuentra el auto perfecto en MasAutos, el marketplace líder de vehículos en Costa Rica. Compra y vende autos usados y nuevos con confianza."
         },
+        "buy": {
+          "title": "Autos Usados en Venta | MasAutos Costa Rica",
+          "description": "Explora miles de autos usados verificados en venta en Costa Rica. Filtra por precio, kilometraje, marca y más en MasAutos."
+        },
         "carTitle": "{{year}} {{make}} {{model}} - {{price}} {{currency}} | MasAutos Costa Rica",
         "carDescription": "Compra este {{year}} {{make}} {{model}} en {{condition}} con {{mileage}} km por {{price}} {{currency}}. {{type}} con motor {{fuelType}}. ¡Ver detalles en MasAutos!"
+      },
+
+      // Buy Page Translations
+      "buy": {
+        "heroTitle": "Autos Usados",
+        "heroSubtitle": "Explora miles de anuncios verificados",
+        "selectYourCar": "Selecciona tu Auto",
+        "browseAllCars": "Ver Todos los Autos",
+        "filters": "Filtros",
+        "clearFilters": "Limpiar Filtros",
+        "search": "Buscar",
+        "searchPlaceholder": "Buscar por marca, modelo...",
+        "priceRange": "Rango de Precio",
+        "minPrice": "Precio Mín",
+        "maxPrice": "Precio Máx",
+        "mileageRange": "Rango de Kilometraje",
+        "minMileage": "km Mín",
+        "maxMileage": "km Máx",
+        "makeModel": "Marca y Modelo",
+        "selectMake": "Seleccionar Marca",
+        "selectModel": "Seleccionar Modelo",
+        "allMakes": "Todas las Marcas",
+        "allModels": "Todos los Modelos",
+        "condition": "Condición",
+        "selectCondition": "Seleccionar Condición",
+        "allConditions": "Todas las Condiciones",
+        "bodyDrive": "Carrocería y Motor",
+        "bodyStyle": "Tipo de Carrocería",
+        "selectBodyStyle": "Seleccionar Tipo",
+        "allBodyStyles": "Todos los Tipos",
+        "fuelType": "Tipo de Combustible",
+        "selectFuelType": "Seleccionar Combustible",
+        "allFuelTypes": "Todos los Combustibles",
+        "transmission": "Transmisión",
+        "selectTransmission": "Seleccionar Transmisión",
+        "allTransmissions": "Todas las Transmisiones",
+        "features": "Características",
+        "activeFilters": "Filtros Activos",
+        "filtersDescription": "Personaliza tu búsqueda con filtros avanzados",
+        "loading": "Cargando...",
+        "results": "{{count}} resultados",
+        "showingResults": "Mostrando {{from}}-{{to}} de {{total}} resultados",
+        "errorLoading": "Error al cargar los vehículos",
+        "tryAgain": "Intentar de Nuevo",
+        "noResults": "No se encontraron resultados",
+        "noResultsDescription": "Intenta ajustar tus filtros o términos de búsqueda",
+        "loadMore": "Cargar Más"
+      },
+
+      // Feature translations for filters
+      "features": {
+        "ac": "Aire Acondicionado",
+        "sunroof": "Techo Solar",
+        "leatherseats": "Asientos de Cuero",
+        "navigation": "Navegación GPS",
+        "bluetooth": "Bluetooth",
+        "usbport": "Puerto USB",
+        "powerwindows": "Ventanas Eléctricas",
+        "powersteering": "Dirección Asistida",
+        "abs": "Sistema ABS",
+        "airbags": "Bolsas de Aire",
+        "backupcamera": "Cámara de Reversa",
+        "cruisecontrol": "Control de Crucero",
+        "heatedseats": "Asientos Calefaccionados",
+        "keylessentry": "Entrada sin Llave",
+        "remotestart": "Arranque Remoto",
+        "premiumsound": "Sistema de Audio Premium",
+        "alloywheels": "Rines de Aleación",
+        "foglights": "Luces Antiniebla",
+        "tintedwindows": "Vidrios Polarizados"
       }
     }
   }

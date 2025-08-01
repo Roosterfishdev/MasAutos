@@ -39,7 +39,7 @@ export default function Header() {
           <nav className="hidden md:block">
             <div className="flex items-center space-x-8">
               <LanguageSwitcher />
-              <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.buy')}</a>
+              <Link href="/buy" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.buy')}</Link>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.sell')}</a>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.finance')}</a>
               <a href="#" className="text-gray-700 hover:text-blue-primary transition-colors">{t('nav.about')}</a>

@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "./contexts/AuthContext";
 import Home from "@/pages/home";
+import BuyPage from "@/pages/buy";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
 import AuthSignup from "@/pages/auth-signup";
@@ -23,6 +24,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/buy" component={BuyPage} />
+      <Route path="/used-cars" component={BuyPage} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={AuthSignup} />
       <Route path="/signup-old" component={Signup} />

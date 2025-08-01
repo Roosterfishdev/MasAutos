@@ -85,10 +85,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all cars
+  // Get all cars with filtering
   app.get("/api/cars", async (req, res) => {
     try {
-      const { userId } = req.query;
+      const {
+        userId,
+        search,
+        make,
+        model,
+        minPrice,
+        maxPrice,
+        minMileage,
+        maxMileage,
+        bodyStyle,
+        fuelType,
+        transmission,
+        condition,
+        features,
+        page = "1",
+        limit = "50"
+      } = req.query;
+
       let cars;
       
       if (userId) {
@@ -99,8 +116,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
         cars = await storage.getCars();
       }
       
-      res.json(cars);
+      // Apply filters
+      if (search) {
+        const searchTerm = search.toString().toLowerCase();
+        cars = cars.filter(car => 
+          car.make.toLowerCase().includes(searchTerm) ||
+          car.model.toLowerCase().includes(searchTerm) ||
+          car.description?.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      if (make) {
+        cars = cars.filter(car => car.make.toLowerCase() === make.toString().toLowerCase());
+      }
+
+      if (model) {
+        cars = cars.filter(car => car.model.toLowerCase() === model.toString().toLowerCase());
+      }
+
+      if (minPrice) {
+        const min = parseFloat(minPrice.toString());
+        cars = cars.filter(car => parseFloat(car.price) >= min);
+      }
+
+      if (maxPrice) {
+        const max = parseFloat(maxPrice.toString());
+        cars = cars.filter(car => parseFloat(car.price) <= max);
+      }
+
+      if (minMileage) {
+        const min = parseInt(minMileage.toString());
+        cars = cars.filter(car => car.mileage >= min);
+      }
+
+      if (maxMileage) {
+        const max = parseInt(maxMileage.toString());
+        cars = cars.filter(car => car.mileage <= max);
+      }
+
+      if (bodyStyle) {
+        cars = cars.filter(car => car.type === bodyStyle.toString());
+      }
+
+      if (fuelType) {
+        cars = cars.filter(car => car.fuelType === fuelType.toString());
+      }
+
+      if (transmission) {
+        cars = cars.filter(car => car.transmission === transmission.toString());
+      }
+
+      if (condition) {
+        cars = cars.filter(car => car.condition === condition.toString());
+      }
+
+      if (features) {
+        const featuresArray = features.toString().split(',');
+        cars = cars.filter(car => {
+          const carFeatures = car.features || [];
+          return featuresArray.every(feature => 
+            carFeatures.some(carFeature => 
+              carFeature.toLowerCase().includes(feature.toLowerCase())
+            )
+          );
+        });
+      }
+
+      // Apply pagination
+      const pageNum = parseInt(page.toString());
+      const limitNum = parseInt(limit.toString());
+      const startIndex = (pageNum - 1) * limitNum;
+      const endIndex = startIndex + limitNum;
+      const paginatedCars = cars.slice(startIndex, endIndex);
+
+      res.json(paginatedCars);
     } catch (error) {
+      console.error("Error fetching cars:", error);
       res.status(500).json({ message: "Failed to fetch cars" });
     }
   });

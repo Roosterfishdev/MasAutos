@@ -1,0 +1,105 @@
+Create the Buy page for the car marketplace. This will be the main page where users browse all active listings. It's linked from the top nav item labeled “Buy.”
+
+🧱 Page Structure
+🔹 Hero Section (Top of the Page)
+Banner with the heading: “Used Cars”
+
+Subheading (e.g. “Browse thousands of verified listings”)
+
+Two centered buttons:
+
+Select Your Car
+
+Browse All Used Cars
+
+🔹 Listings Section
+Use a 2-column layout:
+
+Left Column: Filters
+All filters should be fully functional and based on the same fields used in the “Create Listing” form.
+
+Mileage
+
+Min: Input
+
+Max: Input
+
+Make & Model
+
+Make: Dropdown
+
+Model: Dropdown (dependent on Make)
+
+Body & Drive
+
+Body Style: Dropdown
+
+Fuel Type: Dropdown
+
+Gearbox / Transmission: Dropdown
+
+Price
+
+Min Price: Input
+
+Max Price: Dropdown or text input
+
+Vehicle Features
+
+All available features (e.g., AC, sunroof, etc.) as checkboxes
+
+Also:
+
+Include a “Clear Filters” button
+
+Collapse less-used filters into accordions if needed
+
+Filters should be sticky on desktop scroll
+
+On mobile, filters should be accessible via a toggle button that opens a modal or slide-in
+
+Right Column: Listings Grid
+Responsive grid displaying all filtered listings
+
+Use infinite scroll or “Load more” button (avoid classic pagination)
+
+Show a skeleton loader or shimmer effect while fetching results
+
+🌐 SEO & Structure
+Page URL should be /buy or /used-cars
+
+Use semantic HTML:
+
+h1 for page title
+
+Structured sections using section, main, aside
+
+Include meta tags:
+
+<title>Used Cars for Sale | [App Name]</title>
+
+<meta name="description" content="Browse thousands of verified used cars for sale in Costa Rica. Filter by price, mileage, make, and more.">
+
+Use proper alt text for listing images (e.g., 2018 Toyota Hilux white exterior)
+
+📱 Mobile Optimization
+Ensure filters collapse and open easily on mobile
+
+Layout should adjust gracefully (1-column stack for listings)
+
+CTA buttons should be visible and large enough to tap
+
+⚙️ Developer Considerations
+Debounce filter input to avoid excessive DB queries
+
+Group all filters into a single query object when fetching listings
+
+Use query params to persist filter state (e.g. ?make=toyota&priceMax=10000)
+
+Remember filters using localStorage if desired
+
+🈹 Localization
+All text should support English and Spanish using react-i18next
+
+Do not hardcode any labels, buttons, or headings
+
