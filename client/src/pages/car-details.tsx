@@ -93,13 +93,9 @@ export default function CarDetails() {
       if (!response.ok) {
         throw new Error('Car not found');
       }
-      const data = await response.json();
-      console.log('Car data received:', data); // Debug log
-      return data;
+      return response.json();
     },
-    enabled: !!id,
-    staleTime: 0, // Force fresh data
-    refetchOnMount: true
+    enabled: !!id
   });
 
   // Fetch seller data from API
