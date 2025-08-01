@@ -71,10 +71,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get single car by ID
+  // Get single car by ID (supports both full UUID and short ID from slug)
   app.get("/api/cars/:id", async (req, res) => {
     try {
-      const car = await storage.getCar(req.params.id);
+      const searchId = req.params.id;
+      let car;
+      
+      // First try to find by full ID
+      car = await storage.getCar(searchId);
+      
+      // If not found and the ID looks like a short ID (8 chars), search by prefix
+      if (!car && searchId.length === 8) {
+        const allCars = await storage.getCars();
+        car = allCars.find(c => c.id.startsWith(searchId));
+      }
+      
       if (!car) {
         return res.status(404).json({ message: "Car not found" });
       }
