@@ -311,7 +311,7 @@ export default function CarDetails() {
                       </span>
                     </div>
                   )}
-                  {console.log('Plate number check:', carData.plateNumber)}
+
                   {carData.transmission && (
                     <div className="flex justify-between py-2">
                       <span className="text-gray-600">{t('car.transmission')}:</span>
