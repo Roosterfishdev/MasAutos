@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Search, Car as CarIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { popularMakesInCostaRica } from "@/lib/car-makes";
+import heroBackground from "@assets/pexels-kokorevas-29847092_1754091643782.jpg";
 
 const FUEL_TYPES = ['gasoline', 'diesel', 'electric', 'hybrid'];
 
@@ -37,16 +38,22 @@ export default function Hero() {
   };
 
   return (
-    <section className="bg-gray-50 min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <section 
+      className="min-h-screen flex items-center relative bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${heroBackground})` }}
+    >
+      {/* Dark overlay for better text readability */}
+      <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+      
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Panel - Search Form */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-4xl lg:text-5xl font-bold text-white leading-tight drop-shadow-lg">
                 Encuentra tu Auto Perfecto en Costa Rica
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">
+              <p className="text-xl text-white leading-relaxed drop-shadow-md">
                 Explora miles de autos de concesionarios y particulares confiables
               </p>
             </div>
