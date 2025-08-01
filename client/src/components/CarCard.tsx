@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
 import CarImage from "@/components/CarImage";
+import { generateCarSlug } from "@/utils/seo";
 
 interface CarCardProps {
   car: Car;
@@ -31,11 +32,13 @@ export default function CarCard({ car }: CarCardProps) {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(parseFloat(car.price));
+  
+  const carSlug = generateCarSlug(car);
 
   return (
     <div 
       className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
-      onClick={() => navigate(`/car/${car.id}`)}
+      onClick={() => navigate(`/car/${carSlug}`)}
     >
       <CarImage
         imagePath={car.images?.[0] || "https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"}
@@ -76,7 +79,7 @@ export default function CarCard({ car }: CarCardProps) {
           className="w-full mt-4 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
           onClick={(e) => {
             e.stopPropagation();
-            navigate(`/car/${car.id}`);
+            navigate(`/car/${carSlug}`);
           }}
         >
           {t('car.viewDetails')}

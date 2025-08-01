@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /car/
+Allow: /agency/
+
+Disallow: /dashboard
+Disallow: /add-car
+Disallow: /manage-inventory
+Disallow: /analytics
+Disallow: /profile/edit
+Disallow: /onboarding
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://masautos.replit.app/sitemap.xml

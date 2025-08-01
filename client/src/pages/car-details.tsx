@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import SEO from "@/components/SEO";
+import { generateCarStructuredData } from "@/utils/seo";
 
 // Feature translation mapping
 const getFeatureTranslation = (feature: string, t: any) => {
@@ -80,22 +82,25 @@ interface UserData {
 }
 
 export default function CarDetails() {
-  const { id } = useParams();
+  const { slug, id } = useParams<{ slug?: string; id?: string }>();
   const [, navigate] = useLocation();
   const { t } = useTranslation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
+  // Extract car ID from slug or use direct ID (for backwards compatibility)
+  const carId = slug ? slug.split('-').pop() : id;
+
   // Fetch real car data from API
   const { data: carData, isLoading: carLoading, error: carError } = useQuery({
-    queryKey: ['/api/cars', id],
+    queryKey: ['/api/cars', carId],
     queryFn: async () => {
-      const response = await fetch(`/api/cars/${id}`);
+      const response = await fetch(`/api/cars/${carId}`);
       if (!response.ok) {
         throw new Error('Car not found');
       }
       return response.json();
     },
-    enabled: !!id
+    enabled: !!carId
   });
 
   // Fetch seller data from API
@@ -111,43 +116,70 @@ export default function CarDetails() {
     enabled: !!carData?.userId
   });
 
+  // Generate SEO data
+  const seoTitle = carData ? t('seo.carTitle', {
+    year: carData.year,
+    make: carData.make,
+    model: carData.model,
+    price: new Intl.NumberFormat('es-CR').format(parseFloat(carData.price)),
+    currency: carData.currency
+  }) : undefined;
+
+  const seoDescription = carData ? t('seo.carDescription', {
+    year: carData.year,
+    make: carData.make,
+    model: carData.model,
+    condition: t(`condition.${carData.condition}`),
+    mileage: new Intl.NumberFormat('es-CR').format(carData.mileage),
+    price: new Intl.NumberFormat('es-CR').format(parseFloat(carData.price)),
+    currency: carData.currency,
+    type: t(`type.${carData.type}`),
+    fuelType: t(`fuel.${carData.fuelType}`)
+  }) : undefined;
+
   if (carLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
-        <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="animate-pulse">
-            <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-              <div className="lg:col-span-3">
-                <div className="h-96 bg-gray-200 rounded-lg mb-8"></div>
-                <div className="space-y-4">
-                  <div className="h-6 bg-gray-200 rounded w-3/4"></div>
-                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+      <>
+        <SEO title="Cargando..." noIndex={true} />
+        <div className="min-h-screen bg-gray-50">
+          <Header />
+          <div className="max-w-7xl mx-auto px-4 py-8">
+            <div className="animate-pulse">
+              <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div className="lg:col-span-3">
+                  <div className="h-96 bg-gray-200 rounded-lg mb-8"></div>
+                  <div className="space-y-4">
+                    <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                  </div>
                 </div>
-              </div>
-              <div className="lg:col-span-1">
-                <div className="h-64 bg-gray-200 rounded-lg"></div>
+                <div className="lg:col-span-1">
+                  <div className="h-64 bg-gray-200 rounded-lg"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   if (carError || !carData) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
-        <div className="max-w-7xl mx-auto px-4 py-8 text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('car.notFound')}</h1>
-          <p className="text-gray-600 mb-8">{t('car.notFoundDesc')}</p>
-          <Button onClick={() => navigate("/")} className="bg-orange-primary hover:bg-orange-600">
-            {t('common.backToHome')}
-          </Button>
+      <>
+        <SEO title="Auto no encontrado" noIndex={true} />
+        <div className="min-h-screen bg-gray-50">
+          <Header />
+          <main className="max-w-7xl mx-auto px-4 py-8 text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('car.notFound')}</h1>
+            <p className="text-gray-600 mb-8">{t('car.notFoundDesc')}</p>
+            <Button onClick={() => navigate("/")} className="bg-orange-primary hover:bg-orange-600">
+              {t('common.backToHome')}
+            </Button>
+          </main>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -180,8 +212,16 @@ export default function CarDetails() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <>
+      <SEO 
+        title={seoTitle}
+        description={seoDescription}
+        image={carData.images?.[0] || "/placeholder-car.jpg"}
+        type="product"
+        structuredData={generateCarStructuredData(carData, sellerData)}
+      />
+      <div className="min-h-screen bg-gray-50">
+        <Header />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
@@ -552,5 +592,6 @@ export default function CarDetails() {
         </div>
       </div>
     </div>
+    </>
   );
 }

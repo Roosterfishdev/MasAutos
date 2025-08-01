@@ -1,0 +1,72 @@
+Set up the frontend structure of a React app to follow modern SEO best practices for a car marketplace site. The goal is to ensure clean indexing, rich previews, and visibility for key pages (like listings, agency profiles, homepage, etc.).
+
+✅ Required Structure and Best Practices:
+Semantic HTML
+
+Use proper HTML5 tags: <header>, <main>, <section>, <article>, <footer>, etc.
+
+Use <h1> only once per page (e.g. listing title), with logical heading hierarchy (<h2>, <h3>, etc.)
+
+Meta Tags for SEO & Social Sharing
+
+Use react-helmet-async or similar to dynamically set:
+
+<title> (e.g. “2019 Toyota Hilux – $25,000 | AutoCR”)
+
+<meta name="description">
+
+Open Graph tags (og:title, og:description, og:image, og:url)
+
+Twitter Card meta tags
+
+SEO-Friendly URLs
+
+Listings: /car/2019-toyota-hilux-123abc
+
+Agencies: /agency/nombre-del-agencia
+
+Avoid using query params as primary routing structure
+
+Unique and Indexable Pages
+
+Ensure each car listing is rendered on its own page with a unique URL and metadata
+
+Use SSR (if Next.js) or prerender key views if needed
+
+Ensure search crawlers can access public listings without JavaScript dependency
+
+JSON-LD Structured Data
+
+Add schema.org markup for car listings using JSON-LD:
+
+Use @type: Vehicle with fields like brand, model, price, mileage, etc.
+
+Add Organization schema for the platform or dealer pages
+
+Image Alt Tags
+
+All listing images should include meaningful alt attributes
+
+Mobile-Friendly & Fast
+
+Responsive layout
+
+Lighthouse score above 90 for Performance, Accessibility, and SEO
+
+Lazy-load images if needed
+
+Language & Locale
+
+Use lang="es" or lang="en" in the HTML tag depending on selected language
+
+Declare <meta name="language" content="es-CR"> (or en-CR) as needed
+
+Sitemap & Robots.txt
+
+Generate sitemap automatically (can be static or via backend job)
+
+Add a robots.txt file that allows crawlers to index /car/ and /agency/ pages
+
+Canonical URLs
+
+Use canonical tags to avoid duplicate content issues (especially for filters or localized versions)

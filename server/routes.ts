@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCarSchema, insertUserSchema, loginSchema, signupSchema, agencySignupSchema, carListingSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
+import { generateSitemap } from "./sitemap";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // User profile routes for Supabase Auth integration
@@ -180,6 +181,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ message: "Failed to delete car" });
+    }
+  });
+
+  // Sitemap route
+  app.get("/sitemap.xml", async (req, res) => {
+    try {
+      const cars = await storage.getCars();
+      const sitemap = generateSitemap(cars);
+      
+      res.set({
+        'Content-Type': 'application/xml',
+        'Cache-Control': 'public, max-age=3600'
+      });
+      res.send(sitemap);
+    } catch (error) {
+      console.error('[sitemap] Error generating sitemap:', error);
+      res.status(500).send('Error generating sitemap');
     }
   });
 

@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import CarCard from "@/components/CarCard";
 import Stats from "@/components/Stats";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { useQuery } from "@tanstack/react-query";
 import { type Car } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { AlertCircle, Car as CarIcon, Truck, ArrowRight, ChevronLeft, ChevronRight, Calendar, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { popularMakesInCostaRica } from "@/lib/car-makes";
+import { generateWebsiteStructuredData } from "@/utils/seo";
 
 // Vehicle types data with icons
 const vehicleTypes = [
@@ -57,11 +59,13 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <Hero />
-      
-      {/* Featured Cars Section */}
+    <>
+      <SEO structuredData={generateWebsiteStructuredData()} />
+      <div className="min-h-screen bg-white">
+        <Header />
+        <Hero />
+        
+        {/* Featured Cars Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-8">
@@ -257,7 +261,8 @@ export default function Home() {
       </section>
 
       <Stats />
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 }

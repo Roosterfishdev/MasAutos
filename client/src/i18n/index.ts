@@ -862,6 +862,14 @@ const resources = {
       "footer.termsOfService": "Términos de Servicio",
       "footer.cookiePolicy": "Política de Cookies",
       
+      // SEO
+      "seo.defaultTitle": "MasAutos - Compra y Vende Autos en Costa Rica",
+      "seo.defaultDescription": "Encuentra tu auto perfecto o vende el tuyo en la plataforma líder de autos en Costa Rica. Miles de vehículos disponibles con precios transparentes.",
+      "seo.carTitle": "{{year}} {{make}} {{model}} - {{price}} {{currency}}",
+      "seo.carDescription": "{{year}} {{make}} {{model}} en {{condition}} con {{mileage}} km. Precio: {{price}} {{currency}}. {{type}} {{fuelType}} en Costa Rica.",
+      "seo.agencyTitle": "{{name}} - Concesionario de Autos",
+      "seo.agencyDescription": "{{name}} - Concesionario autorizado en {{location}}. Encuentra los mejores autos nuevos y usados con garantía y financiamiento.",
+      
       // Car Conditions
       "condition.new": "Nuevo",
       "condition.excellent": "Excelente",
@@ -975,7 +983,17 @@ const resources = {
       "seller.whatsapp": "WhatsApp",
       "seller.email": "Enviar Email",
       "seller.safetyTitle": "Consejo de Seguridad",
-      "seller.safetyTip": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera."
+      "seller.safetyTip": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera.",
+      
+      // SEO Translations
+      "seo": {
+        "home": {
+          "title": "MasAutos - Compra y Venta de Autos en Costa Rica",
+          "description": "Encuentra el auto perfecto en MasAutos, el marketplace líder de vehículos en Costa Rica. Compra y vende autos usados y nuevos con confianza."
+        },
+        "carTitle": "{{year}} {{make}} {{model}} - {{price}} {{currency}} | MasAutos Costa Rica",
+        "carDescription": "Compra este {{year}} {{make}} {{model}} en {{condition}} con {{mileage}} km por {{price}} {{currency}}. {{type}} con motor {{fuelType}}. ¡Ver detalles en MasAutos!"
+      }
     }
   }
 };
