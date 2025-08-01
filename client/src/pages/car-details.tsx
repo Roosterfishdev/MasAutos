@@ -93,9 +93,13 @@ export default function CarDetails() {
       if (!response.ok) {
         throw new Error('Car not found');
       }
-      return response.json();
+      const data = await response.json();
+      console.log('Car data received:', data); // Debug log
+      return data;
     },
-    enabled: !!id
+    enabled: !!id,
+    staleTime: 0, // Force fresh data
+    refetchOnMount: true
   });
 
   // Fetch seller data from API
@@ -307,6 +311,7 @@ export default function CarDetails() {
                       </span>
                     </div>
                   )}
+                  {console.log('Plate number check:', carData.plateNumber)}
                   {carData.transmission && (
                     <div className="flex justify-between py-2">
                       <span className="text-gray-600">{t('car.transmission')}:</span>
