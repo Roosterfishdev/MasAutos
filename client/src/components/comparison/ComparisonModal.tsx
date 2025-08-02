@@ -35,19 +35,9 @@ export default function ComparisonModal() {
     <Dialog open={isFullCompareOpen} onOpenChange={setFullCompareOpen}>
       <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-center justify-between">
-            <DialogTitle className="text-2xl font-bold text-gray-900">
-              {t('comparison.compareVehicles')}
-            </DialogTitle>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={clearCompare}
-              className="text-red-600 border-red-200 hover:bg-red-50"
-            >
-              {t('comparison.clearAll')}
-            </Button>
-          </div>
+          <DialogTitle className="text-2xl font-bold text-gray-900">
+            {t('comparison.compareVehicles')}
+          </DialogTitle>
         </DialogHeader>
 
         {compareVehicles.length === 0 ? (
@@ -61,74 +51,64 @@ export default function ComparisonModal() {
             </p>
           </div>
         ) : (
-          <div className="space-y-6">
-            {/* Vehicle Images and Basic Info */}
-            <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${compareVehicles.length}, 1fr)` }}>
-              {compareVehicles.map((vehicle) => (
-                <Card key={vehicle.id} className="relative">
-                  <button
-                    onClick={() => removeFromCompare(vehicle.id)}
-                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 z-10"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                  <CardContent className="p-4">
-                    <div className="aspect-video bg-gray-100 rounded-lg mb-4 overflow-hidden">
-                      {vehicle.images && vehicle.images.length > 0 ? (
-                        <img 
-                          src={vehicle.images[0]} 
-                          alt={`${vehicle.make} ${vehicle.model}`}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
-                          <Car className="h-12 w-12" />
-                        </div>
-                      )}
-                    </div>
-                    <h3 className="font-bold text-lg text-gray-900 mb-1">
-                      {vehicle.year} {vehicle.make} {vehicle.model}
-                    </h3>
-                    <p className="text-2xl font-bold text-[#FF6107]">
-                      ₡{parseFloat(vehicle.price).toLocaleString()}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Comparison Table */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5" />
-                  {t('comparison.specifications')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {comparisonFields.map((field) => (
-                    <div key={field.key} className="border-b border-gray-100 pb-4 last:border-b-0">
-                      <div className="grid gap-4" style={{ gridTemplateColumns: `200px repeat(${compareVehicles.length}, 1fr)` }}>
-                        <div className="flex items-center gap-2 font-medium text-gray-700">
-                          {typeof field.icon === 'string' ? (
-                            <span className="text-[#FF6107] font-bold">{field.icon}</span>
-                          ) : (
-                            <field.icon className="h-4 w-4 text-[#FF6107]" />
-                          )}
-                          {field.label}
-                        </div>
-                        {compareVehicles.map((vehicle) => (
-                          <div key={vehicle.id} className="text-gray-900 font-medium">
-                            {field.format((vehicle as any)[field.key])}
-                          </div>
-                        ))}
+          <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${compareVehicles.length}, 1fr)` }}>
+            {compareVehicles.map((vehicle) => (
+              <Card key={vehicle.id} className="relative">
+                <button
+                  onClick={() => removeFromCompare(vehicle.id)}
+                  className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 z-10"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+                <CardContent className="p-4">
+                  {/* Vehicle Image and Basic Info */}
+                  <div className="aspect-video bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    {vehicle.images && vehicle.images.length > 0 ? (
+                      <img 
+                        src={vehicle.images[0]} 
+                        alt={`${vehicle.make} ${vehicle.model}`}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-gray-400">
+                        <Car className="h-12 w-12" />
                       </div>
+                    )}
+                  </div>
+                  <h3 className="font-bold text-lg text-gray-900 mb-1">
+                    {vehicle.year} {vehicle.make} {vehicle.model}
+                  </h3>
+                  <p className="text-2xl font-bold text-[#FF6107] mb-4">
+                    ₡{parseFloat(vehicle.price).toLocaleString()}
+                  </p>
+
+                  {/* Specifications within the same card */}
+                  <div className="border-t pt-4">
+                    <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-[#FF6107]" />
+                      {t('comparison.specifications')}
+                    </h4>
+                    <div className="space-y-3">
+                      {comparisonFields.map((field) => (
+                        <div key={field.key} className="flex justify-between items-center py-1">
+                          <span className="flex items-center gap-2 text-sm text-gray-600">
+                            {typeof field.icon === 'string' ? (
+                              <span className="text-[#FF6107] font-bold text-xs">{field.icon}</span>
+                            ) : (
+                              <field.icon className="h-3 w-3 text-[#FF6107]" />
+                            )}
+                            {field.label}
+                          </span>
+                          <span className="text-sm font-medium text-gray-900">
+                            {field.format((vehicle as any)[field.key])}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
 
             {/* Features Comparison */}
             <Card>
