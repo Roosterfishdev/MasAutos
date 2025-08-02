@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from '@
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { X, Car, Fuel, Gauge, Calendar, MapPin, Palette, Cog, FileText } from 'lucide-react'
+import { X, Car, Fuel, Gauge, Calendar, MapPin, Palette, Cog, FileText, Check, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 // Helper function to format mileage
 const formatMileage = (mileage: number) => {
@@ -30,6 +30,13 @@ export default function ComparisonModal() {
     { key: 'exteriorColor', label: t('cars.exteriorColor'), icon: Palette, format: (value: string | null) => value || t('common.notSpecified') },
     { key: 'condition', label: t('cars.condition'), icon: MapPin, format: (value: string) => t(`condition.${value}`) },
   ]
+
+  // Get all unique features from all vehicles for consistent comparison
+  const allFeatures = Array.from(
+    new Set(
+      compareVehicles.flatMap(vehicle => vehicle.features || [])
+    )
+  ).sort()
 
   return (
     <Dialog open={isFullCompareOpen} onOpenChange={setFullCompareOpen}>
@@ -106,6 +113,35 @@ export default function ComparisonModal() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Features within the same card */}
+                  {allFeatures.length > 0 && (
+                    <div className="border-t pt-4 mt-4">
+                      <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                        <Settings className="h-4 w-4 text-[#FF6107]" />
+                        {t('comparison.features')}
+                      </h4>
+                      <div className="space-y-2">
+                        {allFeatures.map((feature) => {
+                          const hasFeature = vehicle.features?.includes(feature) || false
+                          return (
+                            <div key={feature} className="flex items-center gap-2 py-1">
+                              <Check 
+                                className={`h-3 w-3 ${
+                                  hasFeature ? 'text-[#FF6107]' : 'text-gray-300'
+                                }`} 
+                              />
+                              <span className={`text-sm ${
+                                hasFeature ? 'font-medium text-gray-900' : 'text-gray-400'
+                              }`}>
+                                {t(`features.${feature}`, feature)}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
