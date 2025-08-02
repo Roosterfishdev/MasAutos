@@ -48,6 +48,7 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - Robust image upload system with compression, validation, and data URL fallback.
 - Supabase Auth integration for secure user authentication and management.
 - Comprehensive SEO implementation with react-helmet-async, structured data (JSON-LD), SEO-friendly URLs, robots.txt, and dynamic sitemap generation (completed August 2025).
+- Car brand logo integration using @cardog-icons/react library with logos displayed in Hero search filters, Buy page filters, and Browse by Manufacturer grid section (completed August 2025).
 
 ### Feature Specifications
 - **User Management**: Complete authentication system with email/password, roles (individual/agency), personal info.
@@ -69,3 +70,4 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - **vite**: Build tool and dev server.
 - **typescript**: Type checking and compilation.
 - **drizzle-kit**: Database migration tool.
+- **@cardog-icons/react**: Official car brand logos library for visual brand recognition.
