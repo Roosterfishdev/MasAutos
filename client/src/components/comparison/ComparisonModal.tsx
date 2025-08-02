@@ -21,14 +21,14 @@ export default function ComparisonModal() {
   const { t } = useTranslation()
 
   const comparisonFields = [
-    { key: 'price', label: t('cars.price'), icon: '₡', format: (value: string) => `₡${parseFloat(value).toLocaleString()}` },
-    { key: 'year', label: t('cars.year'), icon: Calendar, format: (value: number) => value.toString() },
-    { key: 'mileage', label: t('cars.mileage'), icon: Gauge, format: (value: number) => formatMileage(value) },
-    { key: 'fuelType', label: t('cars.fuelType'), icon: Fuel, format: (value: string) => t(`fuel.${value}`) },
-    { key: 'transmission', label: t('cars.transmission'), icon: Cog, format: (value: string | null) => value ? t(`transmission.${value}`) : t('common.notSpecified') },
-    { key: 'engineSize', label: t('cars.engineSize'), icon: Car, format: (value: string | null) => value || t('common.notSpecified') },
-    { key: 'exteriorColor', label: t('cars.exteriorColor'), icon: Palette, format: (value: string | null) => value || t('common.notSpecified') },
-    { key: 'condition', label: t('cars.condition'), icon: MapPin, format: (value: string) => t(`condition.${value}`) },
+    { key: 'price', label: t('car.price'), icon: '₡', format: (value: string) => `₡${parseFloat(value).toLocaleString()}` },
+    { key: 'year', label: t('car.year'), icon: Calendar, format: (value: number) => value.toString() },
+    { key: 'mileage', label: t('car.mileage'), icon: Gauge, format: (value: number) => formatMileage(value) },
+    { key: 'fuelType', label: t('car.fuelType'), icon: Fuel, format: (value: string) => t(`fuel.${value}`) },
+    { key: 'transmission', label: t('car.transmission'), icon: Cog, format: (value: string | null) => value ? t(`transmission.${value}`) : t('common.notSpecified') },
+    { key: 'engineSize', label: t('car.engineSize'), icon: Car, format: (value: string | null) => value || t('common.notSpecified') },
+    { key: 'exteriorColor', label: t('car.exteriorColor'), icon: Palette, format: (value: string | null) => value || t('common.notSpecified') },
+    { key: 'condition', label: t('car.condition'), icon: MapPin, format: (value: string) => t(`condition.${value}`) },
   ]
 
   // Get all unique features from all vehicles for consistent comparison
