@@ -50,7 +50,7 @@ interface OnboardingProfileFormProps {
 export default function OnboardingProfileForm({ role, onComplete, onBack }: OnboardingProfileFormProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [selectedProvincia, setSelectedProvincia] = useState<string>("");
   const [profileImage, setProfileImage] = useState<File | null>(null);
@@ -140,6 +140,9 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
         description: t('onboarding.profileCreatedDesc'),
       });
 
+      // Refresh user data to get the updated role and profile
+      await refreshUser();
+      
       onComplete();
     } catch (error: any) {
       toast({

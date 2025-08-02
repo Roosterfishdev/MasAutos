@@ -17,6 +17,7 @@ interface AuthContextType {
   signUp: (email: string, password: string, userData: any) => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
+  refreshUser: () => Promise<void>
   loading: boolean
 }
 
@@ -168,11 +169,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error
   }
 
+  const refreshUser = async () => {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (session?.user) {
+      await fetchUserProfile(session.user)
+    }
+  }
+
   const value = {
     user,
     signUp,
     signIn,
     signOut,
+    refreshUser,
     loading,
   }
 
