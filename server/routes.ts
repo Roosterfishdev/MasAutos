@@ -298,6 +298,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Currency conversion endpoint
+  app.get("/api/currency/convert", async (req, res) => {
+    try {
+      const { amount, from, to } = req.query;
+      
+      if (!amount || !from || !to) {
+        return res.status(400).json({ message: "Missing required parameters: amount, from, to" });
+      }
+      
+      const numAmount = parseFloat(amount as string);
+      if (isNaN(numAmount)) {
+        return res.status(400).json({ message: "Invalid amount" });
+      }
+      
+      if (from === to) {
+        return res.json({ convertedAmount: numAmount, rate: 1 });
+      }
+      
+      // Get exchange rate from FreeCurrencyAPI
+      const response = await fetch(
+        `https://api.freecurrencyapi.com/v1/latest?apikey=${process.env.FREECURRENCY_API_KEY}&currencies=CRC&base_currency=USD`
+      );
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch exchange rate');
+      }
+      
+      const data = await response.json();
+      const usdToCrcRate = data.data.CRC;
+      
+      let convertedAmount: number;
+      let rate: number;
+      
+      if (from === 'USD' && to === 'CRC') {
+        convertedAmount = numAmount * usdToCrcRate;
+        rate = usdToCrcRate;
+      } else if (from === 'CRC' && to === 'USD') {
+        convertedAmount = numAmount / usdToCrcRate;
+        rate = 1 / usdToCrcRate;
+      } else {
+        return res.status(400).json({ message: "Unsupported currency pair" });
+      }
+      
+      res.json({ convertedAmount, rate });
+    } catch (error) {
+      console.error('Currency conversion error:', error);
+      // Fallback rates if API fails
+      const fallbackRate = 520; // Approximate USD to CRC rate
+      const numAmount = parseFloat(req.query.amount as string);
+      
+      let convertedAmount: number;
+      if (req.query.from === 'USD' && req.query.to === 'CRC') {
+        convertedAmount = numAmount * fallbackRate;
+      } else {
+        convertedAmount = numAmount / fallbackRate;
+      }
+      
+      res.json({ 
+        convertedAmount, 
+        rate: req.query.from === 'USD' ? fallbackRate : 1/fallbackRate,
+        fallback: true 
+      });
+    }
+  });
+
   // Sitemap route
   app.get("/sitemap.xml", async (req, res) => {
     try {

@@ -23,6 +23,7 @@ import Header from "@/components/Header";
 import ListingSuccess from "@/components/ListingSuccess";
 import { Progress } from "@/components/ui/progress";
 import { uploadCarImage } from "@/lib/storage";
+import { CurrencyInput } from "@/components/CurrencyInput";
 import type { z } from "zod";
 
 type CarListingData = z.infer<typeof insertCarSchema>;
@@ -124,7 +125,7 @@ export default function AddCar() {
       year: new Date().getFullYear(),
       mileage: 0,
       price: "",
-      currency: "USD",
+      currency: "CRC",
       condition: "used",
       fuelType: "gas",
       plateNumber: "",
@@ -636,32 +637,15 @@ export default function AddCar() {
           name="price"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('car.price')} *</FormLabel>
-              <div className="flex">
-                <FormField
-                  control={form.control}
-                  name="currency"
-                  render={({ field: currencyField }) => (
-                    <Select onValueChange={currencyField.onChange} value={currencyField.value}>
-                      <SelectTrigger className="w-20">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="USD">USD</SelectItem>
-                        <SelectItem value="CRC">CRC</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  )}
-                />
-                <FormControl>
-                  <Input 
-                    type="text" 
-                    placeholder={t('car.enterPrice')}
-                    className="flex-1 ml-2"
-                    {...field}
-                  />
-                </FormControl>
-              </div>
+              <CurrencyInput
+                value={typeof field.value === 'string' ? parseFloat(field.value) || 0 : 0}
+                currency={form.watch("currency") as 'USD' | 'CRC'}
+                onValueChange={(value) => field.onChange(value.toString())}
+                onCurrencyChange={(currency) => form.setValue("currency", currency)}
+                label={`${t('car.price')} *`}
+                placeholder={t('car.enterPrice')}
+                error={form.formState.errors.price?.message}
+              />
               <FormMessage />
             </FormItem>
           )}

@@ -7,6 +7,7 @@ import CarImage from "@/components/CarImage";
 import { generateCarSlug } from "@/utils/seo";
 import { useComparison } from "@/contexts/ComparisonContext";
 import { BarChart3, Check } from "lucide-react";
+import { PriceDisplay } from "@/components/PriceDisplay";
 
 interface CarCardProps {
   car: Car;
@@ -29,12 +30,6 @@ export default function CarCard({ car }: CarCardProps) {
   const [, navigate] = useLocation();
   const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
   const statusBadge = getStatusBadge(car.features || []);
-  const formattedPrice = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(parseFloat(car.price));
   
   const carSlug = generateCarSlug(car);
   const isInComparison = isInCompare(car.id);
@@ -61,8 +56,13 @@ export default function CarCard({ car }: CarCardProps) {
             </Badge>
           )}
         </div>
-        <div className="text-2xl font-bold text-orange-primary mb-3">
-          {formattedPrice}
+        <div className="mb-3">
+          <PriceDisplay 
+            price={parseFloat(car.price)} 
+            currency={(car.currency as 'USD' | 'CRC') || 'CRC'} 
+            primaryClassName="text-xl font-bold text-gray-900"
+            secondaryClassName="text-sm text-gray-600"
+          />
         </div>
         <div className="space-y-2 text-sm text-gray-600">
           <div className="flex justify-between">

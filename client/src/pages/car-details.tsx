@@ -53,6 +53,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import Header from "@/components/Header";
 import CarImage from "@/components/CarImage";
+import { PriceDisplay } from "@/components/PriceDisplay";
 import { type Car } from "@shared/schema";
 
 interface UserData {
@@ -242,9 +243,12 @@ export default function CarDetails() {
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
                 {carData.year} {carData.make} {carData.model}
               </h1>
-              <p className="text-3xl font-bold text-orange-primary">
-                {formatPrice(carData.price)}
-              </p>
+              <PriceDisplay 
+                price={parseFloat(carData.price)} 
+                currency={(carData.currency as 'USD' | 'CRC') || 'CRC'} 
+                primaryClassName="text-3xl font-bold text-orange-primary"
+                secondaryClassName="text-lg text-gray-600"
+              />
             </div>
 
             {/* Image Gallery */}
