@@ -3,10 +3,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
-import CarImage from "@/components/CarImage";
+import CarImageCarousel from "@/components/CarImageCarousel";
 import { generateCarSlug } from "@/utils/seo";
 import { useComparison } from "@/contexts/ComparisonContext";
-import { BarChart3, Check } from "lucide-react";
+import { BarChart3, Check, Gauge, Calendar, Award } from "lucide-react";
 import { PriceDisplay } from "@/components/PriceDisplay";
 
 interface CarCardProps {
@@ -35,20 +35,29 @@ export default function CarCard({ car }: CarCardProps) {
   const isInComparison = isInCompare(car.id);
   const canAddToCompare = compareVehicles.length < 4;
 
+  // Format engine size from cc to L (e.g., 2000cc -> 2.0L)
+  const formatEngineSize = (engineSize: number) => {
+    if (!engineSize) return null;
+    const liters = (engineSize / 1000).toFixed(1);
+    return `${liters}L`;
+  };
+
   return (
     <div 
       className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
       onClick={() => navigate(`/car/${carSlug}`)}
     >
-      <CarImage
-        imagePath={car.images?.[0] || "https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"}
+      <CarImageCarousel
+        images={car.images || []}
         alt={`${car.year} ${car.make} ${car.model}`}
-        className="w-full h-48 object-cover"
+        className="w-full"
       />
-      <div className="p-5">
+      
+      <div className="p-4">
+        {/* Title */}
         <div className="flex justify-between items-start mb-3">
           <h4 className="text-lg font-semibold text-gray-900">
-            {car.year} {car.make} {car.model}
+            {car.make} {car.model} | {car.year}
           </h4>
           {statusBadge && (
             <Badge variant={statusBadge.variant} className="text-xs">
@@ -56,34 +65,64 @@ export default function CarCard({ car }: CarCardProps) {
             </Badge>
           )}
         </div>
-        <div className="mb-3">
+        
+        {/* Price with larger USD text */}
+        <div className="mb-4">
           <PriceDisplay 
             price={parseFloat(car.price)} 
             currency={(car.currency as 'USD' | 'CRC') || 'CRC'} 
             primaryClassName="text-xl font-bold text-gray-900"
-            secondaryClassName="text-sm text-gray-600"
+            secondaryClassName="text-base text-gray-600"
           />
         </div>
-        <div className="space-y-2 text-sm text-gray-600">
-          <div className="flex justify-between">
-            <span>{t('car.year')}:</span>
-            <span className="text-blue-primary font-medium">{car.year}</span>
+        
+        {/* Car details with icons */}
+        <div className="space-y-2 text-sm text-gray-600 mb-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <Gauge className="h-4 w-4 mr-1 text-blue-500" />
+              <span>{t('car.mileage')}:</span>
+            </div>
+            <span className="font-medium">{car.mileage.toLocaleString()} km</span>
           </div>
-          <div className="flex justify-between">
-            <span>{t('car.mileage')}:</span>
-            <span className="text-blue-primary font-medium">
-              {car.mileage.toLocaleString()} {t('car.miles')}
-            </span>
+          
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <Calendar className="h-4 w-4 mr-1 text-blue-500" />
+              <span>{t('car.year')}:</span>
+            </div>
+            <span className="font-medium">{car.year}</span>
           </div>
-          <div className="flex justify-between">
-            <span>{t('car.condition')}:</span>
-            <span className="text-blue-primary font-medium">{t(`condition.${car.condition}`)}</span>
+          
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <Award className="h-4 w-4 mr-1 text-blue-500" />
+              <span>{t('car.condition')}:</span>
+            </div>
+            <span className="font-medium">{t(`condition.${car.condition}`)}</span>
           </div>
         </div>
         
-        <div className="flex gap-2 mt-4">
+        {/* Divider */}
+        <div className="border-t border-gray-200 my-3"></div>
+        
+        {/* Additional info with orange dots */}
+        <div className="flex items-center text-sm text-gray-600 mb-4 flex-wrap">
+          <span>{t(`transmission.${car.transmission}`)}</span>
+          <span className="mx-2 text-[#FF6107]">•</span>
+          <span>{t(`fuel.${car.fuelType}`)}</span>
+          {car.engineSize && (
+            <>
+              <span className="mx-2 text-[#FF6107]">•</span>
+              <span>{formatEngineSize(Number(car.engineSize))}</span>
+            </>
+          )}
+        </div>
+        
+        {/* Action buttons */}
+        <div className="flex gap-2">
           <Button 
-            className="flex-1 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            className="flex-1 bg-[#FF6107] hover:bg-[#E55A06] text-white py-2 rounded-lg font-medium transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               navigate(`/car/${carSlug}`);
