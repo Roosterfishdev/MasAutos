@@ -39,21 +39,14 @@ export default function ComparisonModal() {
             <DialogTitle className="text-2xl font-bold text-gray-900">
               {t('comparison.compareVehicles')}
             </DialogTitle>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={clearCompare}
-                className="text-red-600 border-red-200 hover:bg-red-50"
-              >
-                {t('comparison.clearAll')}
-              </Button>
-              <DialogClose asChild>
-                <Button variant="ghost" size="sm">
-                  <X className="h-4 w-4" />
-                </Button>
-              </DialogClose>
-            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={clearCompare}
+              className="text-red-600 border-red-200 hover:bg-red-50"
+            >
+              {t('comparison.clearAll')}
+            </Button>
           </div>
         </DialogHeader>
 
@@ -96,15 +89,9 @@ export default function ComparisonModal() {
                     <h3 className="font-bold text-lg text-gray-900 mb-1">
                       {vehicle.year} {vehicle.make} {vehicle.model}
                     </h3>
-                    <p className="text-2xl font-bold text-[#FF6107] mb-2">
+                    <p className="text-2xl font-bold text-[#FF6107]">
                       ₡{parseFloat(vehicle.price).toLocaleString()}
                     </p>
-                    <Badge 
-                      variant={vehicle.status === 'available' ? 'default' : 'secondary'}
-                      className="mb-2"
-                    >
-                      {t(`cars.status.${vehicle.status}`)}
-                    </Badge>
                   </CardContent>
                 </Card>
               ))}
