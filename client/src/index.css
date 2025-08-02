@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -60,7 +60,7 @@
   }
 
   body {
-    @apply font-inter antialiased bg-background text-foreground;
+    @apply font-dm-sans antialiased bg-background text-foreground;
   }
 }
 
@@ -97,7 +97,7 @@
     background-color: hsl(225, 100%, 40%);
   }
   
-  .font-inter {
-    font-family: 'Inter', sans-serif;
+  .font-dm-sans {
+    font-family: 'DM Sans', sans-serif;
   }
 }
