@@ -146,37 +146,7 @@ export default function ComparisonModal() {
               </Card>
             ))}
 
-            {/* Features Comparison */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Cog className="h-5 w-5" />
-                  {t('comparison.features')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${compareVehicles.length}, 1fr)` }}>
-                  {compareVehicles.map((vehicle) => (
-                    <div key={vehicle.id}>
-                      <h4 className="font-medium text-gray-900 mb-3">
-                        {vehicle.make} {vehicle.model}
-                      </h4>
-                      <div className="space-y-2">
-                        {vehicle.features && vehicle.features.length > 0 ? (
-                          vehicle.features.map((feature, index) => (
-                            <Badge key={index} variant="outline" className="mr-2 mb-2">
-                              {feature}
-                            </Badge>
-                          ))
-                        ) : (
-                          <p className="text-gray-500 text-sm">{t('comparison.noFeatures')}</p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+
           </div>
         )}
       </DialogContent>
