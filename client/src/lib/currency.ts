@@ -55,7 +55,7 @@ export function formatCurrency({ currency, amount }: CurrencyFormatOptions): str
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
+      maximumFractionDigits: amount >= 1000 ? 0 : 2,
     }).format(amount);
   } else {
     return new Intl.NumberFormat('es-CR', {
@@ -112,12 +112,12 @@ export async function formatPriceWithConversion({ price, currency, showBothCurre
     if (currency === 'USD') {
       return { 
         primary: secondaryPrice, // CRC
-        secondary: `~${primaryPrice}` // USD
+        secondary: primaryPrice // USD
       };
     } else {
       return { 
         primary: primaryPrice, // CRC
-        secondary: `~${formatCurrency({ currency: 'USD', amount: convertedAmount })}` // USD
+        secondary: formatCurrency({ currency: 'USD', amount: convertedAmount }) // USD
       };
     }
   } catch (error) {
