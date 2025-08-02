@@ -5,7 +5,7 @@ import { User } from '@supabase/supabase-js'
 interface ExtendedUser {
   id: string
   email: string
-  role: string
+  role: string | null // Allow null for new users who need onboarding
   firstName?: string
   lastName?: string
   phone?: string
@@ -59,15 +59,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: supabaseUser.id,
           email: supabaseUser.email!,
           role: null, // No role set yet - indicates needs onboarding
-          firstName: null,
-          lastName: null,
-          phone: null,
+          firstName: undefined,
+          lastName: undefined,
+          phone: undefined,
         }
         setUser(newUser)
         
         // If we're not already on onboarding page, redirect there
         if (!window.location.pathname.includes('/onboarding')) {
-          window.location.href = '/onboarding';
+          console.log('Redirecting new OAuth user to onboarding...')
+          // For OAuth users, we need a slightly longer delay to ensure the redirect URL processing is complete
+          setTimeout(() => {
+            window.location.href = '/onboarding';
+          }, 500);
         }
       } else {
         console.error('Failed to fetch user profile')
@@ -95,7 +99,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.log('Auth state changed:', event, session?.user?.email, session?.user?.id)
       
       if (session?.user) {
-        await fetchUserProfile(session.user)
+        // Special handling for OAuth sign-ins (like Google)
+        if (event === 'SIGNED_IN') {
+          console.log('New sign-in detected, checking user profile...')
+          // Check if this is a new OAuth user by trying to fetch their profile
+          await fetchUserProfile(session.user)
+        } else {
+          await fetchUserProfile(session.user)
+        }
       } else {
         setUser(null)
       }
