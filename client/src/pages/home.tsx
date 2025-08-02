@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { AlertCircle, Car as CarIcon, Truck, ArrowRight, ChevronLeft, ChevronRight, Calendar, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { popularMakesInCostaRica } from "@/lib/car-makes";
+import { CarLogo } from "@/components/CarLogo";
 import { generateWebsiteStructuredData } from "@/utils/seo";
 
 // Vehicle types data with icons
@@ -172,15 +173,16 @@ export default function Home() {
           </div>
           
           {/* Popular manufacturers grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 mb-8">
-            {popularMakesInCostaRica.slice(0, 16).map((make, index) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-8">
+            {popularMakesInCostaRica.slice(0, 14).map((make, index) => (
               <div 
                 key={index}
                 className="bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-colors cursor-pointer border border-gray-200"
+                onClick={() => window.location.href = `/buy?make=${encodeURIComponent(make)}`}
               >
                 <div className="text-center">
                   <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
-                    <span className="text-xs font-semibold text-gray-600">{make.substring(0, 2).toUpperCase()}</span>
+                    <CarLogo make={make} size={24} />
                   </div>
                   <p className="text-sm font-medium text-gray-900 truncate">{make}</p>
                 </div>
