@@ -150,6 +150,7 @@ export default function Home() {
                 <div 
                   key={index} 
                   className="flex-shrink-0 bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 w-40 lg:w-auto"
+                  onClick={() => window.location.href = `/buy?bodyStyle=${encodeURIComponent(vehicle.type)}`}
                 >
                   <div className="text-center">
                     <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">

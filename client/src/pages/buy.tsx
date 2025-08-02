@@ -61,6 +61,30 @@ export default function BuyPage() {
 
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Read URL parameters on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialFilters: Filters = {};
+    
+    if (urlParams.get('make')) initialFilters.make = urlParams.get('make')!;
+    if (urlParams.get('model')) initialFilters.model = urlParams.get('model')!;
+    if (urlParams.get('bodyStyle')) initialFilters.bodyStyle = urlParams.get('bodyStyle')!;
+    if (urlParams.get('fuelType')) initialFilters.fuelType = urlParams.get('fuelType')!;
+    if (urlParams.get('transmission')) initialFilters.transmission = urlParams.get('transmission')!;
+    if (urlParams.get('condition')) initialFilters.condition = urlParams.get('condition')!;
+    if (urlParams.get('minPrice')) initialFilters.minPrice = Number(urlParams.get('minPrice'));
+    if (urlParams.get('maxPrice')) initialFilters.maxPrice = Number(urlParams.get('maxPrice'));
+    if (urlParams.get('minMileage')) initialFilters.minMileage = Number(urlParams.get('minMileage'));
+    if (urlParams.get('maxMileage')) initialFilters.maxMileage = Number(urlParams.get('maxMileage'));
+    if (urlParams.get('minYear')) initialFilters.minYear = Number(urlParams.get('minYear'));
+    if (urlParams.get('maxYear')) initialFilters.maxYear = Number(urlParams.get('maxYear'));
+    if (urlParams.get('features')) initialFilters.features = urlParams.get('features')!.split(',');
+    if (urlParams.get('search')) setSearchTerm(urlParams.get('search')!);
+    if (urlParams.get('page')) setPage(Number(urlParams.get('page')));
+    
+    setFilters(initialFilters);
+  }, []);
   
   // Debounce search term and filters to avoid excessive API calls
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
