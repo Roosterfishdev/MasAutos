@@ -121,7 +121,10 @@ export default function Onboarding() {
         {currentStep === 'confirmation' && (
           <OnboardingConfirmation
             role={selectedRole}
-            onComplete={() => navigate('/dashboard')}
+            onComplete={() => {
+              // Force a full page reload to ensure fresh user data
+              window.location.href = '/dashboard';
+            }}
           />
         )}
       </div>

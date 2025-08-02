@@ -170,9 +170,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const refreshUser = async () => {
+    console.log('RefreshUser called');
     const { data: { session } } = await supabase.auth.getSession()
     if (session?.user) {
+      console.log('Fetching profile for user:', session.user.id);
       await fetchUserProfile(session.user)
+      console.log('Profile fetched, new user state:', user);
     }
   }
 

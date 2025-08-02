@@ -140,9 +140,8 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
         description: t('onboarding.profileCreatedDesc'),
       });
 
-      // Refresh user data to get the updated role and profile
-      await refreshUser();
-      
+      // Navigate to dashboard and force a page reload to ensure fresh user data
+      console.log('Profile created successfully, navigating to dashboard');
       onComplete();
     } catch (error: any) {
       toast({
