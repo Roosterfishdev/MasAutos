@@ -5,6 +5,9 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "./contexts/AuthContext";
+import { ComparisonProvider } from "./contexts/ComparisonContext";
+import ComparisonBar from "./components/comparison/ComparisonBar";
+import ComparisonModal from "./components/comparison/ComparisonModal";
 import Home from "@/pages/home";
 import BuyPage from "@/pages/buy";
 import Login from "@/pages/login";
@@ -49,10 +52,14 @@ function App() {
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
+          <ComparisonProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Router />
+              <ComparisonBar />
+              <ComparisonModal />
+            </TooltipProvider>
+          </ComparisonProvider>
         </AuthProvider>
       </QueryClientProvider>
     </HelmetProvider>

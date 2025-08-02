@@ -74,6 +74,8 @@ export const insertCarSchema = createInsertSchema(cars).omit({
   createdAt: true,
 });
 
+export type Car = typeof cars.$inferSelect;
+
 export const carListingSchema = z.object({
   title: z.string().min(1, "Title is required"),
   make: z.string().min(1, "Make is required"),

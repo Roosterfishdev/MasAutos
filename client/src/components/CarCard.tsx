@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
 import CarImage from "@/components/CarImage";
 import { generateCarSlug } from "@/utils/seo";
+import { useComparison } from "@/contexts/ComparisonContext";
+import { BarChart3, Check } from "lucide-react";
 
 interface CarCardProps {
   car: Car;
@@ -25,6 +27,7 @@ function getStatusBadge(features: string[]) {
 export default function CarCard({ car }: CarCardProps) {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
+  const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
   const statusBadge = getStatusBadge(car.features || []);
   const formattedPrice = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -34,6 +37,8 @@ export default function CarCard({ car }: CarCardProps) {
   }).format(parseFloat(car.price));
   
   const carSlug = generateCarSlug(car);
+  const isInComparison = isInCompare(car.id);
+  const canAddToCompare = compareVehicles.length < 4;
 
   return (
     <div 
@@ -75,15 +80,42 @@ export default function CarCard({ car }: CarCardProps) {
             <span className="text-blue-primary font-medium">{t(`condition.${car.condition}`)}</span>
           </div>
         </div>
-        <Button 
-          className="w-full mt-4 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/car/${carSlug}`);
-          }}
-        >
-          {t('car.viewDetails')}
-        </Button>
+        
+        <div className="flex gap-2 mt-4">
+          <Button 
+            className="flex-1 bg-blue-primary text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/car/${carSlug}`);
+            }}
+          >
+            {t('car.viewDetails')}
+          </Button>
+          
+          <Button
+            variant={isInComparison ? "default" : "outline"}
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isInComparison 
+                ? "bg-[#FF6107] text-white hover:bg-[#e5560a]" 
+                : "border-[#FF6107] text-[#FF6107] hover:bg-[#FF6107] hover:text-white"
+            } ${!canAddToCompare && !isInComparison ? "opacity-50 cursor-not-allowed" : ""}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isInComparison) {
+                removeFromCompare(car.id);
+              } else if (canAddToCompare) {
+                addToCompare(car);
+              }
+            }}
+            disabled={!canAddToCompare && !isInComparison}
+          >
+            {isInComparison ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <BarChart3 className="h-4 w-4" />
+            )}
+          </Button>
+        </div>
       </div>
     </div>
   );

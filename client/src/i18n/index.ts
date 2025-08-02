@@ -1067,6 +1067,23 @@ const resources = {
         "alloywheels": "Rines de Aleación",
         "foglights": "Luces Antiniebla",
         "tintedwindows": "Vidrios Polarizados"
+      },
+
+      // Comparison feature translations
+      "comparison": {
+        "title": "Comparar Vehículos",
+        "compare": "Comparar",
+        "addVehicle": "Agregar Vehículo",
+        "show": "Mostrar",
+        "hide": "Ocultar",
+        "clear": "Limpiar",
+        "clearAll": "Limpiar Todo",
+        "compareVehicles": "Comparar Vehículos",
+        "specifications": "Especificaciones",
+        "features": "Características",
+        "noVehicles": "No hay vehículos para comparar",
+        "addVehiclesToCompare": "Agrega vehículos a la comparación para ver las diferencias",
+        "noFeatures": "Sin características especificadas"
       }
     }
   }
