@@ -81,15 +81,23 @@ export default function AuthSignup() {
 
   const signInWithGoogle = async () => {
     try {
+      // Get the current origin, handle both localhost and Replit URLs
+      const currentOrigin = window.location.origin;
+      console.log('Current origin:', currentOrigin);
+      
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/onboarding`
+          redirectTo: `${currentOrigin}/onboarding`,
+          queryParams: {
+            prompt: 'consent'
+          }
         }
       });
 
       if (error) throw error;
     } catch (error: any) {
+      console.error('Google sign-in error:', error);
       toast({
         title: t('auth.signupFailed'),
         description: error.message || t('auth.tryAgain'),
