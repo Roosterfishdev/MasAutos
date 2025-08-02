@@ -39,6 +39,11 @@ interface Filters {
   condition?: string;
 }
 
+// Temporary filters that get applied when user clicks "Aplicar Filtros"
+interface TempFilters extends Filters {
+  priceCurrency?: 'USD' | 'CRC';
+}
+
 // Car features available for filtering
 const AVAILABLE_FEATURES = [
   "AC", "Sunroof", "Leather Seats", "Navigation", "Bluetooth", "USB Port", 
@@ -57,6 +62,7 @@ export default function BuyPage() {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
   const [filters, setFilters] = useState<Filters>({});
+  const [tempFilters, setTempFilters] = useState<TempFilters>({ priceCurrency: 'CRC' });
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const [page, setPage] = useState(1);
@@ -123,18 +129,18 @@ export default function BuyPage() {
     },
   });
 
-  // Get models for selected make
+  // Get models for selected make (for temp filters)
   const modelsForMake = useMemo(() => {
-    if (!filters.make) return [];
+    if (!tempFilters.make) return [];
     const makeData = popularMakesInCostaRica.find(m => 
-      typeof m === 'object' && m.value === filters.make
-    );
-    return makeData && typeof makeData === 'object' && 'models' in makeData ? makeData.models : [];
-  }, [filters.make]);
+      typeof m === 'object' && 'value' in m && m.value === tempFilters.make
+    ) as { value: string; label: string; models: string[] } | undefined;
+    return makeData?.models || [];
+  }, [tempFilters.make]);
 
-  // Update filters
-  const updateFilter = (key: keyof Filters, value: any) => {
-    setFilters(prev => {
+  // Update temporary filters (not applied until user clicks "Aplicar Filtros")
+  const updateTempFilter = (key: keyof TempFilters, value: any) => {
+    setTempFilters(prev => {
       const newFilters = { ...prev, [key]: value };
       // Reset model when make changes
       if (key === 'make') {
@@ -142,19 +148,38 @@ export default function BuyPage() {
       }
       return newFilters;
     });
-    setPage(1); // Reset to first page when filters change
+  };
+
+  // Apply filters from temp to actual filters
+  const applyFilters = () => {
+    const { priceCurrency, ...filtersToApply } = tempFilters;
+    setFilters(filtersToApply);
+    setPage(1);
   };
 
   // Clear all filters
   const clearFilters = () => {
     setFilters({});
+    setTempFilters({ priceCurrency: 'CRC' });
     setSearchTerm("");
     setPage(1);
   };
 
-  // Toggle feature filter
+  // Format number with commas
+  const formatNumber = (value: string) => {
+    const num = value.replace(/,/g, '');
+    if (num === '') return '';
+    return Number(num).toLocaleString();
+  };
+
+  // Parse formatted number back to number
+  const parseFormattedNumber = (value: string) => {
+    return Number(value.replace(/,/g, ''));
+  };
+
+  // Toggle feature filter in temp filters
   const toggleFeature = (feature: string) => {
-    setFilters(prev => {
+    setTempFilters(prev => {
       const currentFeatures = prev.features || [];
       const newFeatures = currentFeatures.includes(feature)
         ? currentFeatures.filter(f => f !== feature)
@@ -179,62 +204,10 @@ export default function BuyPage() {
         </Button>
       </div>
 
-      {/* Search */}
-      <div className="space-y-2">
-        <Label>{t('buy.search')}</Label>
-        <div className="relative">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-          <Input
-            placeholder={t('buy.searchPlaceholder')}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
-          />
-        </div>
-      </div>
-
-      {/* Price Range */}
+      {/* 1. Make */}
       <div className="space-y-3">
-        <Label>{t('buy.priceRange')}</Label>
-        <div className="grid grid-cols-2 gap-2">
-          <Input
-            type="number"
-            placeholder={t('buy.minPrice')}
-            value={filters.minPrice || ''}
-            onChange={(e) => updateFilter('minPrice', e.target.value ? Number(e.target.value) : undefined)}
-          />
-          <Input
-            type="number"
-            placeholder={t('buy.maxPrice')}
-            value={filters.maxPrice || ''}
-            onChange={(e) => updateFilter('maxPrice', e.target.value ? Number(e.target.value) : undefined)}
-          />
-        </div>
-      </div>
-
-      {/* Mileage Range */}
-      <div className="space-y-3">
-        <Label>{t('buy.mileageRange')}</Label>
-        <div className="grid grid-cols-2 gap-2">
-          <Input
-            type="number"
-            placeholder={t('buy.minMileage')}
-            value={filters.minMileage || ''}
-            onChange={(e) => updateFilter('minMileage', e.target.value ? Number(e.target.value) : undefined)}
-          />
-          <Input
-            type="number"
-            placeholder={t('buy.maxMileage')}
-            value={filters.maxMileage || ''}
-            onChange={(e) => updateFilter('maxMileage', e.target.value ? Number(e.target.value) : undefined)}
-          />
-        </div>
-      </div>
-
-      {/* Make & Model */}
-      <div className="space-y-3">
-        <Label>{t('buy.makeModel')}</Label>
-        <Select value={filters.make || 'all'} onValueChange={(value) => updateFilter('make', value === 'all' ? undefined : value)}>
+        <Label>{t('buy.make')}</Label>
+        <Select value={tempFilters.make || 'all'} onValueChange={(value) => updateTempFilter('make', value === 'all' ? undefined : value)}>
           <SelectTrigger>
             <SelectValue placeholder={t('buy.selectMake')} />
           </SelectTrigger>
@@ -253,9 +226,13 @@ export default function BuyPage() {
             })}
           </SelectContent>
         </Select>
-        
-        {filters.make && (
-          <Select value={filters.model || 'all'} onValueChange={(value) => updateFilter('model', value === 'all' ? undefined : value)}>
+      </div>
+
+      {/* 2. Model - Show conditionally */}
+      {tempFilters.make && (
+        <div className="space-y-3">
+          <Label>{t('buy.model')}</Label>
+          <Select value={tempFilters.model || 'all'} onValueChange={(value) => updateTempFilter('model', value === 'all' ? undefined : value)}>
             <SelectTrigger>
               <SelectValue placeholder={t('buy.selectModel')} />
             </SelectTrigger>
@@ -268,13 +245,73 @@ export default function BuyPage() {
               ))}
             </SelectContent>
           </Select>
-        )}
+        </div>
+      )}
+
+      {/* 3. Price Range with Currency Toggle */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <Label>{t('buy.priceRange')}</Label>
+          <Select 
+            value={tempFilters.priceCurrency || 'CRC'} 
+            onValueChange={(value: 'USD' | 'CRC') => updateTempFilter('priceCurrency', value)}
+          >
+            <SelectTrigger className="w-24">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="CRC">₡ CRC</SelectItem>
+              <SelectItem value="USD">$ USD</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Input
+            placeholder={t('buy.minPrice')}
+            value={tempFilters.minPrice ? formatNumber(tempFilters.minPrice.toString()) : ''}
+            onChange={(e) => {
+              const value = e.target.value.replace(/,/g, '');
+              updateTempFilter('minPrice', value ? parseFormattedNumber(value) : undefined);
+            }}
+          />
+          <Input
+            placeholder={t('buy.maxPrice')}
+            value={tempFilters.maxPrice ? formatNumber(tempFilters.maxPrice.toString()) : ''}
+            onChange={(e) => {
+              const value = e.target.value.replace(/,/g, '');
+              updateTempFilter('maxPrice', value ? parseFormattedNumber(value) : undefined);
+            }}
+          />
+        </div>
       </div>
 
-      {/* Condition */}
+      {/* 4. Mileage Range */}
+      <div className="space-y-3">
+        <Label>{t('buy.mileageRange')}</Label>
+        <div className="grid grid-cols-2 gap-2">
+          <Input
+            placeholder={t('buy.minMileage')}
+            value={tempFilters.minMileage ? formatNumber(tempFilters.minMileage.toString()) : ''}
+            onChange={(e) => {
+              const value = e.target.value.replace(/,/g, '');
+              updateTempFilter('minMileage', value ? parseFormattedNumber(value) : undefined);
+            }}
+          />
+          <Input
+            placeholder={t('buy.maxMileage')}
+            value={tempFilters.maxMileage ? formatNumber(tempFilters.maxMileage.toString()) : ''}
+            onChange={(e) => {
+              const value = e.target.value.replace(/,/g, '');
+              updateTempFilter('maxMileage', value ? parseFormattedNumber(value) : undefined);
+            }}
+          />
+        </div>
+      </div>
+
+      {/* 5. Condition */}
       <div className="space-y-3">
         <Label>{t('buy.condition')}</Label>
-        <Select value={filters.condition || 'all'} onValueChange={(value) => updateFilter('condition', value === 'all' ? undefined : value)}>
+        <Select value={tempFilters.condition || 'all'} onValueChange={(value) => updateTempFilter('condition', value === 'all' ? undefined : value)}>
           <SelectTrigger>
             <SelectValue placeholder={t('buy.selectCondition')} />
           </SelectTrigger>
@@ -289,15 +326,15 @@ export default function BuyPage() {
         </Select>
       </div>
 
-      {/* Accordions for less common filters */}
+      {/* 6. Accordions for Body & Motor and Features */}
       <Accordion type="single" collapsible className="w-full">
-        {/* Body & Drive */}
-        <AccordionItem value="body-drive">
-          <AccordionTrigger className="text-sm">{t('buy.bodyDrive')}</AccordionTrigger>
+        {/* Body & Motor */}
+        <AccordionItem value="body-motor">
+          <AccordionTrigger className="text-sm">{t('buy.bodyMotor')}</AccordionTrigger>
           <AccordionContent className="space-y-3">
             <div>
               <Label className="text-xs">{t('buy.bodyStyle')}</Label>
-              <Select value={filters.bodyStyle || 'all'} onValueChange={(value) => updateFilter('bodyStyle', value === 'all' ? undefined : value)}>
+              <Select value={tempFilters.bodyStyle || 'all'} onValueChange={(value) => updateTempFilter('bodyStyle', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectBodyStyle')} />
                 </SelectTrigger>
@@ -314,7 +351,7 @@ export default function BuyPage() {
             
             <div>
               <Label className="text-xs">{t('buy.fuelType')}</Label>
-              <Select value={filters.fuelType || 'all'} onValueChange={(value) => updateFilter('fuelType', value === 'all' ? undefined : value)}>
+              <Select value={tempFilters.fuelType || 'all'} onValueChange={(value) => updateTempFilter('fuelType', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectFuelType')} />
                 </SelectTrigger>
@@ -331,7 +368,7 @@ export default function BuyPage() {
             
             <div>
               <Label className="text-xs">{t('buy.transmission')}</Label>
-              <Select value={filters.transmission || 'all'} onValueChange={(value) => updateFilter('transmission', value === 'all' ? undefined : value)}>
+              <Select value={tempFilters.transmission || 'all'} onValueChange={(value) => updateTempFilter('transmission', value === 'all' ? undefined : value)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('buy.selectTransmission')} />
                 </SelectTrigger>
@@ -357,7 +394,7 @@ export default function BuyPage() {
                 <div key={feature} className="flex items-center space-x-2">
                   <Checkbox
                     id={feature}
-                    checked={filters.features?.includes(feature) || false}
+                    checked={tempFilters.features?.includes(feature) || false}
                     onCheckedChange={() => toggleFeature(feature)}
                   />
                   <Label htmlFor={feature} className="text-xs">
@@ -369,6 +406,14 @@ export default function BuyPage() {
           </AccordionContent>
         </AccordionItem>
       </Accordion>
+
+      {/* Apply Filters Button */}
+      <Button 
+        onClick={applyFilters}
+        className="w-full bg-[#FF6107] hover:bg-[#E55A06] text-white py-3 rounded-lg font-medium"
+      >
+        {t('buy.applyFilters')}
+      </Button>
 
       {/* Active Filters */}
       {Object.keys(filters).length > 0 && (
