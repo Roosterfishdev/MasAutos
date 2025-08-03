@@ -49,6 +49,7 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - Supabase Auth integration for secure user authentication and management.
 - Comprehensive SEO implementation with react-helmet-async, structured data (JSON-LD), SEO-friendly URLs, robots.txt, and dynamic sitemap generation (completed August 2025).
 - Car brand logo integration using @cardog-icons/react library with logos displayed in Hero search filters, Buy page filters, and Browse by Manufacturer grid section (completed August 2025).
+- Enhanced Buy page filters with manual application system, currency toggle for price range, number formatting, and reordered layout for improved user experience (completed August 2025).
 
 ### Feature Specifications
 - **User Management**: Complete authentication system with email/password, roles (individual/agency), personal info.
