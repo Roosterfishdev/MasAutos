@@ -20,11 +20,8 @@ export function useAuthModal() {
 
   const handleAuthSuccess = () => {
     closeModal();
-    // If there's a return URL, navigate back to it
-    if (returnUrl) {
-      setLocation(returnUrl);
-    }
-    // Otherwise, stay on current page
+    // Stay on current page - don't navigate anywhere
+    // The user should remain on the same page they were browsing
   };
 
   return {

@@ -66,8 +66,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         setUser(newUser)
         
-        // If we're not already on onboarding page, redirect there
-        if (!window.location.pathname.includes('/onboarding')) {
+        // Skip onboarding redirect for users created via auth modal (they have a role set)
+        if (!window.location.pathname.includes('/onboarding') && !newUser.role) {
           console.log('Redirecting new OAuth user to onboarding...')
           // For OAuth users, we need a slightly longer delay to ensure the redirect URL processing is complete
           setTimeout(() => {
@@ -150,8 +150,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error(errorData.message || 'Failed to create user profile');
       }
 
-      // Since email confirmation is disabled, the user should be immediately authenticated
-      // The onAuthStateChange listener will handle updating the user state
+      // Set user state immediately to prevent redirect
+      const newUser: ExtendedUser = {
+        id: data.user.id,
+        email: data.user.email!,
+        role: userData.role,
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        phone: userData.phone,
+        ...(userData.agencyData && { agency: userData.agencyData })
+      };
+      setUser(newUser);
     }
   }
 

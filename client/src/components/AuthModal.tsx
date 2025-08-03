@@ -54,7 +54,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
       // Create individual seller account by default - skip onboarding
       const userData = {
         role: 'individual',
-        firstName: '',
+        firstName: email.split('@')[0], // Use email prefix as default firstName
         lastName: '',
         phone: ''
       };
