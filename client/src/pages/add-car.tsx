@@ -29,10 +29,12 @@ import type { z } from "zod";
 type CarListingData = z.infer<typeof insertCarSchema>;
 
 const getCarConditions = (t: any) => [
-  { value: "new", label: t('condition.new') },
-  { value: "like new", label: t('condition.likenew') },
-  { value: "used", label: t('condition.used') },
-  { value: "damaged", label: t('condition.damaged') }
+  { value: "damaged", label: "Chocado" },
+  { value: "regular", label: "Regular" },
+  { value: "good", label: "Bueno" },
+  { value: "very good", label: "Muy bueno" },
+  { value: "excellent", label: "Excelente" },
+  { value: "like new", label: "Como nuevo" }
 ];
 
 const getCarTypes = (t: any) => [
@@ -126,13 +128,14 @@ export default function AddCar() {
       mileage: 0,
       price: "",
       currency: "CRC",
-      condition: "used",
+      condition: "regular",
       fuelType: "gas",
       plateNumber: "",
       transmission: "manual",
       engineSize: "",
       exteriorColor: "",
       interiorColor: "",
+      numberOfPassengers: undefined,
       description: "",
       type: "sedan",
       acceptsTrade: false,
@@ -455,10 +458,7 @@ export default function AddCar() {
                 }`} />
               )}
             </div>
-            <div className="mt-2 text-center">
-              <p className="text-sm font-medium text-gray-900">{step.title}</p>
-              <p className="text-xs text-gray-500">{step.description}</p>
-            </div>
+
           </div>
         ))}
       </div>
@@ -593,11 +593,18 @@ export default function AddCar() {
               <FormLabel>{t('car.mileage')} (km) *</FormLabel>
               <FormControl>
                 <Input 
-                  type="number" 
-                  min="0"
+                  type="text" 
                   placeholder="e.g., 50000"
                   {...field}
-                  onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                  value={field.value?.toString() || ""}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, '');
+                    field.onChange(value ? parseInt(value) : 0);
+                  }}
+                  style={{
+                    WebkitAppearance: 'none',
+                    MozAppearance: 'textfield'
+                  }}
                 />
               </FormControl>
               <FormMessage />
@@ -752,16 +759,42 @@ export default function AddCar() {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <FormField
+          control={form.control}
+          name="numberOfPassengers"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Número de pasajeros</FormLabel>
+              <FormControl>
+                <Input 
+                  type="text"
+                  placeholder="e.g., 5"
+                  value={field.value?.toString() || ""}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, '');
+                    field.onChange(value ? parseInt(value) : undefined);
+                  }}
+                  style={{
+                    WebkitAppearance: 'none',
+                    MozAppearance: 'textfield'
+                  }}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
         <FormField
           control={form.control}
           name="engineSize"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('car.engineSize')}</FormLabel>
+              <FormLabel>Tamaño de motor</FormLabel>
               <FormControl>
                 <Input 
-                  placeholder={t('car.engineSizePlaceholder')}
+                  placeholder="Ej: 2000 cc"
                   value={field.value || ""}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -773,23 +806,50 @@ export default function AddCar() {
             </FormItem>
           )}
         />
+      </div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FormField
           control={form.control}
           name="exteriorColor"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.exteriorColor')}</FormLabel>
-              <FormControl>
-                <Input 
-                  placeholder={t('car.exteriorColorPlaceholder')}
-                  value={field.value || ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  name={field.name}
-                  ref={field.ref}
-                />
-              </FormControl>
+              <Select onValueChange={field.onChange} value={field.value || ""}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccionar color exterior" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="Amarillo">Amarillo</SelectItem>
+                  <SelectItem value="Azul">Azul</SelectItem>
+                  <SelectItem value="Azul claro">Azul claro</SelectItem>
+                  <SelectItem value="Azul Electrico">Azul Electrico</SelectItem>
+                  <SelectItem value="Azul marino">Azul marino</SelectItem>
+                  <SelectItem value="Beige">Beige</SelectItem>
+                  <SelectItem value="Blanco">Blanco</SelectItem>
+                  <SelectItem value="Blanco perlado">Blanco perlado</SelectItem>
+                  <SelectItem value="Bronce">Bronce</SelectItem>
+                  <SelectItem value="Café">Café</SelectItem>
+                  <SelectItem value="Champagne">Champagne</SelectItem>
+                  <SelectItem value="Cobre">Cobre</SelectItem>
+                  <SelectItem value="Gris grafito">Gris grafito</SelectItem>
+                  <SelectItem value="Gris oscuro">Gris oscuro</SelectItem>
+                  <SelectItem value="Gris plomo">Gris plomo</SelectItem>
+                  <SelectItem value="Gris Ratón">Gris Ratón</SelectItem>
+                  <SelectItem value="Negro">Negro</SelectItem>
+                  <SelectItem value="Negro metálico">Negro metálico</SelectItem>
+                  <SelectItem value="Naranja">Naranja</SelectItem>
+                  <SelectItem value="Naranja Imperial">Naranja Imperial</SelectItem>
+                  <SelectItem value="Plateado">Plateado</SelectItem>
+                  <SelectItem value="Rojo">Rojo</SelectItem>
+                  <SelectItem value="Verde">Verde</SelectItem>
+                  <SelectItem value="Verde esmeralda">Verde esmeralda</SelectItem>
+                  <SelectItem value="Verde oliva">Verde oliva</SelectItem>
+                  <SelectItem value="Vino">Vino</SelectItem>
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
@@ -801,16 +861,28 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.interiorColor')}</FormLabel>
-              <FormControl>
-                <Input 
-                  placeholder={t('car.interiorColorPlaceholder')}
-                  value={field.value || ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  name={field.name}
-                  ref={field.ref}
-                />
-              </FormControl>
+              <Select onValueChange={field.onChange} value={field.value || ""}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccionar color interior" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="Azul oscuro">Azul oscuro</SelectItem>
+                  <SelectItem value="Beige">Beige</SelectItem>
+                  <SelectItem value="Blanco">Blanco</SelectItem>
+                  <SelectItem value="Café">Café</SelectItem>
+                  <SelectItem value="Café claro">Café claro</SelectItem>
+                  <SelectItem value="Café Oscuro">Café Oscuro</SelectItem>
+                  <SelectItem value="Chocolate">Chocolate</SelectItem>
+                  <SelectItem value="Gris claro">Gris claro</SelectItem>
+                  <SelectItem value="Gris oscuro">Gris oscuro</SelectItem>
+                  <SelectItem value="Negro">Negro</SelectItem>
+                  <SelectItem value="Rojo">Rojo</SelectItem>
+                  <SelectItem value="Verde">Verde</SelectItem>
+                  <SelectItem value="Vino">Vino</SelectItem>
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}

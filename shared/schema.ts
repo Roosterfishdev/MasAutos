@@ -49,6 +49,7 @@ export const cars = pgTable("cars", {
   plateNumber: text("plate_number"), // Vehicle plate number
   transmission: text("transmission"), // manual, automatic
   engineSize: text("engine_size"), // e.g., "2000cc", "1.6L"
+  numberOfPassengers: integer("number_of_passengers"), // Number of passengers
   exteriorColor: text("exterior_color"), // exterior color
   interiorColor: text("interior_color"), // interior color
   images: text("images").array().default([]), // Array of image URLs
@@ -80,7 +81,7 @@ export const carListingSchema = z.object({
   model: z.string().min(1, "Model is required"),
   year: z.number().min(1900).max(new Date().getFullYear() + 1),
   mileage: z.number().min(0),
-  condition: z.enum(["new", "like new", "used", "damaged"]),
+  condition: z.enum(["damaged", "regular", "good", "very good", "excellent", "like new"]),
   price: z.number().min(0),
   currency: z.enum(["CRC", "USD"]).default("CRC"),
   description: z.string().optional(),
