@@ -22,7 +22,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
   const [password, setPassword] = useState("");
   const { signIn, signUp } = useAuth();
   const { t } = useTranslation();
-  const toast = useToast();
+  const { toast } = useToast();
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,14 +30,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
 
     try {
       await signIn(email, password);
-      toast.toast({
+      toast({
         title: t('auth.signInSuccess'),
         variant: "default"
       });
       onClose();
       onSuccess?.();
     } catch (error: any) {
-      toast.toast({
+      toast({
         title: error.message || t('auth.signInError'),
         variant: "destructive"
       });
@@ -60,14 +60,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
       };
       
       await signUp(email, password, userData);
-      toast.toast({
+      toast({
         title: t('auth.signUpSuccess'),
         variant: "default"
       });
       onClose();
       onSuccess?.();
     } catch (error: any) {
-      toast.toast({
+      toast({
         title: error.message || t('auth.signUpError'),
         variant: "destructive"
       });
@@ -80,19 +80,22 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
     setEmail("");
     setPassword("");
     setShowPassword(false);
+    setIsLoading(false);
+  };
+
+  const handleClose = () => {
+    resetForm();
+    onClose();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => {
-      if (!open) {
-        onClose();
-        resetForm();
-      }
-    }}>
+    <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-center">
-            <Heart className="h-5 w-5 text-red-500" />
+        <DialogHeader className="text-center">
+          <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
+            <Heart className="w-6 h-6 text-red-500" />
+          </div>
+          <DialogTitle className="text-xl font-semibold">
             {t('auth.saveYourFavorites')}
           </DialogTitle>
         </DialogHeader>
@@ -114,43 +117,41 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                 <Input
                   id="signin-email"
                   type="email"
+                  placeholder={t('auth.emailPlaceholder')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder={t('auth.emailPlaceholder')}
                 />
               </div>
-
+              
               <div className="space-y-2">
                 <Label htmlFor="signin-password">{t('auth.password')}</Label>
                 <div className="relative">
                   <Input
                     id="signin-password"
                     type={showPassword ? "text" : "password"}
+                    placeholder={t('auth.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    placeholder={t('auth.passwordPlaceholder')}
                   />
-                  <Button
+                  <button
                     type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2"
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
+                      <EyeOff className="h-4 w-4 text-gray-400" />
                     ) : (
-                      <Eye className="h-4 w-4" />
+                      <Eye className="h-4 w-4 text-gray-400" />
                     )}
-                  </Button>
+                  </button>
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                className="w-full bg-[#FF6107] hover:bg-[#E55A06]"
+              <Button
+                type="submit"
+                className="w-full bg-orange-500 hover:bg-orange-600"
                 disabled={isLoading}
               >
                 {isLoading ? t('auth.signingIn') : t('auth.signIn')}
@@ -169,51 +170,49 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                 <Input
                   id="signup-email"
                   type="email"
+                  placeholder={t('auth.emailPlaceholder')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder={t('auth.emailPlaceholder')}
                 />
               </div>
-
+              
               <div className="space-y-2">
                 <Label htmlFor="signup-password">{t('auth.password')}</Label>
                 <div className="relative">
                   <Input
                     id="signup-password"
                     type={showPassword ? "text" : "password"}
+                    placeholder={t('auth.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    placeholder={t('auth.passwordPlaceholder')}
                     minLength={6}
                   />
-                  <Button
+                  <button
                     type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2"
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
+                      <EyeOff className="h-4 w-4 text-gray-400" />
                     ) : (
-                      <Eye className="h-4 w-4" />
+                      <Eye className="h-4 w-4 text-gray-400" />
                     )}
-                  </Button>
+                  </button>
                 </div>
                 <p className="text-xs text-gray-500">{t('auth.passwordRequirement')}</p>
               </div>
 
-              <div className="bg-blue-50 p-3 rounded-lg">
+              <div className="bg-blue-50 p-3 rounded-md">
                 <p className="text-sm text-blue-800">
                   {t('auth.individualAccountNote')}
                 </p>
               </div>
 
-              <Button 
-                type="submit" 
-                className="w-full bg-[#FF6107] hover:bg-[#E55A06]"
+              <Button
+                type="submit"
+                className="w-full bg-orange-500 hover:bg-orange-600"
                 disabled={isLoading}
               >
                 {isLoading ? t('auth.creatingAccount') : t('auth.createAccount')}
