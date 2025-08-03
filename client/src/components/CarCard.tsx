@@ -7,7 +7,10 @@ import CarImageCarousel from "@/components/CarImageCarousel";
 import { generateCarSlug } from "@/utils/seo";
 import { useComparison } from "@/contexts/ComparisonContext";
 import { useLikes } from "@/contexts/LikesContext";
+import { useAuthModal } from "@/hooks/useAuthModal";
+import { useAuth } from "@/contexts/AuthContext";
 import { BarChart3, Check, Gauge, Calendar, Award, Heart } from "lucide-react";
+import AuthModal from "@/components/AuthModal";
 import { PriceDisplay } from "@/components/PriceDisplay";
 
 interface CarCardProps {
@@ -29,8 +32,11 @@ function getStatusBadge(features: string[]) {
 export default function CarCard({ car }: CarCardProps) {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
+  const [location] = useLocation();
   const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
   const { toggleLike, isLiked } = useLikes();
+  const { user } = useAuth();
+  const { isOpen, openModal, closeModal, handleAuthSuccess } = useAuthModal();
   const statusBadge = getStatusBadge(car.features || []);
   
   const carSlug = generateCarSlug(car);
@@ -142,7 +148,11 @@ export default function CarCard({ car }: CarCardProps) {
             }`}
             onClick={(e) => {
               e.stopPropagation();
-              toggleLike(car.id);
+              if (user) {
+                toggleLike(car.id);
+              } else {
+                toggleLike(car.id, () => openModal(location));
+              }
             }}
           >
             <Heart className={`h-4 w-4 ${isLiked(car.id) ? "fill-red-500 text-red-500" : ""}`} />
@@ -173,6 +183,12 @@ export default function CarCard({ car }: CarCardProps) {
           </Button>
         </div>
       </div>
+      
+      <AuthModal 
+        isOpen={isOpen}
+        onClose={closeModal}
+        onSuccess={handleAuthSuccess}
+      />
     </div>
   );
 }

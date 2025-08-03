@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 interface LikesContextType {
   likedCars: string[];
-  toggleLike: (carId: string) => void;
+  toggleLike: (carId: string, onAuthRequired?: () => void) => void;
   isLiked: (carId: string) => boolean;
   syncGuestLikes: () => Promise<void>;
   clearGuestLikes: () => void;
@@ -81,7 +81,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const toggleLike = async (carId: string) => {
+  const toggleLike = async (carId: string, onAuthRequired?: () => void) => {
     const isCurrentlyLiked = likedCars.includes(carId);
     const newLikedCars = isCurrentlyLiked 
       ? likedCars.filter(id => id !== carId)
@@ -116,10 +116,17 @@ export function LikesProvider({ children }: { children: ReactNode }) {
         setLikedCars(likedCars);
       }
     } else {
-      // Handle guest user
-      saveGuestLikes(newLikedCars);
-      if (!isCurrentlyLiked) {
-        toast.raw.success(t('likes.guestLikeMessage'));
+      // Handle guest user - show auth modal if callback provided
+      if (onAuthRequired && !isCurrentlyLiked) {
+        // Revert the change since we're showing auth modal
+        setLikedCars(likedCars);
+        onAuthRequired();
+      } else {
+        // Allow guest to unlike cars they previously liked
+        saveGuestLikes(newLikedCars);
+        if (!isCurrentlyLiked) {
+          toast.success(t('likes.guestLikeMessage'));
+        }
       }
     }
   };
