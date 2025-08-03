@@ -224,6 +224,15 @@ const resources = {
       "safety.title": "Safety Tip",
       "safety.message": "Always verify the seller's identity and the vehicle before making any financial transaction",
       
+      // Likes functionality
+      "likes.guestLikeMessage": "Your favorites are stored temporarily. Sign up to keep them.",
+      "likes.beforeUnloadWarning": "Your favorites will be lost if you close this page without signing up.",
+      "likes.syncSuccess": "{{count}} favorites synced successfully.",
+      "likes.syncError": "Error syncing favorites. Please try again.",
+      "likes.likedVehicles": "Liked Vehicles",
+      "likes.noLikedVehicles": "You don't have any liked vehicles yet",
+      "likes.noLikedVehiclesDesc": "Vehicles you mark as favorites will appear here",
+      
       // Common navigation
       "common.previous": "Previous",
       "common.next": "Next",
@@ -698,6 +707,15 @@ const resources = {
       "contact.viewAgency": "Ver Agencia",
       "safety.title": "Consejo de Seguridad",
       "safety.message": "Siempre verifica la identidad del vendedor y el vehículo antes de realizar cualquier transacción financiera",
+      
+      // Likes functionality
+      "likes.guestLikeMessage": "Tus favoritos se guardan de forma temporal. Regístrate para no perderlos.",
+      "likes.beforeUnloadWarning": "Tus favoritos se perderán si cerrás esta página sin registrarte.",
+      "likes.syncSuccess": "{{count}} favoritos sincronizados exitosamente.",
+      "likes.syncError": "Error al sincronizar favoritos. Inténtalo de nuevo.",
+      "likes.likedVehicles": "Vehículos Favoritos",
+      "likes.noLikedVehicles": "No tienes vehículos favoritos aún",
+      "likes.noLikedVehiclesDesc": "Los vehículos que marques como favoritos aparecerán aquí",
       
       // Common navigation
       "common.previous": "Anterior",

@@ -50,6 +50,7 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - Comprehensive SEO implementation with react-helmet-async, structured data (JSON-LD), SEO-friendly URLs, robots.txt, and dynamic sitemap generation (completed August 2025).
 - Car brand logo integration using @cardog-icons/react library with logos displayed in Hero search filters, Buy page filters, and Browse by Manufacturer grid section (completed August 2025).
 - Enhanced Buy page filters with manual application system, currency toggle for price range, number formatting, and reordered layout for improved user experience (completed August 2025).
+- Guest like functionality with localStorage persistence, beforeunload warnings, and automatic sync on user authentication (completed August 2025).
 
 ### Feature Specifications
 - **User Management**: Complete authentication system with email/password, roles (individual/agency), personal info.
@@ -58,6 +59,7 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - **Dashboard**: Full CRUD operations for car listings, analytics, and profile management for users and agencies.
 - **Internationalization**: Full localization for Costa Rican Spanish.
 - **SEO Optimization**: Modern SEO practices with meta tags, structured data, SEO-friendly URLs, robots.txt, and dynamic sitemap for improved search engine visibility.
+- **Likes System**: Guest users can like cars with localStorage persistence and beforeunload warnings. Authenticated users have database persistence with automatic sync from guest likes on login.
 
 ## External Dependencies
 

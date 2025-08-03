@@ -6,7 +6,8 @@ import { useLocation } from "wouter";
 import CarImageCarousel from "@/components/CarImageCarousel";
 import { generateCarSlug } from "@/utils/seo";
 import { useComparison } from "@/contexts/ComparisonContext";
-import { BarChart3, Check, Gauge, Calendar, Award } from "lucide-react";
+import { useLikes } from "@/contexts/LikesContext";
+import { BarChart3, Check, Gauge, Calendar, Award, Heart } from "lucide-react";
 import { PriceDisplay } from "@/components/PriceDisplay";
 
 interface CarCardProps {
@@ -29,6 +30,7 @@ export default function CarCard({ car }: CarCardProps) {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
   const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
+  const { toggleLike, isLiked } = useLikes();
   const statusBadge = getStatusBadge(car.features || []);
   
   const carSlug = generateCarSlug(car);
@@ -129,6 +131,21 @@ export default function CarCard({ car }: CarCardProps) {
             }}
           >
             {t('car.viewDetails')}
+          </Button>
+          
+          <Button
+            variant="outline"
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isLiked(car.id)
+                ? "bg-red-50 border-red-300 text-red-600 hover:bg-red-100" 
+                : "border-gray-300 text-gray-600 hover:bg-gray-50"
+            }`}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleLike(car.id);
+            }}
+          >
+            <Heart className={`h-4 w-4 ${isLiked(car.id) ? "fill-red-500 text-red-500" : ""}`} />
           </Button>
           
           <Button

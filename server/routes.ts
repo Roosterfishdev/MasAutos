@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCarSchema, insertUserSchema, loginSchema, signupSchema, agencySignupSchema, carListingSchema } from "@shared/schema";
+import { insertCarSchema, insertUserSchema, loginSchema, signupSchema, agencySignupSchema, carListingSchema, insertLikeSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import { generateSitemap } from "./sitemap";
 
@@ -360,6 +360,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
         rate: req.query.from === 'USD' ? fallbackRate : 1/fallbackRate,
         fallback: true 
       });
+    }
+  });
+
+  // Likes routes
+  app.get("/api/likes/user/:userId", async (req, res) => {
+    try {
+      const likes = await storage.getLikesByUserId(req.params.userId);
+      res.json(likes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get likes" });
+    }
+  });
+
+  app.post("/api/likes", async (req, res) => {
+    try {
+      const { carId } = req.body;
+      
+      // Extract user ID from session or authorization header
+      // For now, we'll accept it in the body or header
+      const userId = req.body.userId || req.headers['x-user-id'];
+      
+      if (!userId) {
+        return res.status(401).json({ message: "User ID required" });
+      }
+
+      // Check if like already exists
+      const existingLike = await storage.getLike(userId, carId);
+      if (existingLike) {
+        return res.status(409).json({ message: "Car already liked" });
+      }
+
+      const likeData = insertLikeSchema.parse({ userId, carId });
+      const like = await storage.createLike(likeData);
+      res.status(201).json(like);
+    } catch (error) {
+      if (error instanceof Error) {
+        res.status(400).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to create like" });
+      }
+    }
+  });
+
+  app.delete("/api/likes/:carId", async (req, res) => {
+    try {
+      const { carId } = req.params;
+      
+      // Extract user ID from session or authorization header
+      const userId = req.body.userId || req.headers['x-user-id'];
+      
+      if (!userId) {
+        return res.status(401).json({ message: "User ID required" });
+      }
+
+      const success = await storage.deleteLike(userId, carId);
+      if (!success) {
+        return res.status(404).json({ message: "Like not found" });
+      }
+
+      res.json({ message: "Like removed successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to remove like" });
     }
   });
 

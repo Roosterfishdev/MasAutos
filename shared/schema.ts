@@ -59,6 +59,13 @@ export const cars = pgTable("cars", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const likes = pgTable("likes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  carId: varchar("car_id").notNull().references(() => cars.id),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   createdAt: true,
 });
@@ -71,6 +78,11 @@ export const insertAgencySchema = createInsertSchema(agencies).omit({
 });
 
 export const insertCarSchema = createInsertSchema(cars).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertLikeSchema = createInsertSchema(likes).omit({
   id: true,
   createdAt: true,
 });
@@ -125,6 +137,8 @@ export type InsertAgency = z.infer<typeof insertAgencySchema>;
 export type Agency = typeof agencies.$inferSelect;
 export type InsertCar = z.infer<typeof insertCarSchema>;
 export type Car = typeof cars.$inferSelect;
+export type InsertLike = z.infer<typeof insertLikeSchema>;
+export type Like = typeof likes.$inferSelect;
 export type LoginData = z.infer<typeof loginSchema>;
 export type SignupData = z.infer<typeof signupSchema>;
 export type AgencySignupData = z.infer<typeof agencySignupSchema>;

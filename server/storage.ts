@@ -1,13 +1,14 @@
-import { users, agencies, cars, type InsertUser, type InsertAgency, type InsertCar } from "@shared/schema";
+import { users, agencies, cars, likes, type InsertUser, type InsertAgency, type InsertCar, type InsertLike } from "@shared/schema";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import bcrypt from "bcrypt";
 
 type SelectUser = typeof users.$inferSelect;
 type SelectAgency = typeof agencies.$inferSelect;
 type SelectCar = typeof cars.$inferSelect;
+type SelectLike = typeof likes.$inferSelect;
 
 export interface IStorage {
   // Users
@@ -29,12 +30,19 @@ export interface IStorage {
   createCar(insertCar: InsertCar): Promise<SelectCar>;
   updateCar(id: string, updateData: Partial<InsertCar>): Promise<SelectCar | undefined>;
   deleteCar(id: string): Promise<boolean>;
+
+  // Likes
+  getLikesByUserId(userId: string): Promise<SelectLike[]>;
+  getLike(userId: string, carId: string): Promise<SelectLike | undefined>;
+  createLike(insertLike: InsertLike): Promise<SelectLike>;
+  deleteLike(userId: string, carId: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
   private users = new Map<string, SelectUser>();
   private agencies = new Map<string, SelectAgency>();
   private cars = new Map<string, SelectCar>();
+  private likes = new Map<string, SelectLike>();
 
   constructor() {
     this.initialize();
@@ -250,6 +258,36 @@ export class MemStorage implements IStorage {
   async deleteCar(id: string): Promise<boolean> {
     return this.cars.delete(id);
   }
+
+  // Likes management methods
+  async getLikesByUserId(userId: string): Promise<SelectLike[]> {
+    return Array.from(this.likes.values()).filter(
+      (like) => like.userId === userId,
+    );
+  }
+
+  async getLike(userId: string, carId: string): Promise<SelectLike | undefined> {
+    return Array.from(this.likes.values()).find(
+      (like) => like.userId === userId && like.carId === carId,
+    );
+  }
+
+  async createLike(insertLike: InsertLike): Promise<SelectLike> {
+    const id = randomUUID();
+    const like: SelectLike = { 
+      ...insertLike, 
+      id,
+      createdAt: new Date()
+    };
+    this.likes.set(id, like);
+    return like;
+  }
+
+  async deleteLike(userId: string, carId: string): Promise<boolean> {
+    const existingLike = await this.getLike(userId, carId);
+    if (!existingLike) return false;
+    return this.likes.delete(existingLike.id);
+  }
 }
 
 // Database Storage Implementation
@@ -339,6 +377,29 @@ export class DatabaseStorage implements IStorage {
 
   async deleteCar(id: string): Promise<boolean> {
     const result = await this.db.delete(cars).where(eq(cars.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Likes
+  async getLikesByUserId(userId: string): Promise<SelectLike[]> {
+    return await this.db.select().from(likes).where(eq(likes.userId, userId));
+  }
+
+  async getLike(userId: string, carId: string): Promise<SelectLike | undefined> {
+    const result = await this.db.select().from(likes)
+      .where(and(eq(likes.userId, userId), eq(likes.carId, carId)));
+    return result[0];
+  }
+
+  async createLike(insertLike: InsertLike): Promise<SelectLike> {
+    const result = await this.db.insert(likes).values(insertLike).returning();
+    return result[0];
+  }
+
+  async deleteLike(userId: string, carId: string): Promise<boolean> {
+    const result = await this.db.delete(likes)
+      .where(and(eq(likes.userId, userId), eq(likes.carId, carId)))
+      .returning();
     return result.length > 0;
   }
 }
