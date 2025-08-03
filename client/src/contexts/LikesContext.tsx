@@ -83,10 +83,18 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 
   const toggleLike = async (carId: string, onAuthRequired?: () => void) => {
     const isCurrentlyLiked = likedCars.includes(carId);
+    
+    // For guest users trying to like a car, show auth modal without updating state
+    if (!user && !isCurrentlyLiked && onAuthRequired) {
+      onAuthRequired();
+      return;
+    }
+
     const newLikedCars = isCurrentlyLiked 
       ? likedCars.filter(id => id !== carId)
       : [...likedCars, carId];
 
+    // Update state optimistically
     setLikedCars(newLikedCars);
 
     if (user) {
@@ -116,17 +124,10 @@ export function LikesProvider({ children }: { children: ReactNode }) {
         setLikedCars(likedCars);
       }
     } else {
-      // Handle guest user - show auth modal if callback provided
-      if (onAuthRequired && !isCurrentlyLiked) {
-        // Revert the change since we're showing auth modal
-        setLikedCars(likedCars);
-        onAuthRequired();
-      } else {
-        // Allow guest to unlike cars they previously liked
-        saveGuestLikes(newLikedCars);
-        if (!isCurrentlyLiked) {
-          toast.success(t('likes.guestLikeMessage'));
-        }
+      // Handle guest user - only allow unlikes or show toast for likes
+      saveGuestLikes(newLikedCars);
+      if (!isCurrentlyLiked) {
+        toast.success(t('likes.guestLikeMessage'));
       }
     }
   };
