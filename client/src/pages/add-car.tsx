@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/contexts/AuthContext";
 import { Car, Upload, X, DollarSign, Loader2, ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { insertCarSchema } from "@shared/schema";
@@ -86,7 +86,7 @@ const getSteps = (t: any) => [
 
 export default function AddCar() {
   const [, navigate] = useLocation();
-  const { toast } = useToast();
+  const toast = useToast();
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
@@ -278,11 +278,7 @@ export default function AddCar() {
       setShowSuccess(true);
     },
     onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to create car listing. Please try again.",
-        variant: "destructive"
-      });
+      toast.error(error.message || "Failed to create car listing. Please try again.");
     }
   });
 
@@ -290,33 +286,21 @@ export default function AddCar() {
     const files = Array.from(e.target.files || []);
     
     if (uploadedFiles.length + files.length > 10) {
-      toast({
-        title: "Too many files",
-        description: "You can upload a maximum of 10 images.",
-        variant: "destructive"
-      });
+      toast.error("You can upload a maximum of 10 images.");
       return;
     }
 
     // Validate file sizes (2MB limit for images)
     const invalidFiles = files.filter(file => file.size > 2 * 1024 * 1024);
     if (invalidFiles.length > 0) {
-      toast({
-        title: "File too large",
-        description: "Each image must be under 2MB.",
-        variant: "destructive"
-      });
+      toast.error("Each image must be under 2MB.");
       return;
     }
 
     // Only allow images
     const invalidTypes = files.filter(file => !file.type.startsWith('image/'));
     if (invalidTypes.length > 0) {
-      toast({
-        title: "Invalid file type",
-        description: "Only image files are allowed.",
-        variant: "destructive"
-      });
+      toast.error("Only image files are allowed.");
       return;
     }
 
@@ -371,11 +355,7 @@ export default function AddCar() {
         setCurrentStep(currentStep + 1);
       }
     } else {
-      toast({
-        title: t('validation.completeRequired'),
-        description: t('validation.fillRequired'),
-        variant: "destructive"
-      });
+      toast.error(t('validation.fillRequired'));
     }
   };
 
@@ -394,20 +374,12 @@ export default function AddCar() {
   const onSubmit = (data: CarListingData) => {
     // Validate description for spam/links
     if (data.description && containsSpamOrLinks(data.description)) {
-      toast({
-        title: t('validation.invalidDescription'),
-        description: t('validation.descriptionSpam'),
-        variant: "destructive"
-      });
+      toast.error(t('validation.descriptionSpam'));
       return;
     }
 
     if (uploadedFiles.length === 0) {
-      toast({
-        title: t('validation.imagesRequired'),
-        description: t('validation.uploadOneImage'),
-        variant: "destructive"
-      });
+      toast.error(t('validation.uploadOneImage'));
       return;
     }
 

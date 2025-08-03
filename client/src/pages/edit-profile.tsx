@@ -35,7 +35,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import Header from "@/components/Header";
 import { costaRicaProvinces } from "@/lib/costa-rica-locations";
 
@@ -87,7 +87,7 @@ interface UserData {
 export default function EditProfile() {
   const [, navigate] = useLocation();
   const { t } = useTranslation();
-  const { toast } = useToast();
+  const toast = useToast();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -173,16 +173,9 @@ export default function EditProfile() {
       localStorage.setItem("user", JSON.stringify(updatedUserData));
       setUserData(updatedUserData);
 
-      toast({
-        title: "Perfil actualizado",
-        description: "Tu información ha sido guardada exitosamente.",
-      });
+      toast.success("Tu información ha sido guardada exitosamente.");
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "No se pudo actualizar el perfil. Inténtalo de nuevo.",
-        variant: "destructive",
-      });
+      toast.error("No se pudo actualizar el perfil. Inténtalo de nuevo.");
     } finally {
       setIsLoading(false);
     }

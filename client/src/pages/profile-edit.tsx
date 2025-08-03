@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import Header from "@/components/Header";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +15,7 @@ export default function ProfileEdit() {
   const { user: authUser, loading } = useAuth();
   const [, navigate] = useLocation();
   const { t } = useTranslation();
-  const { toast } = useToast();
+  const toast = useToast();
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -59,16 +59,9 @@ export default function ProfileEdit() {
       // TODO: Implement profile update API call
       await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
       
-      toast({
-        title: "Profile updated!",
-        description: "Your profile has been successfully updated.",
-      });
+      toast.success("Your profile has been successfully updated.");
     } catch (error) {
-      toast({
-        title: "Update failed",
-        description: "Failed to update profile. Please try again.",
-        variant: "destructive",
-      });
+      toast.error("Failed to update profile. Please try again.");
     } finally {
       setSaving(false);
     }

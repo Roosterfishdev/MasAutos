@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/contexts/AuthContext";
 import masautosLogo from "../assets/masautos-logo.png";
 import { useTranslation } from "react-i18next";
 
 export default function Login() {
   const [, navigate] = useLocation();
-  const { toast } = useToast();
+  const toast = useToast();
   const { t } = useTranslation();
   const { signIn } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -31,17 +31,10 @@ export default function Login() {
     setLoading(true);
     try {
       await signIn(data.email, data.password);
-      toast({
-        title: t('auth.loginSuccess'),
-        description: "You have successfully logged in.",
-      });
+      toast.success("You have successfully logged in.");
       navigate("/dashboard");
     } catch (error: any) {
-      toast({
-        title: "Login failed",
-        description: error.message || "Please check your credentials and try again.",
-        variant: "destructive",
-      });
+      toast.error(error.message || "Please check your credentials and try again.");
     } finally {
       setLoading(false);
     }

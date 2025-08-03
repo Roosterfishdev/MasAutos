@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import { Mail } from "lucide-react";
 import masautosLogo from "../assets/masautos-logo.png";
 import { useTranslation } from "react-i18next";
@@ -22,7 +22,7 @@ type AuthSignupData = z.infer<typeof authSignupSchema>;
 
 export default function AuthSignup() {
   const [, navigate] = useLocation();
-  const { toast } = useToast();
+  const toast = useToast();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
@@ -48,19 +48,13 @@ export default function AuthSignup() {
 
       // Check if user was created but needs email confirmation
       if (signUpData.user && !signUpData.session) {
-        toast({
-          title: t('auth.checkEmail'),
-          description: t('auth.checkEmailDesc'),
-        });
+        toast.success(t('auth.checkEmailDesc'));
         return;
       }
 
       // If user is immediately authenticated (email confirmation disabled)
       if (signUpData.user && signUpData.session) {
-        toast({
-          title: t('auth.signupSuccess'),
-          description: t('auth.signupSuccessDesc'),
-        });
+        toast.success(t('auth.signupSuccessDesc'));
         
         // Small delay to ensure auth state is updated
         setTimeout(() => {
@@ -69,11 +63,7 @@ export default function AuthSignup() {
       }
     } catch (error: any) {
       console.error('Signup error:', error);
-      toast({
-        title: t('auth.signupFailed'),
-        description: error.message || t('auth.tryAgain'),
-        variant: "destructive",
-      });
+      toast.error(error.message || t('auth.tryAgain'));
     } finally {
       setLoading(false);
     }
@@ -98,11 +88,7 @@ export default function AuthSignup() {
       if (error) throw error;
     } catch (error: any) {
       console.error('Google sign-in error:', error);
-      toast({
-        title: t('auth.signupFailed'),
-        description: error.message || t('auth.tryAgain'),
-        variant: "destructive",
-      });
+      toast.error(error.message || t('auth.tryAgain'));
     }
   };
 

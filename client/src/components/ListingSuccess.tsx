@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import { useTranslation } from "react-i18next";
 
 interface ListingSuccessProps {
@@ -17,7 +17,7 @@ interface ListingSuccessProps {
 
 export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: ListingSuccessProps) {
   const [, navigate] = useLocation();
-  const { toast } = useToast();
+  const toast = useToast();
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
@@ -27,17 +27,10 @@ export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: Lis
     try {
       await navigator.clipboard.writeText(listingUrl);
       setCopied(true);
-      toast({
-        title: "Link copied!",
-        description: "Listing URL copied to clipboard"
-      });
+      toast.success("Listing URL copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
-      toast({
-        title: "Failed to copy",
-        description: "Please copy the URL manually",
-        variant: "destructive"
-      });
+      toast.error("Please copy the URL manually");
     }
   };
 

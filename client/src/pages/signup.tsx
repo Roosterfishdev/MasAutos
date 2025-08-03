@@ -11,7 +11,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/contexts/AuthContext";
 import { User, Building } from "lucide-react";
 import masautosLogo from "../assets/masautos-logo.png";
@@ -20,7 +20,7 @@ import { useTranslation } from "react-i18next";
 
 export default function Signup() {
   const [, navigate] = useLocation();
-  const { toast } = useToast();
+  const toast = useToast();
   const { t } = useTranslation();
   const { signUp } = useAuth();
   const [userRole, setUserRole] = useState<"individual" | "agency">("individual");
@@ -73,23 +73,16 @@ export default function Signup() {
 
       await signUp(data.email, data.password, { ...userData, agencyData });
       
-      toast({
-        title: "Account created!",
-        description: userRole === "agency" 
-          ? "Your agency account has been created with a 30-day free trial."
-          : "Your account has been created successfully.",
-      });
+      toast.success(userRole === "agency" 
+        ? "Your agency account has been created with a 30-day free trial."
+        : "Your account has been created successfully.");
       
       // Wait longer for auth state and profile to be fully loaded
       setTimeout(() => {
         navigate("/dashboard");
       }, 2000);
     } catch (error: any) {
-      toast({
-        title: "Signup failed",
-        description: error.message || "Please try again.",
-        variant: "destructive",
-      });
+      toast.error(error.message || "Please try again.");
     } finally {
       setLoading(false);
     }
