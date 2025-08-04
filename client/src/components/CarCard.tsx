@@ -59,13 +59,11 @@ export default function CarCard({ car }: CarCardProps) {
         const isModalOpen = authModal && window.getComputedStyle(authModal).display !== 'none';
         
         if (isModalOpen) {
-          console.log('🚫 MODAL OPEN - preventing card navigation');
           e.preventDefault();
           e.stopPropagation();
           return;
         }
         
-        console.log('🚗 CAR CARD CLICKED - navigating to:', `/car/${carSlug}`);
         navigate(`/car/${carSlug}`)
       }}
     >
@@ -161,7 +159,6 @@ export default function CarCard({ car }: CarCardProps) {
                 : "border-gray-300 text-gray-600 hover:bg-gray-50"
             }`}
             onClick={(e) => {
-              console.log('❤️ HEART BUTTON CLICKED');
               e.stopPropagation();
               if (user) {
                 toggleLike(car.id);

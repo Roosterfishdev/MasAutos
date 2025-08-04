@@ -94,12 +94,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         sessionStorage.setItem('showWelcomeAfterOnboarding', 'true');
         sessionStorage.setItem('returnUrlAfterOnboarding', returnUrl);
       }
-      // TEMPORARILY DISABLED FOR DEBUGGING
-      console.log('🛑 AUTHMODAL REDIRECT DISABLED FOR DEBUGGING');
-      
-      /* setTimeout(() => {
+      // Redirect to onboarding after modal closes
+      setTimeout(() => {
         window.location.href = '/onboarding';
-      }, 500); */
+      }, 500);
     } catch (error: any) {
       toast({
         title: error.message || t('auth.signUpError'),
@@ -155,14 +153,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
       <DialogContent 
         className="sm:max-w-md" 
         data-auth-modal
-        onClick={(e) => {
-          console.log('🔒 MODAL CONTENT CLICKED - stopping propagation');
-          e.stopPropagation();
-        }}
-        onFocus={(e) => {
-          console.log('🔒 MODAL CONTENT FOCUSED');
-          e.stopPropagation();
-        }}
+        onClick={(e) => e.stopPropagation()}
+        onFocus={(e) => e.stopPropagation()}
       >
         <DialogHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
@@ -283,18 +275,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                   type="email"
                   placeholder={t('auth.emailPlaceholder')}
                   value={email}
-                  onChange={(e) => {
-                    console.log('Email input change:', e.target.value);
-                    setEmail(e.target.value);
-                  }}
-                  onFocus={(e) => {
-                    console.log('Email input focused');
-                    e.stopPropagation();
-                  }}
-                  onKeyDown={(e) => {
-                    console.log('Email input key:', e.key);
-                    e.stopPropagation();
-                  }}
+                  onChange={(e) => setEmail(e.target.value)}
+                  onFocus={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => e.stopPropagation()}
                   required
                 />
               </div>
@@ -307,18 +290,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                     type={showPassword ? "text" : "password"}
                     placeholder={t('auth.passwordPlaceholder')}
                     value={password}
-                    onChange={(e) => {
-                      console.log('Password input change:', e.target.value.length);
-                      setPassword(e.target.value);
-                    }}
-                    onFocus={(e) => {
-                      console.log('Password input focused');
-                      e.stopPropagation();
-                    }}
-                    onKeyDown={(e) => {
-                      console.log('Password input key:', e.key);
-                      e.stopPropagation();
-                    }}
+                    onChange={(e) => setPassword(e.target.value)}
+                    onFocus={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
                     required
                     minLength={6}
                   />
@@ -343,12 +317,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                 type="submit"
                 className="w-full bg-[#FF6107] hover:bg-[#e55506]"
                 disabled={isLoading}
-                onClick={(e) => {
-                  console.log('Registrarse button clicked!', email, password);
-                  console.log('Button type:', e.currentTarget.type);
-                  console.log('Form element:', e.currentTarget.form);
-                  // Let the form submission handle it naturally
-                }}
+
               >
                 {isLoading ? t('auth.creatingAccount') : t('auth.createAccount')}
               </Button>
