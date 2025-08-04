@@ -309,7 +309,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                 className="w-full bg-[#FF6107] hover:bg-[#e55506]"
                 disabled={isLoading}
                 onClick={(e) => {
-                  console.log('Registrarse button clicked!');
+                  console.log('Registrarse button clicked!', email, password);
+                  console.log('Button type:', e.currentTarget.type);
+                  console.log('Form element:', e.currentTarget.form);
                   // Let the form submission handle it naturally
                 }}
               >
