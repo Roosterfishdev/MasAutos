@@ -50,7 +50,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center h-full lg:h-auto">
           {/* Left Panel - Search Form */}
           <div className="space-y-6 lg:space-y-8">
-            <div className="space-y-3 pt-16 sm:pt-20 lg:pt-0">
+            <div className="space-y-3 pt-4 sm:pt-6 lg:pt-0">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight drop-shadow-lg">
                 Encuentra tu Auto Perfecto en Costa Rica
               </h1>
