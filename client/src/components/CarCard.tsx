@@ -36,7 +36,7 @@ export default function CarCard({ car }: CarCardProps) {
   const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
   const { toggleLike, isLiked } = useLikes();
   const { user } = useAuth();
-  const { isOpen, openModal, closeModal, handleAuthSuccess } = useAuthModal();
+  const { isOpen, openModal, closeModal, handleAuthSuccess, returnUrl } = useAuthModal();
   const statusBadge = getStatusBadge(car.features || []);
   
   const carSlug = generateCarSlug(car);
