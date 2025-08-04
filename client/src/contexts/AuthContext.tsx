@@ -66,14 +66,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         setUser(newUser)
         
-        // Redirect new users to onboarding (since they don't have a role/profile yet)
-        if (!window.location.pathname.includes('/onboarding') && !newUser.role) {
+        // Only redirect to onboarding if we're not in a modal signup flow
+        // Check if this is a modal-triggered signup by looking for the auth modal element
+        const authModal = document.querySelector('[data-auth-modal]');
+        const isModalOpen = authModal && window.getComputedStyle(authModal).display !== 'none';
+        
+        if (!window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen) {
           console.log('Redirecting new user to onboarding...', window.location.pathname)
           // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
             console.log('Executing redirect to onboarding...')
             window.location.href = '/onboarding';
           }, 200);
+        } else if (isModalOpen) {
+          console.log('Modal signup detected - deferring onboarding redirect');
         }
       } else {
         console.error('Failed to fetch user profile')

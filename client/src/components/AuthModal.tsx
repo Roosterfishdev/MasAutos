@@ -150,7 +150,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         console.log('Dialog open change:', open);
         if (!open) handleClose();
       }}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" data-auth-modal>
         <DialogHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
             <Heart className="w-6 h-6 text-red-500" />
@@ -270,7 +270,18 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                   type="email"
                   placeholder={t('auth.emailPlaceholder')}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    console.log('Email input change:', e.target.value);
+                    setEmail(e.target.value);
+                  }}
+                  onFocus={(e) => {
+                    console.log('Email input focused');
+                    e.stopPropagation();
+                  }}
+                  onKeyDown={(e) => {
+                    console.log('Email input key:', e.key);
+                    e.stopPropagation();
+                  }}
                   required
                 />
               </div>
@@ -283,7 +294,18 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                     type={showPassword ? "text" : "password"}
                     placeholder={t('auth.passwordPlaceholder')}
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      console.log('Password input change:', e.target.value.length);
+                      setPassword(e.target.value);
+                    }}
+                    onFocus={(e) => {
+                      console.log('Password input focused');
+                      e.stopPropagation();
+                    }}
+                    onKeyDown={(e) => {
+                      console.log('Password input key:', e.key);
+                      e.stopPropagation();
+                    }}
                     required
                     minLength={6}
                   />
