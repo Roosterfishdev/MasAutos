@@ -66,13 +66,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         setUser(newUser)
         
-        // Skip onboarding redirect for users created via auth modal (they have a role set)
+        // Redirect new users to onboarding (since they don't have a role/profile yet)
         if (!window.location.pathname.includes('/onboarding') && !newUser.role) {
-          console.log('Redirecting new OAuth user to onboarding...')
-          // For OAuth users, we need a slightly longer delay to ensure the redirect URL processing is complete
+          console.log('Redirecting new user to onboarding...')
+          // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
             window.location.href = '/onboarding';
-          }, 500);
+          }, 100);
         }
       } else {
         console.error('Failed to fetch user profile')
