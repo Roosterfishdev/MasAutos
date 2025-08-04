@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff, Heart } from "lucide-react";
 import { FaGoogle } from "react-icons/fa";
 import { supabase } from "@/lib/supabase";
-import WelcomePage from "./WelcomePage";
+
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -24,7 +24,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showWelcome, setShowWelcome] = useState(false);
+
   const { signIn, signUp } = useAuth();
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -40,9 +40,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         variant: "default"
       });
       onClose();
-      // Only show welcome page if user came from liking a car (has returnUrl) 
+      // Store return URL in sessionStorage for after onboarding (if needed)
       if (returnUrl) {
-        setShowWelcome(true);
+        sessionStorage.setItem('showWelcomeAfterOnboarding', 'true');
+        sessionStorage.setItem('returnUrlAfterOnboarding', returnUrl);
       }
       onSuccess?.();
     } catch (error: any) {
@@ -73,9 +74,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         variant: "default"
       });
       onClose();
-      // Only show welcome page if user came from liking a car (has returnUrl)
+      // Store return URL in sessionStorage for after onboarding
       if (returnUrl) {
-        setShowWelcome(true);
+        sessionStorage.setItem('showWelcomeAfterOnboarding', 'true');
+        sessionStorage.setItem('returnUrlAfterOnboarding', returnUrl);
       }
       // User will be redirected to onboarding by the auth state listener
     } catch (error: any) {
@@ -299,12 +301,6 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         </Tabs>
       </DialogContent>
       </Dialog>
-      
-      <WelcomePage 
-        isOpen={showWelcome}
-        onClose={() => setShowWelcome(false)}
-        returnUrl={returnUrl}
-      />
     </>
   );
 }

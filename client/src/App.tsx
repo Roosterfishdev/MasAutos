@@ -9,6 +9,7 @@ import { LikesProvider } from "./contexts/LikesContext";
 import { ComparisonProvider } from "./contexts/ComparisonContext";
 import ComparisonBar from "./components/comparison/ComparisonBar";
 import ComparisonModal from "./components/comparison/ComparisonModal";
+import WelcomePageManager from "./components/WelcomePageManager";
 import Home from "@/pages/home";
 import BuyPage from "@/pages/buy";
 import Login from "@/pages/login";
@@ -60,6 +61,7 @@ function App() {
               <Router />
               <ComparisonBar />
               <ComparisonModal />
+              <WelcomePageManager />
             </TooltipProvider>
             </ComparisonProvider>
           </LikesProvider>
