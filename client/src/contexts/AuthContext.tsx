@@ -69,17 +69,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Only redirect to onboarding if we're not in a modal signup flow
         // Check if this is a modal-triggered signup by looking for the auth modal element
         const authModal = document.querySelector('[data-auth-modal]');
+        console.log('🔍 Modal check:', { authModal, display: authModal ? window.getComputedStyle(authModal).display : 'N/A' });
         const isModalOpen = authModal && window.getComputedStyle(authModal).display !== 'none';
         
+        console.log('🚀 Redirect check:', { 
+          pathname: window.location.pathname, 
+          hasOnboarding: window.location.pathname.includes('/onboarding'),
+          userRole: newUser.role,
+          isModalOpen,
+          shouldRedirect: !window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen
+        });
+        
         if (!window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen) {
-          console.log('Redirecting new user to onboarding...', window.location.pathname)
+          console.log('❌ REDIRECTING new user to onboarding...', window.location.pathname)
           // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
-            console.log('Executing redirect to onboarding...')
+            console.log('❌ EXECUTING redirect to onboarding...')
             window.location.href = '/onboarding';
           }, 200);
         } else if (isModalOpen) {
-          console.log('Modal signup detected - deferring onboarding redirect');
+          console.log('✅ Modal signup detected - deferring onboarding redirect');
+        } else {
+          console.log('✅ No redirect needed');
         }
       } else {
         console.error('Failed to fetch user profile')
