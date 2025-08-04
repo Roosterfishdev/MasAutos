@@ -59,6 +59,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    
+    console.log('Starting signup process...', email);
 
     try {
       // Use standard signup flow without pre-assigned role
