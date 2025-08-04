@@ -80,7 +80,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           shouldRedirect: !window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen
         });
         
-        if (!window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen) {
+        // TEMPORARILY DISABLED FOR DEBUGGING
+        console.log('🛑 REDIRECT TEMPORARILY DISABLED FOR DEBUGGING');
+        
+        /* if (!window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen) {
           console.log('❌ REDIRECTING new user to onboarding...', window.location.pathname)
           // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
@@ -91,7 +94,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           console.log('✅ Modal signup detected - deferring onboarding redirect');
         } else {
           console.log('✅ No redirect needed');
-        }
+        } */
       } else {
         console.error('Failed to fetch user profile')
         setUser(null)

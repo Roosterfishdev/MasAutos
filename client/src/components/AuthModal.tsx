@@ -94,10 +94,12 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         sessionStorage.setItem('showWelcomeAfterOnboarding', 'true');
         sessionStorage.setItem('returnUrlAfterOnboarding', returnUrl);
       }
-      // Directly redirect to onboarding since new users need to complete it
-      setTimeout(() => {
+      // TEMPORARILY DISABLED FOR DEBUGGING
+      console.log('🛑 AUTHMODAL REDIRECT DISABLED FOR DEBUGGING');
+      
+      /* setTimeout(() => {
         window.location.href = '/onboarding';
-      }, 500);
+      }, 500); */
     } catch (error: any) {
       toast({
         title: error.message || t('auth.signUpError'),
