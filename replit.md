@@ -51,6 +51,7 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - Car brand logo integration using @cardog-icons/react library with logos displayed in Hero search filters, Buy page filters, and Browse by Manufacturer grid section (completed August 2025).
 - Enhanced Buy page filters with manual application system, currency toggle for price range, number formatting, and reordered layout for improved user experience (completed August 2025).
 - Guest like functionality with localStorage persistence, beforeunload warnings, and automatic sync on user authentication (completed August 2025).
+- WelcomePage component with conditional display - appears only for signups/signins triggered through the car "like" flow, providing "Keep Browsing" and "Go to Dashboard" options with proper return URL handling (completed August 2025).
 
 ### Feature Specifications
 - **User Management**: Complete authentication system with email/password, roles (individual/agency), personal info.

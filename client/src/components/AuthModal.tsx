@@ -40,6 +40,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         variant: "default"
       });
       onClose();
+      // Only show welcome page if user came from liking a car (has returnUrl) 
+      if (returnUrl) {
+        setShowWelcome(true);
+      }
       onSuccess?.();
     } catch (error: any) {
       toast({
@@ -69,7 +73,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         variant: "default"
       });
       onClose();
-      setShowWelcome(true);
+      // Only show welcome page if user came from liking a car (has returnUrl)
+      if (returnUrl) {
+        setShowWelcome(true);
+      }
       // User will be redirected to onboarding by the auth state listener
     } catch (error: any) {
       toast({
@@ -94,6 +101,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
       if (error) throw error;
       
       onClose();
+      // Google sign-in redirects, so welcome page will be handled after redirect
     } catch (error: any) {
       toast({
         title: error.message || t('auth.googleError'),
