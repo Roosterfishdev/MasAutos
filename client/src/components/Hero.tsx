@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { Search, Car as CarIcon } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { popularMakesInCostaRica } from "@/lib/car-makes";
-import { CarLogo } from "@/components/CarLogo";
-import heroBackground from "@assets/pexels-kokorevas-29847092_1754091643782.jpg";
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { Search, Car as CarIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { popularMakesInCostaRica } from '@/lib/car-makes';
+import { CarLogo } from '@/components/CarLogo';
+import heroBackground from '@assets/pexels-kokorevas-29847092_1754091643782.jpg';
 
 const FUEL_TYPES = ['gasoline', 'diesel', 'electric', 'hybrid'];
 
@@ -15,37 +15,37 @@ export default function Hero() {
   const { t } = useTranslation();
   const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [searchForm, setSearchForm] = useState({
-    make: "",
-    model: "",
-    priceMax: "",
-    year: "",
-    mileageMax: "",
-    fuelType: ""
+    make: '',
+    model: '',
+    priceMax: '',
+    year: '',
+    mileageMax: '',
+    fuelType: ''
   });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Navigate to buy page with search parameters
     const params = new URLSearchParams();
-    if (searchForm.make && searchForm.make !== 'all') params.set('make', searchForm.make);
-    if (searchForm.model && searchForm.model !== 'all') params.set('model', searchForm.model);
-    if (searchForm.priceMax) params.set('maxPrice', searchForm.priceMax);
-    if (searchForm.year) params.set('minYear', searchForm.year);
-    if (searchForm.mileageMax) params.set('maxMileage', searchForm.mileageMax);
-    if (searchForm.fuelType && searchForm.fuelType !== 'all') params.set('fuelType', searchForm.fuelType);
-    
+    if (searchForm.make && searchForm.make !== 'all') {params.set('make', searchForm.make);}
+    if (searchForm.model && searchForm.model !== 'all') {params.set('model', searchForm.model);}
+    if (searchForm.priceMax) {params.set('maxPrice', searchForm.priceMax);}
+    if (searchForm.year) {params.set('minYear', searchForm.year);}
+    if (searchForm.mileageMax) {params.set('maxMileage', searchForm.mileageMax);}
+    if (searchForm.fuelType && searchForm.fuelType !== 'all') {params.set('fuelType', searchForm.fuelType);}
+
     const queryString = params.toString();
     window.location.href = `/buy${queryString ? `?${queryString}` : ''}`;
   };
 
   return (
-    <section 
+    <section
       className="min-h-screen flex items-center relative bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${heroBackground})` }}
     >
       {/* Dark overlay for better text readability */}
       <div className="absolute inset-0 bg-black bg-opacity-40"></div>
-      
+
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Panel - Search Form */}
@@ -67,8 +67,8 @@ export default function Hero() {
                   {/* Marca */}
                   <div className="space-y-2">
                     <Label className="text-sm font-medium text-gray-700">Marca</Label>
-                    <Select 
-                      value={searchForm.make} 
+                    <Select
+                      value={searchForm.make}
                       onValueChange={(value) => setSearchForm({...searchForm, make: value})}
                     >
                       <SelectTrigger className="h-12">
@@ -159,8 +159,8 @@ export default function Hero() {
                     {/* Tipo de Combustible */}
                     <div className="space-y-2">
                       <Label className="text-sm font-medium text-gray-700">Tipo de Combustible</Label>
-                      <Select 
-                        value={searchForm.fuelType} 
+                      <Select
+                        value={searchForm.fuelType}
                         onValueChange={(value) => setSearchForm({...searchForm, fuelType: value})}
                       >
                         <SelectTrigger className="h-12">
@@ -180,9 +180,9 @@ export default function Hero() {
                 )}
 
                 {/* Search Button */}
-                <Button 
+                <Button
                   type="submit"
-                  size="lg" 
+                  size="lg"
                   className="w-full h-12 bg-orange-primary hover:bg-orange-600 text-white font-medium text-lg"
                 >
                   <Search className="mr-2 h-5 w-5" />

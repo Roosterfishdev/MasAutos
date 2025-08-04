@@ -18,7 +18,7 @@ export default function CarImage({ imagePath, alt, className = '', onClick }: Ca
       try {
         setLoading(true);
         setError(false);
-        
+
         const url = await getCarImageUrl(imagePath);
         setImageUrl(url);
       } catch (err) {

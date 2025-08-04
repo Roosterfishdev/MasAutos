@@ -1,24 +1,24 @@
-import { useComparison } from '@/contexts/ComparisonContext'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { X, Car, Fuel, Gauge, Calendar, MapPin, Palette, Cog, FileText, Check, Settings } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useComparison } from '@/contexts/ComparisonContext';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { X, Car, Fuel, Gauge, Calendar, MapPin, Palette, Cog, FileText, Check, Settings } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 // Helper function to format mileage
 const formatMileage = (mileage: number) => {
-  return `${mileage.toLocaleString()} km`
-}
+  return `${mileage.toLocaleString()} km`;
+};
 
 export default function ComparisonModal() {
-  const { 
-    compareVehicles, 
-    isFullCompareOpen, 
+  const {
+    compareVehicles,
+    isFullCompareOpen,
     setFullCompareOpen,
     removeFromCompare,
-    clearCompare 
-  } = useComparison()
-  const { t } = useTranslation()
+    clearCompare
+  } = useComparison();
+  const { t } = useTranslation();
 
   const comparisonFields = [
     { key: 'price', label: t('car.price'), icon: '₡', format: (value: string) => `₡${parseFloat(value).toLocaleString()}` },
@@ -29,14 +29,14 @@ export default function ComparisonModal() {
     { key: 'engineSize', label: t('car.engineSize'), icon: Car, format: (value: string | null) => value || t('common.notSpecified') },
     { key: 'exteriorColor', label: t('car.exteriorColor'), icon: Palette, format: (value: string | null) => value || t('common.notSpecified') },
     { key: 'condition', label: t('car.condition'), icon: MapPin, format: (value: string) => t(`condition.${value}`) },
-  ]
+  ];
 
   // Get all unique features from all vehicles for consistent comparison
   const allFeatures = Array.from(
     new Set(
       compareVehicles.flatMap(vehicle => vehicle.features || [])
     )
-  ).sort()
+  ).sort();
 
   return (
     <Dialog open={isFullCompareOpen} onOpenChange={setFullCompareOpen}>
@@ -71,8 +71,8 @@ export default function ComparisonModal() {
                   {/* Vehicle Image and Basic Info */}
                   <div className="aspect-video bg-gray-100 rounded-lg mb-4 overflow-hidden">
                     {vehicle.images && vehicle.images.length > 0 ? (
-                      <img 
-                        src={vehicle.images[0]} 
+                      <img
+                        src={vehicle.images[0]}
                         alt={`${vehicle.make} ${vehicle.model}`}
                         className="w-full h-full object-cover"
                       />
@@ -123,13 +123,13 @@ export default function ComparisonModal() {
                       </h4>
                       <div className="space-y-2">
                         {allFeatures.map((feature) => {
-                          const hasFeature = vehicle.features?.includes(feature) || false
+                          const hasFeature = vehicle.features?.includes(feature) || false;
                           return (
                             <div key={feature} className="flex items-center gap-2 py-1">
-                              <Check 
+                              <Check
                                 className={`h-3 w-3 ${
                                   hasFeature ? 'text-[#FF6107]' : 'text-gray-300'
-                                }`} 
+                                }`}
                               />
                               <span className={`text-sm ${
                                 hasFeature ? 'font-medium text-gray-900' : 'text-gray-400'
@@ -137,7 +137,7 @@ export default function ComparisonModal() {
                                 {t(`features.${feature}`, feature)}
                               </span>
                             </div>
-                          )
+                          );
                         })}
                       </div>
                     </div>
@@ -151,5 +151,5 @@ export default function ComparisonModal() {
         )}
       </DialogContent>
     </Dialog>
-  )
+  );
 }

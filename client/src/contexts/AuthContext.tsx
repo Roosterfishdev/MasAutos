@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
-import { User } from '@supabase/supabase-js'
+import { createContext, useContext, useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase';
+import { User } from '@supabase/supabase-js';
 
 interface ExtendedUser {
   id: string
@@ -21,25 +21,25 @@ interface AuthContextType {
   loading: boolean
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function useAuth() {
-  const context = useContext(AuthContext)
+  const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider')
+    throw new Error('useAuth must be used within an AuthProvider');
   }
-  return context
+  return context;
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<ExtendedUser | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<ExtendedUser | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const fetchUserProfile = async (supabaseUser: User, retryCount = 0) => {
     try {
-      const response = await fetch(`/api/auth/profile/${supabaseUser.id}`)
+      const response = await fetch(`/api/auth/profile/${supabaseUser.id}`);
       if (response.ok) {
-        const profileData = await response.json()
+        const profileData = await response.json();
         const extendedUser: ExtendedUser = {
           id: supabaseUser.id,
           email: supabaseUser.email!,
@@ -48,13 +48,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           lastName: profileData.user.lastName,
           phone: profileData.user.phone,
           ...(profileData.agency && { agency: profileData.agency })
-        }
-        setUser(extendedUser)
+        };
+        setUser(extendedUser);
 
       } else if (response.status === 404) {
         // User profile doesn't exist, this is a new user who needs onboarding
-        console.log('New user detected - profile not found, needs onboarding', supabaseUser.email)
-        
+        console.log('New user detected - profile not found, needs onboarding', supabaseUser.email);
+
         // Create a minimal user object with just Supabase auth data
         const newUser: ExtendedUser = {
           id: supabaseUser.id,
@@ -63,14 +63,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           firstName: undefined,
           lastName: undefined,
           phone: undefined,
-        }
-        setUser(newUser)
-        
+        };
+        setUser(newUser);
+
         // Only redirect to onboarding if we're not in a modal signup flow
         // Check if this is a modal-triggered signup by looking for the auth modal element
         const authModal = document.querySelector('[data-auth-modal]');
         const isModalOpen = authModal && window.getComputedStyle(authModal).display !== 'none';
-        
+
         if (!window.location.pathname.includes('/onboarding') && !newUser.role && !isModalOpen) {
           // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
@@ -78,55 +78,55 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }, 200);
         }
       } else {
-        console.error('Failed to fetch user profile')
-        setUser(null)
+        console.error('Failed to fetch user profile');
+        setUser(null);
       }
     } catch (error) {
-      console.error('Error fetching user profile:', error)
-      setUser(null)
+      console.error('Error fetching user profile:', error);
+      setUser(null);
     }
-  }
+  };
 
   useEffect(() => {
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
-        fetchUserProfile(session.user)
+        fetchUserProfile(session.user);
       } else {
-        setUser(null)
+        setUser(null);
       }
-      setLoading(false)
-    })
+      setLoading(false);
+    });
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log('Auth state changed:', event, session?.user?.email, session?.user?.id)
-      
+      console.log('Auth state changed:', event, session?.user?.email, session?.user?.id);
+
       if (session?.user) {
         // Special handling for OAuth sign-ins (like Google)
         if (event === 'SIGNED_IN') {
-          console.log('New sign-in detected, checking user profile...')
+          console.log('New sign-in detected, checking user profile...');
           // Check if this is a new OAuth user by trying to fetch their profile
-          await fetchUserProfile(session.user)
+          await fetchUserProfile(session.user);
         } else {
-          await fetchUserProfile(session.user)
+          await fetchUserProfile(session.user);
         }
       } else {
-        setUser(null)
+        setUser(null);
       }
-      setLoading(false)
-    })
+      setLoading(false);
+    });
 
-    return () => subscription.unsubscribe()
-  }, [])
+    return () => subscription.unsubscribe();
+  }, []);
 
   const signUp = async (email: string, password: string, userData: any) => {
     const { error, data } = await supabase.auth.signUp({
       email,
       password,
-    })
+    });
 
-    if (error) throw error;
+    if (error) {throw error;}
 
     // Create user profile in our custom table
     if (data.user) {
@@ -146,7 +146,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(profileData),
-      })
+      });
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -165,31 +165,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       };
       setUser(newUser);
     }
-  }
+  };
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
-    })
+    });
 
-    if (error) throw error
-  }
+    if (error) {throw error;}
+  };
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut()
-    if (error) throw error
-  }
+    const { error } = await supabase.auth.signOut();
+    if (error) {throw error;}
+  };
 
   const refreshUser = async () => {
     console.log('RefreshUser called');
-    const { data: { session } } = await supabase.auth.getSession()
+    const { data: { session } } = await supabase.auth.getSession();
     if (session?.user) {
       console.log('Fetching profile for user:', session.user.id);
-      await fetchUserProfile(session.user)
+      await fetchUserProfile(session.user);
       console.log('Profile fetched, new user state:', user);
     }
-  }
+  };
 
   const value = {
     user,
@@ -198,7 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     signOut,
     refreshUser,
     loading,
-  }
+  };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

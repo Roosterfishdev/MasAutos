@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { BarChart3, TrendingUp, Eye, MessageCircle, ArrowLeft, Calendar } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/contexts/AuthContext";
-import Header from "@/components/Header";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useLocation } from 'wouter';
+import { BarChart3, TrendingUp, Eye, MessageCircle, ArrowLeft, Calendar } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/AuthContext';
+import Header from '@/components/Header';
+import { useTranslation } from 'react-i18next';
 
 export default function Analytics() {
   const { user: authUser, loading } = useAuth();
@@ -20,7 +20,7 @@ export default function Analytics() {
     activeListings: 5,
     averageViewsPerListing: 249,
     conversionRate: 1.8,
-    topPerformingListing: "2020 Toyota Corolla",
+    topPerformingListing: '2020 Toyota Corolla',
     recentActivity: [
       { type: 'view', listing: '2020 Toyota Corolla', time: '2 minutes ago' },
       { type: 'inquiry', listing: '2019 Honda Civic', time: '1 hour ago' },
@@ -34,19 +34,19 @@ export default function Analytics() {
   }
 
   if (!authUser) {
-    navigate("/login");
+    navigate('/login');
     return null;
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 flex items-center">
-          <Button 
-            variant="ghost" 
-            onClick={() => navigate("/dashboard")}
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/dashboard')}
             className="mr-4"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -155,7 +155,7 @@ export default function Analytics() {
                     </Badge>
                   </div>
                 </div>
-                
+
                 <div className="pt-4 border-t">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
@@ -223,7 +223,7 @@ export default function Analytics() {
                   <li>• Respond quickly to inquiries (within 2 hours)</li>
                 </ul>
               </div>
-              
+
               <div className="space-y-3">
                 <h4 className="font-medium text-gray-900">Boost Visibility</h4>
                 <ul className="space-y-2 text-sm text-gray-600">

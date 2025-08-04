@@ -1,4 +1,4 @@
-import { getCarLogoComponent } from "@/lib/car-logos";
+import { getCarLogoComponent } from '@/lib/car-logos';
 import * as CardogIcons from '@cardog-icons/react';
 
 interface CarLogoProps {
@@ -7,13 +7,13 @@ interface CarLogoProps {
   className?: string;
 }
 
-export function CarLogo({ make, size = 24, className = "" }: CarLogoProps) {
+export function CarLogo({ make, size = 24, className = '' }: CarLogoProps) {
   const logoComponentName = getCarLogoComponent(make);
-  
+
   if (!logoComponentName) {
     // Fallback to a generic car icon if no specific logo exists
     return (
-      <div 
+      <div
         className={`flex items-center justify-center bg-gray-100 rounded ${className}`}
         style={{ width: size, height: size }}
       >
@@ -26,11 +26,11 @@ export function CarLogo({ make, size = 24, className = "" }: CarLogoProps) {
 
   // Dynamically get the logo component from CardogIcons
   const LogoComponent = (CardogIcons as any)[logoComponentName];
-  
+
   if (!LogoComponent) {
     // Fallback if component doesn't exist
     return (
-      <div 
+      <div
         className={`flex items-center justify-center bg-gray-100 rounded ${className}`}
         style={{ width: size, height: size }}
       >
@@ -42,9 +42,9 @@ export function CarLogo({ make, size = 24, className = "" }: CarLogoProps) {
   }
 
   return (
-    <LogoComponent 
-      width={size} 
-      height={size} 
+    <LogoComponent
+      width={size}
+      height={size}
       className={className}
     />
   );

@@ -1,40 +1,40 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/contexts/AuthContext";
-import { Camera, Upload } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { provincias, getCantonesByProvincia } from "@/lib/costa-rica-locations";
-import type { UserRole } from "@/pages/onboarding";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
+import { Camera, Upload } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { provincias, getCantonesByProvincia } from '@/lib/costa-rica-locations';
+import type { UserRole } from '@/pages/onboarding';
 
 // Individual profile schema
 const individualProfileSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  cedula: z.string().min(1, "ID number is required"),
+  firstName: z.string().min(1, 'First name is required'),
+  lastName: z.string().min(1, 'Last name is required'),
+  cedula: z.string().min(1, 'ID number is required'),
   whatsapp: z.string().optional(),
   profilePicture: z.any().optional(),
 });
 
 // Agency profile schema
 const agencyProfileSchema = z.object({
-  firstName: z.string().min(1, "Manager first name is required"),
-  lastName: z.string().min(1, "Manager last name is required"),
-  cedula: z.string().min(1, "Manager ID number is required"),
-  agencyName: z.string().min(1, "Agency name is required"),
+  firstName: z.string().min(1, 'Manager first name is required'),
+  lastName: z.string().min(1, 'Manager last name is required'),
+  cedula: z.string().min(1, 'Manager ID number is required'),
+  agencyName: z.string().min(1, 'Agency name is required'),
   description: z.string().optional(),
-  whatsapp: z.string().min(1, "WhatsApp is required"),
-  email: z.string().email("Valid email is required"),
-  provincia: z.string().min(1, "Province is required"),
-  canton: z.string().min(1, "Canton is required"),
+  whatsapp: z.string().min(1, 'WhatsApp is required'),
+  email: z.string().email('Valid email is required'),
+  provincia: z.string().min(1, 'Province is required'),
+  canton: z.string().min(1, 'Canton is required'),
   logo: z.any().optional(),
 });
 
@@ -52,31 +52,31 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
   const { toast } = useToast();
   const { user, refreshUser } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [selectedProvincia, setSelectedProvincia] = useState<string>("");
+  const [selectedProvincia, setSelectedProvincia] = useState<string>('');
   const [profileImage, setProfileImage] = useState<File | null>(null);
-  const [profileImagePreview, setProfileImagePreview] = useState<string>("");
+  const [profileImagePreview, setProfileImagePreview] = useState<string>('');
 
   const schema = role === 'individual' ? individualProfileSchema : agencyProfileSchema;
-  
+
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: role === 'individual' 
+    defaultValues: role === 'individual'
       ? {
-          firstName: "",
-          lastName: "",
-          cedula: "",
-          whatsapp: "",
+          firstName: '',
+          lastName: '',
+          cedula: '',
+          whatsapp: '',
         }
       : {
-          firstName: "",
-          lastName: "",
-          cedula: "",
-          agencyName: "",
-          description: "",
-          whatsapp: "",
-          email: user?.email || "",
-          provincia: "",
-          canton: "",
+          firstName: '',
+          lastName: '',
+          cedula: '',
+          agencyName: '',
+          description: '',
+          whatsapp: '',
+          email: user?.email || '',
+          provincia: '',
+          canton: '',
         }
   });
 
@@ -93,8 +93,8 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
   };
 
   const onSubmit = async (data: IndividualProfileData | AgencyProfileData) => {
-    if (!user) return;
-    
+    if (!user) {return;}
+
     setLoading(true);
     try {
       // Prepare user profile data
@@ -147,7 +147,7 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
       toast({
         title: t('onboarding.profileError'),
         description: error.message || t('onboarding.profileErrorDesc'),
-        variant: "destructive",
+        variant: 'destructive',
       });
     } finally {
       setLoading(false);
@@ -160,14 +160,14 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
     <Card>
       <CardHeader>
         <CardTitle>
-          {role === 'individual' 
-            ? t('onboarding.individualProfile') 
+          {role === 'individual'
+            ? t('onboarding.individualProfile')
             : t('onboarding.agencyProfile')
           }
         </CardTitle>
         <p className="text-gray-600">
-          {role === 'individual' 
-            ? t('onboarding.individualProfileDesc') 
+          {role === 'individual'
+            ? t('onboarding.individualProfileDesc')
             : t('onboarding.agencyProfileDesc')
           }
         </p>
@@ -206,8 +206,8 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {role === 'individual' 
-                        ? t('onboarding.firstName') 
+                      {role === 'individual'
+                        ? t('onboarding.firstName')
                         : t('onboarding.managerFirstName')
                       } *
                     </FormLabel>
@@ -225,8 +225,8 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {role === 'individual' 
-                        ? t('onboarding.lastName') 
+                      {role === 'individual'
+                        ? t('onboarding.lastName')
                         : t('onboarding.managerLastName')
                       } *
                     </FormLabel>
@@ -313,7 +313,7 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
                           onValueChange={(value) => {
                             field.onChange(value);
                             setSelectedProvincia(value);
-                            form.setValue("canton", "");
+                            form.setValue('canton', '');
                           }}
                           value={field.value}
                         >
@@ -368,10 +368,10 @@ export default function OnboardingProfileForm({ role, onComplete, onBack }: Onbo
                     <FormItem>
                       <FormLabel>{t('onboarding.aboutAgency')} ({t('common.optional')})</FormLabel>
                       <FormControl>
-                        <Textarea 
-                          placeholder={t('onboarding.aboutAgencyPlaceholder')} 
-                          className="min-h-[80px]" 
-                          {...field} 
+                        <Textarea
+                          placeholder={t('onboarding.aboutAgencyPlaceholder')}
+                          className="min-h-[80px]"
+                          {...field}
                         />
                       </FormControl>
                       <FormMessage />

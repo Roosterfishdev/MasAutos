@@ -1,15 +1,15 @@
-import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useAuth } from "@/contexts/AuthContext";
-import { useTranslation } from "react-i18next";
-import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff, Heart } from "lucide-react";
-import { FaGoogle } from "react-icons/fa";
-import { supabase } from "@/lib/supabase";
+import { useState } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
+import { useToast } from '@/hooks/use-toast';
+import { Eye, EyeOff, Heart } from 'lucide-react';
+import { FaGoogle } from 'react-icons/fa';
+import { supabase } from '@/lib/supabase';
 
 
 interface AuthModalProps {
@@ -22,8 +22,8 @@ interface AuthModalProps {
 export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: AuthModalProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const { signIn, signUp } = useAuth();
   const { t } = useTranslation();
@@ -37,7 +37,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
       await signIn(email, password);
       toast({
         title: t('auth.signInSuccess'),
-        variant: "default"
+        variant: 'default'
       });
       onClose();
       // Store return URL in sessionStorage for after onboarding (if needed)
@@ -49,7 +49,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
     } catch (error: any) {
       toast({
         title: error.message || t('auth.signInError'),
-        variant: "destructive"
+        variant: 'destructive'
       });
     } finally {
       setIsLoading(false);
@@ -59,7 +59,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
+
     console.log('Starting signup process...', email);
 
     try {
@@ -69,7 +69,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         password,
       });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       console.log('Signup result:', data);
 
@@ -78,7 +78,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         toast({
           title: 'Revisa tu correo',
           description: 'Te hemos enviado un enlace de confirmación',
-          variant: "default"
+          variant: 'default'
         });
         onClose();
         return;
@@ -86,7 +86,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
 
       toast({
         title: t('auth.signUpSuccess'),
-        variant: "default"
+        variant: 'default'
       });
       onClose();
       // Store return URL in sessionStorage for after onboarding
@@ -101,7 +101,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
     } catch (error: any) {
       toast({
         title: error.message || t('auth.signUpError'),
-        variant: "destructive"
+        variant: 'destructive'
       });
     } finally {
       setIsLoading(false);
@@ -117,15 +117,15 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
           redirectTo: `${window.location.origin}/auth/callback`
         }
       });
-      
-      if (error) throw error;
-      
+
+      if (error) {throw error;}
+
       onClose();
       // Google sign-in redirects, so welcome page will be handled after redirect
     } catch (error: any) {
       toast({
         title: error.message || t('auth.googleError'),
-        variant: "destructive"
+        variant: 'destructive'
       });
     } finally {
       setIsLoading(false);
@@ -133,8 +133,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
   };
 
   const resetForm = () => {
-    setEmail("");
-    setPassword("");
+    setEmail('');
+    setPassword('');
     setShowPassword(false);
     setIsLoading(false);
   };
@@ -148,10 +148,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
     <>
       <Dialog open={isOpen} onOpenChange={(open) => {
         console.log('Dialog open change:', open);
-        if (!open) handleClose();
+        if (!open) {handleClose();}
       }}>
-      <DialogContent 
-        className="sm:max-w-md" 
+      <DialogContent
+        className="sm:max-w-md"
         data-auth-modal
         onClick={(e) => e.stopPropagation()}
         onFocus={(e) => e.stopPropagation()}
@@ -167,7 +167,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
 
         <Tabs defaultValue="signin" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger 
+            <TabsTrigger
               value="signin"
               onClick={(e) => {
                 console.log('Sign In tab clicked');
@@ -176,7 +176,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
             >
               {t('auth.signIn')}
             </TabsTrigger>
-            <TabsTrigger 
+            <TabsTrigger
               value="signup"
               onClick={(e) => {
                 console.log('Sign Up tab clicked');
@@ -191,7 +191,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
             <p className="text-sm text-gray-600 text-center">
               {t('auth.signInToSaveFavorites')}
             </p>
-            
+
             <form onSubmit={handleSignIn} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="signin-email">{t('auth.email')}</Label>
@@ -204,13 +204,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="signin-password">{t('auth.password')}</Label>
                 <div className="relative">
                   <Input
                     id="signin-password"
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     placeholder={t('auth.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -238,7 +238,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                 {isLoading ? t('auth.signingIn') : t('auth.signIn')}
               </Button>
             </form>
-            
+
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
@@ -266,7 +266,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
             <p className="text-sm text-gray-600 text-center">
               {t('auth.signUpToSaveFavorites')}
             </p>
-            
+
             <form onSubmit={handleSignUp} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="signup-email">{t('auth.email')}</Label>
@@ -281,13 +281,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="signup-password">{t('auth.password')}</Label>
                 <div className="relative">
                   <Input
                     id="signup-password"
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     placeholder={t('auth.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -322,7 +322,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
                 {isLoading ? t('auth.creatingAccount') : t('auth.createAccount')}
               </Button>
             </form>
-            
+
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />

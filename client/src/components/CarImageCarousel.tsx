@@ -10,22 +10,22 @@ interface CarImageCarouselProps {
 
 export default function CarImageCarousel({ images, alt, className = '' }: CarImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  
+
   // Default fallback image if no images provided
-  const imageList = images && images.length > 0 
-    ? images 
-    : ["https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"];
+  const imageList = images && images.length > 0
+    ? images
+    : ['https://images.unsplash.com/photo-1494976688502-611a91be24b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'];
 
   const goToPrevious = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? imageList.length - 1 : prevIndex - 1
     );
   };
 
   const goToNext = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === imageList.length - 1 ? 0 : prevIndex + 1
     );
   };
@@ -45,7 +45,7 @@ export default function CarImageCarousel({ images, alt, className = '' }: CarIma
         alt={alt}
         className="w-full h-48 object-cover"
       />
-      
+
       {showControls && (
         <>
           {/* Navigation arrows */}
@@ -56,7 +56,7 @@ export default function CarImageCarousel({ images, alt, className = '' }: CarIma
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          
+
           <button
             onClick={goToNext}
             className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 transition-colors"
@@ -64,7 +64,7 @@ export default function CarImageCarousel({ images, alt, className = '' }: CarIma
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-          
+
           {/* Dot indicators */}
           <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
             {imageList.map((_, index) => (

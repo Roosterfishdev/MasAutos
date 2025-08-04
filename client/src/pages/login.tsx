@@ -1,16 +1,16 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useLocation } from "wouter";
-import { loginSchema, type LoginData } from "@shared/schema";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/useToast";
-import { useAuth } from "@/contexts/AuthContext";
-import masautosLogo from "../assets/masautos-logo.png";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Link, useLocation } from 'wouter';
+import { loginSchema, type LoginData } from '@shared/schema';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useToast } from '@/hooks/useToast';
+import { useAuth } from '@/contexts/AuthContext';
+import masautosLogo from '../assets/masautos-logo.png';
+import { useTranslation } from 'react-i18next';
 
 export default function Login() {
   const [, navigate] = useLocation();
@@ -22,8 +22,8 @@ export default function Login() {
   const form = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
   });
 
@@ -31,10 +31,10 @@ export default function Login() {
     setLoading(true);
     try {
       await signIn(data.email, data.password);
-      toast.success("You have successfully logged in.");
-      navigate("/dashboard");
+      toast.success('You have successfully logged in.');
+      navigate('/dashboard');
     } catch (error: any) {
-      toast.error(error.message || "Please check your credentials and try again.");
+      toast.error(error.message || 'Please check your credentials and try again.');
     } finally {
       setLoading(false);
     }
@@ -46,16 +46,16 @@ export default function Login() {
         <div className="text-center">
           <Link href="/">
             <div className="flex items-center justify-center mb-6">
-              <img 
-                src={masautosLogo} 
-                alt="MasAutos" 
+              <img
+                src={masautosLogo}
+                alt="MasAutos"
                 className="h-12 w-auto cursor-pointer"
               />
             </div>
           </Link>
           <h2 className="text-2xl font-bold text-gray-900">{t('auth.login')}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            {t('auth.dontHaveAccount')}{" "}
+            {t('auth.dontHaveAccount')}{' '}
             <Link href="/signup">
               <span className="font-medium text-blue-primary hover:text-blue-700 cursor-pointer">
                 {t('auth.signup')}

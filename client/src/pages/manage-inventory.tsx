@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { Car, Plus, Edit, Trash2, ArrowLeft, Eye } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/contexts/AuthContext";
-import { useQuery } from "@tanstack/react-query";
-import Header from "@/components/Header";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useLocation } from 'wouter';
+import { Car, Plus, Edit, Trash2, ArrowLeft, Eye } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/AuthContext';
+import { useQuery } from '@tanstack/react-query';
+import Header from '@/components/Header';
+import { useTranslation } from 'react-i18next';
 
 // Use the Car type from the database schema
 interface Car {
@@ -49,9 +49,9 @@ export default function ManageInventory() {
   };
 
   const handleDeleteCar = async (carId: string) => {
-    if (confirm("Are you sure you want to delete this listing?")) {
+    if (confirm('Are you sure you want to delete this listing?')) {
       // TODO: Implement delete functionality
-      console.log("Delete car:", carId);
+      console.log('Delete car:', carId);
     }
   };
 
@@ -64,20 +64,20 @@ export default function ManageInventory() {
   }
 
   if (!authUser) {
-    navigate("/login");
+    navigate('/login');
     return null;
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 flex items-center justify-between">
           <div className="flex items-center">
-            <Button 
-              variant="ghost" 
-              onClick={() => navigate("/dashboard")}
+            <Button
+              variant="ghost"
+              onClick={() => navigate('/dashboard')}
               className="mr-4"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -90,8 +90,8 @@ export default function ManageInventory() {
               </p>
             </div>
           </div>
-          <Button 
-            onClick={() => navigate("/add-car")}
+          <Button
+            onClick={() => navigate('/add-car')}
             className="bg-orange-primary text-white hover:bg-orange-600"
           >
             <Plus className="mr-2 h-4 w-4" />
@@ -172,8 +172,8 @@ export default function ManageInventory() {
                 <p className="mt-2 text-gray-600">
                   Get started by adding your first car listing
                 </p>
-                <Button 
-                  onClick={() => navigate("/add-car")}
+                <Button
+                  onClick={() => navigate('/add-car')}
                   className="mt-4 bg-orange-primary text-white hover:bg-orange-600"
                 >
                   <Plus className="mr-2 h-4 w-4" />
@@ -183,16 +183,16 @@ export default function ManageInventory() {
             ) : (
               <div className="space-y-4">
                 {userCars.map((car) => (
-                  <div 
-                    key={car.id} 
+                  <div
+                    key={car.id}
                     className="border border-gray-200 rounded-lg p-4 hover:border-gray-300 transition-colors"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-4">
                         <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
                           {car.images && car.images.length > 0 ? (
-                            <img 
-                              src={car.images[0]} 
+                            <img
+                              src={car.images[0]}
                               alt={`${car.make} ${car.model}`}
                               className="w-full h-full object-cover rounded-lg"
                             />
@@ -212,10 +212,10 @@ export default function ManageInventory() {
                           </p>
                         </div>
                       </div>
-                      
+
                       <div className="flex items-center space-x-3">
-                        <Badge 
-                          variant={car.status === 'available' ? 'default' : 
+                        <Badge
+                          variant={car.status === 'available' ? 'default' :
                                   car.status === 'pending' ? 'secondary' : 'outline'}
                           className={
                             car.status === 'available' ? 'bg-green-100 text-green-800' :
@@ -225,24 +225,24 @@ export default function ManageInventory() {
                         >
                           {car.status.charAt(0).toUpperCase() + car.status.slice(1)}
                         </Badge>
-                        
+
                         <div className="flex space-x-2">
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant="outline"
                             size="sm"
                             onClick={() => handleViewCar(car.id)}
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant="outline"
                             size="sm"
                             onClick={() => handleEditCar(car.id)}
                           >
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant="outline"
                             size="sm"
                             onClick={() => handleDeleteCar(car.id)}
                             className="text-red-600 hover:text-red-700"

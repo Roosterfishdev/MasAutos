@@ -1,7 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { useAuth } from "./AuthContext";
-import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "react-i18next";
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useAuth } from './AuthContext';
+import { useToast } from '@/hooks/useToast';
+import { useTranslation } from 'react-i18next';
 
 interface LikesContextType {
   likedCars: string[];
@@ -68,8 +68,8 @@ export function LikesProvider({ children }: { children: ReactNode }) {
   };
 
   const loadUserLikes = async () => {
-    if (!user) return;
-    
+    if (!user) {return;}
+
     try {
       const response = await fetch(`/api/likes/user/${user.id}`);
       if (response.ok) {
@@ -83,14 +83,14 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 
   const toggleLike = async (carId: string, onAuthRequired?: () => void) => {
     const isCurrentlyLiked = likedCars.includes(carId);
-    
+
     // For guest users trying to like a car, show auth modal without updating state
     if (!user && !isCurrentlyLiked && onAuthRequired) {
       onAuthRequired();
       return;
     }
 
-    const newLikedCars = isCurrentlyLiked 
+    const newLikedCars = isCurrentlyLiked
       ? likedCars.filter(id => id !== carId)
       : [...likedCars, carId];
 
@@ -101,9 +101,9 @@ export function LikesProvider({ children }: { children: ReactNode }) {
       // Handle authenticated user
       try {
         if (isCurrentlyLiked) {
-          await fetch(`/api/likes/${carId}`, { 
+          await fetch(`/api/likes/${carId}`, {
             method: 'DELETE',
-            headers: { 
+            headers: {
               'Content-Type': 'application/json',
               'x-user-id': user.id
             }
@@ -111,7 +111,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
         } else {
           await fetch('/api/likes', {
             method: 'POST',
-            headers: { 
+            headers: {
               'Content-Type': 'application/json',
               'x-user-id': user.id
             },
@@ -130,7 +130,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
         toast.success(t('likes.guestLikeMessage'));
       }
     }
-    
+
     // Show success message for authenticated users when liking
     if (user && !isCurrentlyLiked) {
       toast.success(t('likes.vehicleSaved'));
@@ -138,20 +138,20 @@ export function LikesProvider({ children }: { children: ReactNode }) {
   };
 
   const syncGuestLikes = async () => {
-    if (!user) return;
+    if (!user) {return;}
 
     try {
       const guestLikes = localStorage.getItem(GUEST_LIKES_KEY);
-      if (!guestLikes) return;
+      if (!guestLikes) {return;}
 
       const carIds = JSON.parse(guestLikes);
-      if (carIds.length === 0) return;
+      if (carIds.length === 0) {return;}
 
       // Sync each like to the database
       const syncPromises = carIds.map((carId: string) =>
         fetch('/api/likes', {
           method: 'POST',
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'x-user-id': user.id
           },
@@ -160,11 +160,11 @@ export function LikesProvider({ children }: { children: ReactNode }) {
       );
 
       await Promise.all(syncPromises);
-      
+
       // Reload user likes and clear guest likes
       await loadUserLikes();
       clearGuestLikes();
-      
+
       if (carIds.length > 0) {
         toast.raw.success(t('likes.syncSuccess', { count: carIds.length }));
       }

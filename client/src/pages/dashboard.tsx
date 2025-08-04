@@ -1,13 +1,13 @@
-import { useEffect } from "react";
-import { useLocation } from "wouter";
-import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/contexts/AuthContext";
-import { useQuery } from "@tanstack/react-query";
-import Header from "@/components/Header";
-import { useTranslation } from "react-i18next";
+import { useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3 } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/AuthContext';
+import { useQuery } from '@tanstack/react-query';
+import Header from '@/components/Header';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -25,16 +25,16 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!loading && !authUser) {
-      navigate("/login");
+      navigate('/login');
     }
   }, [authUser, loading, navigate]);
 
   const handleLogout = async () => {
     try {
       await signOut();
-      navigate("/");
+      navigate('/');
     } catch (error) {
-      console.error("Error signing out:", error);
+      console.error('Error signing out:', error);
     }
   };
 
@@ -48,12 +48,12 @@ export default function Dashboard() {
 
   const user = authUser;
   const agency = authUser.agency;
-  const isAgency = user.role === "agency";
+  const isAgency = user.role === 'agency';
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 flex justify-between items-center">
           <div>
@@ -65,7 +65,7 @@ export default function Dashboard() {
             </p>
           </div>
           <Button
-            onClick={() => navigate("/add-car")}
+            onClick={() => navigate('/add-car')}
             className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
           >
             <Plus className="mr-2 h-4 w-4" />
@@ -99,15 +99,15 @@ export default function Dashboard() {
                     </div>
                   )}
                 </div>
-                
+
                 <div className="flex items-center">
-                  <Badge variant={isAgency ? "default" : "secondary"}>
+                  <Badge variant={isAgency ? 'default' : 'secondary'}>
                     {isAgency ? t('auth.agency') : t('auth.individual')}
                   </Badge>
                 </div>
 
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="w-full"
                   onClick={handleLogout}
                 >
@@ -150,7 +150,7 @@ export default function Dashboard() {
                       <MapPin className="mr-1 h-4 w-4 mt-0.5 flex-shrink-0" />
                       <div>
                         {agency.address}<br />
-                        {agency.provincia && agency.canton && 
+                        {agency.provincia && agency.canton &&
                           `${agency.canton}, ${agency.provincia}`
                         }
                       </div>
@@ -174,7 +174,7 @@ export default function Dashboard() {
                   {agency.whatsapp && (
                     <div className="flex items-center text-sm text-gray-600">
                       <MessageCircle className="mr-1 h-4 w-4" />
-                      <a 
+                      <a
                         href={`https://wa.me/506${agency.whatsapp.replace(/\D/g, '')}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -188,9 +188,9 @@ export default function Dashboard() {
                   {agency.website && (
                     <div className="flex items-center text-sm text-gray-600">
                       <Globe className="mr-1 h-4 w-4" />
-                      <a 
-                        href={agency.website} 
-                        target="_blank" 
+                      <a
+                        href={agency.website}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-primary hover:underline"
                       >
@@ -254,32 +254,32 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Button 
+                  <Button
                     className="bg-orange-primary text-white hover:bg-orange-600"
-                    onClick={() => navigate("/add-car")}
+                    onClick={() => navigate('/add-car')}
                   >
                     <Car className="mr-2 h-4 w-4" />
                     {t('dashboard.addNewListing')}
                   </Button>
-                  <Button 
+                  <Button
                     variant="outline"
-                    onClick={() => navigate("/profile/edit")}
+                    onClick={() => navigate('/profile/edit')}
                   >
                     <User className="mr-2 h-4 w-4" />
                     {t('dashboard.editProfile')}
                   </Button>
                   {isAgency && (
                     <>
-                      <Button 
+                      <Button
                         variant="outline"
-                        onClick={() => navigate("/manage-inventory")}
+                        onClick={() => navigate('/manage-inventory')}
                       >
                         <Building className="mr-2 h-4 w-4" />
                         {t('dashboard.manageInventory')}
                       </Button>
-                      <Button 
+                      <Button
                         variant="outline"
-                        onClick={() => navigate("/analytics")}
+                        onClick={() => navigate('/analytics')}
                       >
                         <BarChart3 className="mr-2 h-4 w-4" />
                         {t('dashboard.viewAnalytics')}

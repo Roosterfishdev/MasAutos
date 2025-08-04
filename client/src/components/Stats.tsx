@@ -1,32 +1,32 @@
-import { Car, Users, Shield, Clock } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Car, Users, Shield, Clock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Stats() {
   const { t } = useTranslation();
   const stats = [
     {
       icon: Car,
-      value: "50,000+",
-      label: "Cars Available",
-      bgColor: "bg-orange-primary"
+      value: '50,000+',
+      label: 'Cars Available',
+      bgColor: 'bg-orange-primary'
     },
     {
       icon: Users,
-      value: "100,000+",
-      label: "Happy Customers", 
-      bgColor: "bg-blue-primary"
+      value: '100,000+',
+      label: 'Happy Customers',
+      bgColor: 'bg-blue-primary'
     },
     {
       icon: Shield,
-      value: "100%",
-      label: "Verified Listings",
-      bgColor: "bg-orange-primary"
+      value: '100%',
+      label: 'Verified Listings',
+      bgColor: 'bg-orange-primary'
     },
     {
       icon: Clock,
-      value: "24/7",
-      label: "Customer Support",
-      bgColor: "bg-blue-primary"
+      value: '24/7',
+      label: 'Customer Support',
+      bgColor: 'bg-blue-primary'
     }
   ];
 
@@ -39,7 +39,7 @@ export default function Stats() {
             {t('stats.description')}
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {stats.map((stat, index) => {
             const IconComponent = stat.icon;

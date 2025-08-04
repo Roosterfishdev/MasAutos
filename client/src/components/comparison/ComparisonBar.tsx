@@ -1,27 +1,27 @@
-import { useComparison } from '@/contexts/ComparisonContext'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { X, Eye, EyeOff, BarChart3 } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useComparison } from '@/contexts/ComparisonContext';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { X, Eye, EyeOff, BarChart3 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function ComparisonBar() {
-  const { 
-    compareVehicles, 
-    removeFromCompare, 
-    clearCompare, 
-    isCompareVisible, 
+  const {
+    compareVehicles,
+    removeFromCompare,
+    clearCompare,
+    isCompareVisible,
     setCompareVisible,
-    setFullCompareOpen 
-  } = useComparison()
-  const { t } = useTranslation()
+    setFullCompareOpen
+  } = useComparison();
+  const { t } = useTranslation();
 
-  if (compareVehicles.length === 0) return null
+  if (compareVehicles.length === 0) {return null;}
 
   const handleShowComparison = () => {
-    setFullCompareOpen(true)
-  }
+    setFullCompareOpen(true);
+  };
 
-  const placeholders = Array(4 - compareVehicles.length).fill(null)
+  const placeholders = Array(4 - compareVehicles.length).fill(null);
 
   return (
     <div className={`fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-50 transition-transform duration-300 ${
@@ -69,8 +69,8 @@ export default function ComparisonBar() {
                 </button>
                 <div className="aspect-video bg-gray-100 rounded-md mb-2 overflow-hidden">
                   {vehicle.images && vehicle.images.length > 0 ? (
-                    <img 
-                      src={vehicle.images[0]} 
+                    <img
+                      src={vehicle.images[0]}
                       alt={`${vehicle.make} ${vehicle.model}`}
                       className="w-full h-full object-cover"
                     />
@@ -116,5 +116,5 @@ export default function ComparisonBar() {
         </div>
       </div>
     </div>
-  )
+  );
 }

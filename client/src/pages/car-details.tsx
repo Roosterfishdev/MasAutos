@@ -1,40 +1,40 @@
-import { useState, useEffect } from "react";
-import { useParams, useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
-import SEO from "@/components/SEO";
-import { generateCarStructuredData } from "@/utils/seo";
+import { useState, useEffect } from 'react';
+import { useParams, useLocation } from 'wouter';
+import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import SEO from '@/components/SEO';
+import { generateCarStructuredData } from '@/utils/seo';
 
 // Feature translation mapping
 const getFeatureTranslation = (feature: string, t: any) => {
   const featureMap: { [key: string]: string } = {
-    "Dirección Hidráulica/Electroasistida": t('feature.powerSteering'),
-    "Cierre central": t('feature.centralLocking'),
-    "Frenos ABS": t('feature.abs'),
-    "Bolsa de aire": t('feature.airbags'),
-    "Asientos eléctricos": t('feature.electricSeats'),
-    "Vidrios tintados": t('feature.tintedWindows'),
-    "Vidrios eléctricos": t('feature.electricWindows'),
-    "Aire acondicionado": t('feature.airConditioning'),
-    "Espejos eléctricos": t('feature.electricMirrors'),
-    "Retrovisores auto-retractibles": t('feature.foldingMirrors'),
-    "Luces de Xenón/Bixenón": t('feature.xenonLights'),
-    "Control de radio en el volante": t('feature.steeringControls'),
-    "Apple CarPlay": t('feature.carplay'),
-    "Turbo": t('feature.turbo'),
-    "Caja de cambios dual": t('feature.dualClutch'),
-    "Radio con USB/AUX": t('feature.usbAux')
+    'Dirección Hidráulica/Electroasistida': t('feature.powerSteering'),
+    'Cierre central': t('feature.centralLocking'),
+    'Frenos ABS': t('feature.abs'),
+    'Bolsa de aire': t('feature.airbags'),
+    'Asientos eléctricos': t('feature.electricSeats'),
+    'Vidrios tintados': t('feature.tintedWindows'),
+    'Vidrios eléctricos': t('feature.electricWindows'),
+    'Aire acondicionado': t('feature.airConditioning'),
+    'Espejos eléctricos': t('feature.electricMirrors'),
+    'Retrovisores auto-retractibles': t('feature.foldingMirrors'),
+    'Luces de Xenón/Bixenón': t('feature.xenonLights'),
+    'Control de radio en el volante': t('feature.steeringControls'),
+    'Apple CarPlay': t('feature.carplay'),
+    'Turbo': t('feature.turbo'),
+    'Caja de cambios dual': t('feature.dualClutch'),
+    'Radio con USB/AUX': t('feature.usbAux')
   };
-  
+
   return featureMap[feature] || feature;
 };
-import { 
-  ArrowLeft, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Globe, 
-  MessageCircle, 
+import {
+  ArrowLeft,
+  MapPin,
+  Phone,
+  Mail,
+  Globe,
+  MessageCircle,
   Star,
   Calendar,
   Gauge,
@@ -46,15 +46,15 @@ import {
   Shield,
   Clock,
   Check
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import Header from "@/components/Header";
-import CarImage from "@/components/CarImage";
-import { PriceDisplay } from "@/components/PriceDisplay";
-import { type Car } from "@shared/schema";
+} from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import Header from '@/components/Header';
+import CarImage from '@/components/CarImage';
+import { PriceDisplay } from '@/components/PriceDisplay';
+import { type Car } from '@shared/schema';
 
 interface UserData {
   user: {
@@ -175,7 +175,7 @@ export default function CarDetails() {
           <main className="max-w-7xl mx-auto px-4 py-8 text-center">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('car.notFound')}</h1>
             <p className="text-gray-600 mb-8">{t('car.notFoundDesc')}</p>
-            <Button onClick={() => navigate("/")} className="bg-orange-primary hover:bg-orange-600">
+            <Button onClick={() => navigate('/')} className="bg-orange-primary hover:bg-orange-600">
               {t('common.backToHome')}
             </Button>
           </main>
@@ -194,41 +194,41 @@ export default function CarDetails() {
   };
 
   const formatMileage = (mileage: number) => {
-    return mileage.toLocaleString() + " km";
+    return mileage.toLocaleString() + ' km';
   };
 
   const additionalSpecs = [
-    { icon: CarIcon, label: "Carrocería", value: "Crossover" },
-    { icon: Shield, label: "Airbags", value: "Curtain, Frontal, Knee, Side-Impact" },
-    { icon: Settings, label: "Climatización", value: "Multi-Zone Climate Control" },
-    { icon: Fuel, label: "Color", value: "Storm Bay" },
-    { icon: CarIcon, label: "Número de Puertas", value: "5-Door" },
-    { icon: Gauge, label: "Capacidad Cúbica", value: "2.0L" },
-    { icon: Settings, label: "Clase de Emisión", value: "Euro6" },
-    { icon: Settings, label: "Caja de Cambios", value: "Automatic" },
-    { icon: Gauge, label: "Kilometraje", value: "22500" },
-    { icon: User, label: "Número de Asientos", value: "5" },
-    { icon: Shield, label: "Sensores de Aparcamiento", value: "Frontal, Rearview Camera, Side Mirrors" },
-    { icon: Gauge, label: "Potencia", value: "225 HP" }
+    { icon: CarIcon, label: 'Carrocería', value: 'Crossover' },
+    { icon: Shield, label: 'Airbags', value: 'Curtain, Frontal, Knee, Side-Impact' },
+    { icon: Settings, label: 'Climatización', value: 'Multi-Zone Climate Control' },
+    { icon: Fuel, label: 'Color', value: 'Storm Bay' },
+    { icon: CarIcon, label: 'Número de Puertas', value: '5-Door' },
+    { icon: Gauge, label: 'Capacidad Cúbica', value: '2.0L' },
+    { icon: Settings, label: 'Clase de Emisión', value: 'Euro6' },
+    { icon: Settings, label: 'Caja de Cambios', value: 'Automatic' },
+    { icon: Gauge, label: 'Kilometraje', value: '22500' },
+    { icon: User, label: 'Número de Asientos', value: '5' },
+    { icon: Shield, label: 'Sensores de Aparcamiento', value: 'Frontal, Rearview Camera, Side Mirrors' },
+    { icon: Gauge, label: 'Potencia', value: '225 HP' }
   ];
 
   return (
     <>
-      <SEO 
+      <SEO
         title={seoTitle}
         description={seoDescription}
-        image={carData.images?.[0] || "/placeholder-car.jpg"}
+        image={carData.images?.[0] || '/placeholder-car.jpg'}
         type="product"
         structuredData={generateCarStructuredData(carData, sellerData)}
       />
       <div className="min-h-screen bg-gray-50">
         <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <Button
           variant="ghost"
-          onClick={() => navigate("/")}
+          onClick={() => navigate('/')}
           className="mb-6 text-gray-600 hover:text-gray-900"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -243,9 +243,9 @@ export default function CarDetails() {
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
                 {carData.year} {carData.make} {carData.model}
               </h1>
-              <PriceDisplay 
-                price={parseFloat(carData.price)} 
-                currency={(carData.currency as 'USD' | 'CRC') || 'CRC'} 
+              <PriceDisplay
+                price={parseFloat(carData.price)}
+                currency={(carData.currency as 'USD' | 'CRC') || 'CRC'}
                 primaryClassName="text-3xl font-bold text-orange-primary"
                 secondaryClassName="text-lg text-gray-600"
               />
@@ -262,8 +262,8 @@ export default function CarDetails() {
                       imagePath={image}
                       alt={`${carData.make} ${carData.model} view ${index + 1}`}
                       className={`w-full h-20 object-cover rounded-lg cursor-pointer border-2 transition-all ${
-                        selectedImageIndex === index 
-                          ? 'border-[#FF6107]' 
+                        selectedImageIndex === index
+                          ? 'border-[#FF6107]'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                       onClick={() => setSelectedImageIndex(index)}
@@ -276,7 +276,7 @@ export default function CarDetails() {
               <div className="md:col-span-3 order-1 md:order-2">
                 <div className="relative">
                   <CarImage
-                    imagePath={carData.images?.[selectedImageIndex] || carData.images?.[0] || ""}
+                    imagePath={carData.images?.[selectedImageIndex] || carData.images?.[0] || ''}
                     alt={`${carData.make} ${carData.model}`}
                     className="w-full h-80 md:h-96 object-cover rounded-xl"
                   />
@@ -324,7 +324,7 @@ export default function CarDetails() {
                   <div className="flex justify-between py-2">
                     <span className="text-gray-600">{t('car.type')}:</span>
                     <span className="font-medium text-blue-primary">
-                      {carData.type && carData.type !== 'undefined' 
+                      {carData.type && carData.type !== 'undefined'
                         ? (t(`type.${carData.type.toLowerCase().replace(/\s+/g, '')}`) || carData.type)
                         : t('type.car')
                       }
@@ -440,7 +440,7 @@ export default function CarDetails() {
                             onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                           />
                         )}
-                        <h3 
+                        <h3
                           className="font-semibold text-gray-900 cursor-pointer hover:text-[#FF6107] transition-colors"
                           onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                         >
@@ -461,7 +461,7 @@ export default function CarDetails() {
                             <span>{sellerData.agency.contactPhone}</span>
                           </div>
                         )}
-                        
+
                         {sellerData.agency.whatsapp && (
                           <div className="flex items-center text-sm">
                             <MessageCircle className="mr-2 h-4 w-4 text-green-600" />
@@ -548,7 +548,7 @@ export default function CarDetails() {
                       <Phone className="mr-2 h-4 w-4" />
                       {t('contact.call')}
                     </Button>
-                    
+
                     {(sellerData?.agency?.whatsapp || sellerData?.user?.phone) && (
                       <Button variant="outline" className="w-full">
                         <MessageCircle className="mr-2 h-4 w-4" />
@@ -562,8 +562,8 @@ export default function CarDetails() {
                     </Button>
 
                     {sellerData?.agency && (
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full"
                         onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                       >

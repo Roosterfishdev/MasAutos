@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { CheckCircle, ExternalLink, BarChart3, Share2, Facebook, MessageCircle } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useLocation } from 'wouter';
+import { CheckCircle, ExternalLink, BarChart3, Share2, Facebook, MessageCircle } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/useToast';
+import { useTranslation } from 'react-i18next';
 
 interface ListingSuccessProps {
   carId: string;
@@ -27,10 +27,10 @@ export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: Lis
     try {
       await navigator.clipboard.writeText(listingUrl);
       setCopied(true);
-      toast.success("Listing URL copied to clipboard");
+      toast.success('Listing URL copied to clipboard');
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
-      toast.error("Please copy the URL manually");
+      toast.error('Please copy the URL manually');
     }
   };
 
@@ -67,11 +67,11 @@ export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: Lis
             Your car listing "{carTitle}" has been successfully created and is now visible to potential buyers.
           </DialogDescription>
         </DialogHeader>
-        
+
         <div className="space-y-4">
           {/* Action Buttons */}
           <div className="grid grid-cols-2 gap-3">
-            <Button 
+            <Button
               onClick={handleGoToListing}
               className="w-full"
               variant="outline"
@@ -79,7 +79,7 @@ export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: Lis
               <ExternalLink className="mr-2 h-4 w-4" />
               Go to Listing
             </Button>
-            <Button 
+            <Button
               onClick={handleGoToDashboard}
               className="w-full bg-orange-primary hover:bg-orange-600"
             >
@@ -102,34 +102,34 @@ export default function ListingSuccess({ carId, carTitle, isOpen, onClose }: Lis
             <CardContent className="space-y-3">
               {/* URL Copy */}
               <div className="flex space-x-2">
-                <Input 
+                <Input
                   value={listingUrl}
                   readOnly
                   className="text-xs"
                 />
-                <Button 
-                  size="sm" 
+                <Button
+                  size="sm"
                   onClick={handleCopyLink}
-                  variant={copied ? "default" : "outline"}
+                  variant={copied ? 'default' : 'outline'}
                 >
-                  {copied ? "Copied!" : "Copy"}
+                  {copied ? 'Copied!' : 'Copy'}
                 </Button>
               </div>
 
               {/* Social Media Buttons */}
               <div className="grid grid-cols-2 gap-2">
-                <Button 
+                <Button
                   onClick={handleShareFacebook}
-                  variant="outline" 
+                  variant="outline"
                   size="sm"
                   className="w-full"
                 >
                   <Facebook className="mr-2 h-4 w-4 text-blue-600" />
                   Facebook
                 </Button>
-                <Button 
+                <Button
                   onClick={handleShareWhatsApp}
-                  variant="outline" 
+                  variant="outline"
                   size="sm"
                   className="w-full"
                 >

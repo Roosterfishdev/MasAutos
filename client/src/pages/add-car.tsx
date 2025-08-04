@@ -1,65 +1,65 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { useToast } from "@/hooks/useToast";
-import { useAuth } from "@/contexts/AuthContext";
-import { Car, Upload, X, DollarSign, Loader2, ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { insertCarSchema } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
-import { carMakes, getOrganizedMakes } from "@/lib/car-makes";
-import { getModelsByMake, hasModelsForMake } from "@/lib/car-models";
-import { getFeaturesByCategory } from "@/lib/car-features";
-import { useTranslation } from "react-i18next";
-import Header from "@/components/Header";
-import ListingSuccess from "@/components/ListingSuccess";
-import { Progress } from "@/components/ui/progress";
-import { uploadCarImage } from "@/lib/storage";
-import { CurrencyInput } from "@/components/CurrencyInput";
-import type { z } from "zod";
+import { useState } from 'react';
+import { useLocation } from 'wouter';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { useToast } from '@/hooks/useToast';
+import { useAuth } from '@/contexts/AuthContext';
+import { Car, Upload, X, DollarSign, Loader2, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { insertCarSchema } from '@shared/schema';
+import { apiRequest } from '@/lib/queryClient';
+import { carMakes, getOrganizedMakes } from '@/lib/car-makes';
+import { getModelsByMake, hasModelsForMake } from '@/lib/car-models';
+import { getFeaturesByCategory } from '@/lib/car-features';
+import { useTranslation } from 'react-i18next';
+import Header from '@/components/Header';
+import ListingSuccess from '@/components/ListingSuccess';
+import { Progress } from '@/components/ui/progress';
+import { uploadCarImage } from '@/lib/storage';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import type { z } from 'zod';
 
 type CarListingData = z.infer<typeof insertCarSchema>;
 
 const getCarConditions = (t: any) => [
-  { value: "damaged", label: "Chocado" },
-  { value: "regular", label: "Regular" },
-  { value: "good", label: "Bueno" },
-  { value: "very good", label: "Muy bueno" },
-  { value: "excellent", label: "Excelente" },
-  { value: "like new", label: "Como nuevo" }
+  { value: 'damaged', label: 'Chocado' },
+  { value: 'regular', label: 'Regular' },
+  { value: 'good', label: 'Bueno' },
+  { value: 'very good', label: 'Muy bueno' },
+  { value: 'excellent', label: 'Excelente' },
+  { value: 'like new', label: 'Como nuevo' }
 ];
 
 const getCarTypes = (t: any) => [
-  { value: "suv", label: t('type.suv') },
-  { value: "small suv", label: t('type.smallsuv') },
-  { value: "pickup 4x4", label: t('type.pickup4x4') },
-  { value: "pickup 4x2", label: t('type.pickup4x2') },
-  { value: "hatchback", label: t('type.hatchback') },
-  { value: "crossover", label: t('type.crossover') },
-  { value: "convertible", label: t('type.convertible') },
-  { value: "sedan", label: t('type.sedan') },
-  { value: "van", label: t('type.van') },
-  { value: "coupe", label: t('type.coupe') }
+  { value: 'suv', label: t('type.suv') },
+  { value: 'small suv', label: t('type.smallsuv') },
+  { value: 'pickup 4x4', label: t('type.pickup4x4') },
+  { value: 'pickup 4x2', label: t('type.pickup4x2') },
+  { value: 'hatchback', label: t('type.hatchback') },
+  { value: 'crossover', label: t('type.crossover') },
+  { value: 'convertible', label: t('type.convertible') },
+  { value: 'sedan', label: t('type.sedan') },
+  { value: 'van', label: t('type.van') },
+  { value: 'coupe', label: t('type.coupe') }
 ];
 
 const getFuelTypes = (t: any) => [
-  { value: "gas", label: t('fuel.gas') },
-  { value: "diesel", label: t('fuel.diesel') },
-  { value: "hybrid", label: t('fuel.hybrid') },
-  { value: "electric", label: t('fuel.electric') }
+  { value: 'gas', label: t('fuel.gas') },
+  { value: 'diesel', label: t('fuel.diesel') },
+  { value: 'hybrid', label: t('fuel.hybrid') },
+  { value: 'electric', label: t('fuel.electric') }
 ];
 
 const getTransmissionTypes = (t: any) => [
-  { value: "manual", label: t('transmission.manual') },
-  { value: "automatic", label: t('transmission.automatic') }
+  { value: 'manual', label: t('transmission.manual') },
+  { value: 'automatic', label: t('transmission.automatic') }
 ];
 
 // Content filter function
@@ -70,9 +70,9 @@ const containsSpamOrLinks = (text: string): boolean => {
     'investment', 'loan', 'credit', 'debt', 'money', 'rich', 'profit',
     'winner', 'congratulations', 'prize', 'lottery', 'inheritance'
   ];
-  
-  if (linkPattern.test(text)) return true;
-  
+
+  if (linkPattern.test(text)) {return true;}
+
   const lowerText = text.toLowerCase();
   return spamWords.some(word => lowerText.includes(word));
 };
@@ -90,7 +90,7 @@ export default function AddCar() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
-  
+
   // Get translated options
   const carConditions = getCarConditions(t);
   const carTypes = getCarTypes(t);
@@ -101,13 +101,13 @@ export default function AddCar() {
   // Multi-step state
   const [currentStep, setCurrentStep] = useState(1);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
-  
+
   // Form state
-  const [selectedMake, setSelectedMake] = useState("");
+  const [selectedMake, setSelectedMake] = useState('');
   const [showAllMakes, setShowAllMakes] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [createdCar, setCreatedCar] = useState<{ id: string; title: string } | null>(null);
-  
+
   // Image upload state
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
@@ -121,23 +121,23 @@ export default function AddCar() {
   const form = useForm<CarListingData>({
     resolver: zodResolver(insertCarSchema),
     defaultValues: {
-      title: "",
-      make: "",
-      model: "",
+      title: '',
+      make: '',
+      model: '',
       year: new Date().getFullYear(),
       mileage: 0,
-      price: "",
-      currency: "CRC",
-      condition: "regular",
-      fuelType: "gas",
-      plateNumber: "",
-      transmission: "manual",
-      engineSize: "",
-      exteriorColor: "",
-      interiorColor: "",
+      price: '',
+      currency: 'CRC',
+      condition: 'regular',
+      fuelType: 'gas',
+      plateNumber: '',
+      transmission: 'manual',
+      engineSize: '',
+      exteriorColor: '',
+      interiorColor: '',
       numberOfPassengers: undefined,
-      description: "",
-      type: "sedan",
+      description: '',
+      type: 'sedan',
       acceptsTrade: false,
       features: []
     }
@@ -146,31 +146,31 @@ export default function AddCar() {
   // Upload image to Supabase Storage with fallback for development
   const uploadImageToSupabase = async (file: File, carId: string, index: number): Promise<string> => {
     setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 10 }));
-    
+
     try {
       // Try to upload to Supabase Storage first
       const result = await uploadCarImage(file, carId);
       setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 50 }));
-      
+
       // Simulate realistic upload time
       await new Promise(resolve => setTimeout(resolve, 800));
       setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
-      
+
       return result;
     } catch (error) {
       console.log('Supabase upload failed, using local file URL:', error);
-      
+
       // Fallback: Compress and convert file to data URL for development
       return new Promise((resolve) => {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
         const img = new Image();
-        
+
         img.onload = () => {
           // Calculate new dimensions (max 800px width/height while maintaining aspect ratio)
           const maxDimension = 800;
           let { width, height } = img;
-          
+
           if (width > height) {
             if (width > maxDimension) {
               height = (height * maxDimension) / width;
@@ -182,21 +182,21 @@ export default function AddCar() {
               height = maxDimension;
             }
           }
-          
+
           canvas.width = width;
           canvas.height = height;
-          
+
           // Draw and compress
           ctx?.drawImage(img, 0, 0, width, height);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-          
+
           // Clean up object URL
           URL.revokeObjectURL(img.src);
-          
+
           setUploadProgress(prev => ({ ...prev, [`file_${index}`]: 100 }));
           resolve(compressedDataUrl);
         };
-        
+
         // Create object URL to load the image
         img.src = URL.createObjectURL(file);
       });
@@ -206,7 +206,7 @@ export default function AddCar() {
   const createCarMutation = useMutation({
     mutationFn: async (data: CarListingData) => {
       if (!user) {
-        throw new Error("You must be logged in to create a car listing");
+        throw new Error('You must be logged in to create a car listing');
       }
 
       // Auto-generate title and prepare car data
@@ -222,10 +222,10 @@ export default function AddCar() {
         mileage: parseInt(data.mileage?.toString() || '0')
       };
 
-      const carResponse = await fetch("/api/cars", {
-        method: "POST",
+      const carResponse = await fetch('/api/cars', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(carData)
       });
@@ -239,11 +239,11 @@ export default function AddCar() {
 
       // Upload images to Supabase Storage
       const imagePaths: string[] = [];
-      
+
       if (uploadedFiles.length > 0) {
         for (let i = 0; i < uploadedFiles.length; i++) {
           setUploadProgress(prev => ({ ...prev, [`file_${i}`]: 0 }));
-          
+
           try {
             const filePath = await uploadImageToSupabase(uploadedFiles[i], carId, i);
             imagePaths.push(filePath);
@@ -256,9 +256,9 @@ export default function AddCar() {
 
         // Update the car with image paths
         const updateResponse = await fetch(`/api/cars/${carId}`, {
-          method: "PATCH",
+          method: 'PATCH',
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
           body: JSON.stringify({ images: imagePaths })
         });
@@ -273,34 +273,34 @@ export default function AddCar() {
       return createdCar;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["/api/cars"] });
+      queryClient.invalidateQueries({ queryKey: ['/api/cars'] });
       setCreatedCar({ id: data.id, title: `${data.year} ${data.make} ${data.model}` });
       setShowSuccess(true);
     },
     onError: (error: any) => {
-      toast.error(error.message || "Failed to create car listing. Please try again.");
+      toast.error(error.message || 'Failed to create car listing. Please try again.');
     }
   });
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    
+
     if (uploadedFiles.length + files.length > 10) {
-      toast.error("You can upload a maximum of 10 images.");
+      toast.error('You can upload a maximum of 10 images.');
       return;
     }
 
     // Validate file sizes (2MB limit for images)
     const invalidFiles = files.filter(file => file.size > 2 * 1024 * 1024);
     if (invalidFiles.length > 0) {
-      toast.error("Each image must be under 2MB.");
+      toast.error('Each image must be under 2MB.');
       return;
     }
 
     // Only allow images
     const invalidTypes = files.filter(file => !file.type.startsWith('image/'));
     if (invalidTypes.length > 0) {
-      toast.error("Only image files are allowed.");
+      toast.error('Only image files are allowed.');
       return;
     }
 
@@ -315,22 +315,22 @@ export default function AddCar() {
   const removeFile = (index: number) => {
     const newFiles = uploadedFiles.filter((_, i) => i !== index);
     const newPreviews = previewUrls.filter((_, i) => i !== index);
-    
+
     // Revoke the URL to prevent memory leaks
     URL.revokeObjectURL(previewUrls[index]);
-    
+
     setUploadedFiles(newFiles);
     setPreviewUrls(newPreviews);
   };
 
   const validateCurrentStep = () => {
     const currentValues = form.getValues();
-    
+
     switch (currentStep) {
       case 1:
         // Basic Information validation
-        return !!(currentValues.make && currentValues.model && currentValues.year && 
-                 currentValues.mileage !== undefined && currentValues.price && 
+        return !!(currentValues.make && currentValues.model && currentValues.year &&
+                 currentValues.mileage !== undefined && currentValues.price &&
                  currentValues.condition && currentValues.type && currentValues.fuelType);
       case 2:
         // Vehicle Details validation (description is optional)
@@ -388,8 +388,8 @@ export default function AddCar() {
 
   if (showSuccess && createdCar) {
     return (
-      <ListingSuccess 
-        carId={createdCar.id} 
+      <ListingSuccess
+        carId={createdCar.id}
         carTitle={createdCar.title}
         isOpen={showSuccess}
         onClose={() => setShowSuccess(false)}
@@ -398,7 +398,7 @@ export default function AddCar() {
   }
 
   if (!user) {
-    navigate("/login");
+    navigate('/login');
     return null;
   }
 
@@ -408,14 +408,14 @@ export default function AddCar() {
         {steps.map((step, index) => (
           <div key={step.id} className="flex flex-col items-center flex-1">
             <div className="flex items-center w-full">
-              <div 
+              <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium cursor-pointer transition-colors ${
-                  completedSteps.includes(step.id) 
-                    ? 'bg-green-500 text-white' 
-                    : currentStep === step.id 
-                      ? 'bg-[#FF6107] text-white' 
+                  completedSteps.includes(step.id)
+                    ? 'bg-green-500 text-white'
+                    : currentStep === step.id
+                      ? 'bg-[#FF6107] text-white'
                       : currentStep > step.id || completedSteps.includes(step.id)
-                        ? 'bg-gray-300 text-gray-600 hover:bg-gray-400' 
+                        ? 'bg-gray-300 text-gray-600 hover:bg-gray-400'
                         : 'bg-gray-200 text-gray-400'
                 }`}
                 onClick={() => goToStep(step.id)}
@@ -424,8 +424,8 @@ export default function AddCar() {
               </div>
               {index < steps.length - 1 && (
                 <div className={`flex-1 h-0.5 mx-2 ${
-                  completedSteps.includes(step.id) || currentStep > step.id 
-                    ? 'bg-green-500' 
+                  completedSteps.includes(step.id) || currentStep > step.id
+                    ? 'bg-green-500'
                     : 'bg-gray-200'
                 }`} />
               )}
@@ -446,12 +446,12 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.make')} *</FormLabel>
-              <Select 
+              <Select
                 onValueChange={(value) => {
                   field.onChange(value);
                   setSelectedMake(value);
-                  form.setValue("model", "");
-                }} 
+                  form.setValue('model', '');
+                }}
                 value={field.value}
               >
                 <FormControl>
@@ -468,9 +468,9 @@ export default function AddCar() {
                       {make}
                     </SelectItem>
                   ))}
-                  
+
                   <div className="my-1 h-px bg-gray-200" />
-                  
+
                   {!showAllMakes && (
                     <button
                       type="button"
@@ -480,7 +480,7 @@ export default function AddCar() {
                       Show all manufacturers ({otherMakes.length} more)
                     </button>
                   )}
-                  
+
                   {showAllMakes && (
                     <>
                       <div className="px-2 py-1.5 text-sm font-semibold text-gray-500">
@@ -523,10 +523,10 @@ export default function AddCar() {
                 </Select>
               ) : (
                 <FormControl>
-                  <Input 
-                    placeholder={selectedMake ? t('car.enterModel', { make: selectedMake }) : t('car.selectMakeFirst')} 
+                  <Input
+                    placeholder={selectedMake ? t('car.enterModel', { make: selectedMake }) : t('car.selectMakeFirst')}
                     disabled={!selectedMake}
-                    {...field} 
+                    {...field}
                   />
                 </FormControl>
               )}
@@ -542,9 +542,9 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>{t('car.year')} *</FormLabel>
               <FormControl>
-                <Input 
-                  type="number" 
-                  min="1900" 
+                <Input
+                  type="number"
+                  min="1900"
                   max={new Date().getFullYear() + 1}
                   {...field}
                   onChange={(e) => field.onChange(parseInt(e.target.value))}
@@ -564,11 +564,11 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>{t('car.mileage')} (km) *</FormLabel>
               <FormControl>
-                <Input 
-                  type="text" 
+                <Input
+                  type="text"
                   placeholder="e.g., 50000"
                   {...field}
-                  value={field.value?.toString() || ""}
+                  value={field.value?.toString() || ''}
                   onChange={(e) => {
                     const value = e.target.value.replace(/\D/g, '');
                     field.onChange(value ? parseInt(value) : 0);
@@ -618,9 +618,9 @@ export default function AddCar() {
             <FormItem>
               <CurrencyInput
                 value={typeof field.value === 'string' ? parseFloat(field.value) || 0 : 0}
-                currency={form.watch("currency") as 'USD' | 'CRC'}
+                currency={form.watch('currency') as 'USD' | 'CRC'}
                 onValueChange={(value) => field.onChange(value.toString())}
-                onCurrencyChange={(currency) => form.setValue("currency", currency)}
+                onCurrencyChange={(currency) => form.setValue('currency', currency)}
                 label={`${t('car.price')} *`}
                 placeholder={t('car.enterPrice')}
                 error={form.formState.errors.price?.message}
@@ -690,9 +690,9 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>{t('car.plateNumber')}</FormLabel>
               <FormControl>
-                <Input 
+                <Input
                   placeholder={t('car.plateNumberPlaceholder')}
-                  value={field.value || ""}
+                  value={field.value || ''}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   name={field.name}
@@ -711,7 +711,7 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.transmission')}</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value || ""}>
+              <Select onValueChange={field.onChange} value={field.value || ''}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue />
@@ -739,10 +739,10 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>Número de pasajeros</FormLabel>
               <FormControl>
-                <Input 
+                <Input
                   type="text"
                   placeholder="e.g., 5"
-                  value={field.value?.toString() || ""}
+                  value={field.value?.toString() || ''}
                   onChange={(e) => {
                     const value = e.target.value.replace(/\D/g, '');
                     field.onChange(value ? parseInt(value) : undefined);
@@ -765,9 +765,9 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>Tamaño de motor</FormLabel>
               <FormControl>
-                <Input 
+                <Input
                   placeholder="Ej: 2000 cc"
-                  value={field.value || ""}
+                  value={field.value || ''}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   name={field.name}
@@ -787,7 +787,7 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.exteriorColor')}</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value || ""}>
+              <Select onValueChange={field.onChange} value={field.value || ''}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Seleccionar color exterior" />
@@ -833,7 +833,7 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.interiorColor')}</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value || ""}>
+              <Select onValueChange={field.onChange} value={field.value || ''}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Seleccionar color interior" />
@@ -865,7 +865,7 @@ export default function AddCar() {
 
   const renderVehicleDetails = () => {
     const featureCategories = getFeaturesByCategory();
-    
+
     return (
       <div className="space-y-6">
         <FormField
@@ -875,10 +875,10 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>{t('car.description')}</FormLabel>
               <FormControl>
-                <Textarea 
+                <Textarea
                   placeholder={t('car.descriptionPlaceholder')}
                   className="min-h-[120px]"
-                  value={field.value || ""}
+                  value={field.value || ''}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   name={field.name}
@@ -893,7 +893,7 @@ export default function AddCar() {
         <div>
           <FormLabel className="text-base font-semibold">{t('car.features')}</FormLabel>
           <p className="text-sm text-gray-600 mb-4">{t('car.featuresDesc')}</p>
-          
+
           {Object.entries(featureCategories).map(([category, features]) => (
             <div key={category} className="mb-6">
               <h4 className="font-medium text-gray-900 mb-3 capitalize">
@@ -940,7 +940,7 @@ export default function AddCar() {
       <div>
         <FormLabel className="text-base font-semibold">{t('car.images')}</FormLabel>
         <p className="text-sm text-gray-600 mb-4">{t('car.imagesUploadDesc')}</p>
-        
+
         <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
           <div className="text-center">
             <Upload className="mx-auto h-12 w-12 text-gray-400" />
@@ -1003,7 +1003,7 @@ export default function AddCar() {
 
   const renderReviewAndPublish = () => {
     const formData = form.getValues();
-    
+
     return (
       <div className="space-y-6">
         <div>
@@ -1037,7 +1037,7 @@ export default function AddCar() {
                 </p>
               )}
             </div>
-            
+
             <div>
               <h4 className="font-medium text-gray-900">Price</h4>
               <p className="text-lg font-bold text-[#FF6107]">
@@ -1105,7 +1105,7 @@ export default function AddCar() {
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <h4 className="font-medium text-blue-900">Ready to Publish?</h4>
           <p className="text-sm text-blue-700 mt-1">
-            Your listing will be visible to all users immediately after publishing. 
+            Your listing will be visible to all users immediately after publishing.
             You can edit or remove it later from your dashboard.
           </p>
         </div>
@@ -1131,7 +1131,7 @@ export default function AddCar() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
@@ -1146,12 +1146,12 @@ export default function AddCar() {
               <CardTitle>{steps[currentStep - 1].title}</CardTitle>
               <CardDescription>{steps[currentStep - 1].description}</CardDescription>
             </CardHeader>
-            
+
             <CardContent>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-6">
                   {renderStepContent()}
-                  
+
                   <div className="flex justify-between pt-6 border-t">
                     <Button
                       type="button"
@@ -1163,7 +1163,7 @@ export default function AddCar() {
                       <ArrowLeft className="w-4 h-4" />
                       {t('common.previous')}
                     </Button>
-                    
+
                     {currentStep < 4 ? (
                       <Button
                         type="button"

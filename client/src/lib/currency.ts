@@ -27,18 +27,18 @@ export async function getUSDToCRCRate(): Promise<number> {
 
   try {
     const response = await fetch('/api/currency/convert?amount=1&from=USD&to=CRC');
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch exchange rate');
     }
-    
+
     const data = await response.json();
     const rate = data.rate;
-    
+
     if (!rate) {
       throw new Error('Rate not found in response');
     }
-    
+
     // Cache the rate
     cachedRate = { rate, timestamp: Date.now() };
     return rate;
@@ -71,21 +71,21 @@ export async function convertPrice(amount: number, fromCurrency: 'USD' | 'CRC', 
   if (fromCurrency === toCurrency) {
     return amount;
   }
-  
+
   try {
     const response = await fetch(`/api/currency/convert?amount=${amount}&from=${fromCurrency}&to=${toCurrency}`);
-    
+
     if (!response.ok) {
       throw new Error('Failed to convert currency');
     }
-    
+
     const data = await response.json();
     return data.convertedAmount;
   } catch (error) {
     console.error('Error converting currency:', error);
     // Fallback using cached rate
     const rate = await getUSDToCRCRate();
-    
+
     if (fromCurrency === 'USD' && toCurrency === 'CRC') {
       return amount * rate;
     } else {
@@ -96,26 +96,26 @@ export async function convertPrice(amount: number, fromCurrency: 'USD' | 'CRC', 
 
 export async function formatPriceWithConversion({ price, currency, showBothCurrencies = true }: PriceDisplayProps) {
   const primaryPrice = formatCurrency({ currency, amount: price });
-  
+
   if (!showBothCurrencies) {
     return { primary: primaryPrice, secondary: null };
   }
-  
+
   try {
     const convertedAmount = await convertPrice(price, currency, currency === 'USD' ? 'CRC' : 'USD');
-    const secondaryPrice = formatCurrency({ 
-      currency: currency === 'USD' ? 'CRC' : 'USD', 
-      amount: convertedAmount 
+    const secondaryPrice = formatCurrency({
+      currency: currency === 'USD' ? 'CRC' : 'USD',
+      amount: convertedAmount
     });
-    
+
     // Always show CRC as primary, USD as secondary
     if (currency === 'USD') {
-      return { 
+      return {
         primary: secondaryPrice, // CRC
         secondary: primaryPrice // USD
       };
     } else {
-      return { 
+      return {
         primary: primaryPrice, // CRC
         secondary: formatCurrency({ currency: 'USD', amount: convertedAmount }) // USD
       };
@@ -128,38 +128,38 @@ export async function formatPriceWithConversion({ price, currency, showBothCurre
 
 export function validateCurrencyInput(value: string, currency: 'USD' | 'CRC'): boolean {
   const numericValue = parseFloat(value.replace(/[^\d.]/g, ''));
-  
+
   if (isNaN(numericValue) || numericValue < 0) {
     return false;
   }
-  
+
   // Basic range validation
   if (currency === 'USD' && (numericValue < 100 || numericValue > 1000000)) {
     return false;
   }
-  
+
   if (currency === 'CRC' && (numericValue < 50000 || numericValue > 500000000)) {
     return false;
   }
-  
+
   return true;
 }
 
 export function formatInputValue(value: string, currency: 'USD' | 'CRC'): string {
   // Remove non-numeric characters except decimal point
   const cleanValue = value.replace(/[^\d.]/g, '');
-  
+
   // Handle multiple decimal points
   const parts = cleanValue.split('.');
   if (parts.length > 2) {
     return parts[0] + '.' + parts.slice(1).join('');
   }
-  
+
   const numericValue = parseFloat(cleanValue);
   if (isNaN(numericValue)) {
     return '';
   }
-  
+
   // Format with appropriate locale
   if (currency === 'USD') {
     return new Intl.NumberFormat('en-US', {

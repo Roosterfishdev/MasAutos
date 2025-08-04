@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { CheckCircle, Plus, Search } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import type { UserRole } from "@/pages/onboarding";
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { CheckCircle, Plus, Search } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { UserRole } from '@/pages/onboarding';
 
 interface OnboardingConfirmationProps {
   role: UserRole | null;
@@ -30,7 +30,7 @@ export default function OnboardingConfirmation({ role, onComplete }: OnboardingC
             {t('onboarding.accountSetup')}
           </h3>
           <p className="text-green-700 text-sm">
-            {role === 'individual' 
+            {role === 'individual'
               ? t('onboarding.individualSetupComplete')
               : t('onboarding.agencySetupComplete')
             }
@@ -40,7 +40,7 @@ export default function OnboardingConfirmation({ role, onComplete }: OnboardingC
         {/* Next Steps */}
         <div className="space-y-4">
           <h3 className="font-semibold text-gray-900">{t('onboarding.nextSteps')}</h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Create First Listing */}
             <div className="border rounded-lg p-4 text-center hover:shadow-md transition-shadow">

@@ -1,5 +1,5 @@
-import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 
 export const useToast = () => {
   const { t } = useTranslation();

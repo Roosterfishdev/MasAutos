@@ -1,25 +1,25 @@
-import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useTranslation } from "react-i18next";
-import { 
-  ArrowLeft, 
-  User, 
-  Mail, 
-  Phone, 
-  MapPin, 
+import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { useTranslation } from 'react-i18next';
+import {
+  ArrowLeft,
+  User,
+  Mail,
+  Phone,
+  MapPin,
   Building,
   Globe,
   MessageCircle,
   Save
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+} from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import {
   Form,
   FormControl,
@@ -27,32 +27,32 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
+} from '@/components/ui/form';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { useToast } from "@/hooks/useToast";
-import Header from "@/components/Header";
-import { costaRicaProvinces } from "@/lib/costa-rica-locations";
+} from '@/components/ui/select';
+import { useToast } from '@/hooks/useToast';
+import Header from '@/components/Header';
+import { costaRicaProvinces } from '@/lib/costa-rica-locations';
 
 const profileSchema = z.object({
-  firstName: z.string().min(2, "Nombre debe tener al menos 2 caracteres"),
-  lastName: z.string().min(2, "Apellidos deben tener al menos 2 caracteres"),
-  email: z.string().email("Correo electrónico inválido"),
+  firstName: z.string().min(2, 'Nombre debe tener al menos 2 caracteres'),
+  lastName: z.string().min(2, 'Apellidos deben tener al menos 2 caracteres'),
+  email: z.string().email('Correo electrónico inválido'),
   phone: z.string().optional(),
   // Agency fields (if applicable)
   agencyName: z.string().optional(),
   address: z.string().optional(),
   provincia: z.string().optional(),
   canton: z.string().optional(),
-  contactEmail: z.string().email("Correo de contacto inválido").optional().or(z.literal("")),
+  contactEmail: z.string().email('Correo de contacto inválido').optional().or(z.literal('')),
   contactPhone: z.string().optional(),
   whatsapp: z.string().optional(),
-  website: z.string().url("URL del sitio web inválida").optional().or(z.literal("")),
+  website: z.string().url('URL del sitio web inválida').optional().or(z.literal('')),
   description: z.string().optional(),
 });
 
@@ -94,26 +94,26 @@ export default function EditProfile() {
   const form = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      agencyName: "",
-      address: "",
-      provincia: "",
-      canton: "",
-      contactEmail: "",
-      contactPhone: "",
-      whatsapp: "",
-      website: "",
-      description: "",
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      agencyName: '',
+      address: '',
+      provincia: '',
+      canton: '',
+      contactEmail: '',
+      contactPhone: '',
+      whatsapp: '',
+      website: '',
+      description: '',
     },
   });
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
+    const storedUser = localStorage.getItem('user');
     if (!storedUser) {
-      navigate("/login");
+      navigate('/login');
       return;
     }
 
@@ -122,19 +122,19 @@ export default function EditProfile() {
 
     // Populate form with existing data
     form.reset({
-      firstName: user.user.firstName || "",
-      lastName: user.user.lastName || "",
-      email: user.user.email || "",
-      phone: user.user.phone || "",
-      agencyName: user.agency?.name || "",
-      address: user.agency?.address || "",
-      provincia: user.agency?.provincia || "",
-      canton: user.agency?.canton || "",
-      contactEmail: user.agency?.contactEmail || "",
-      contactPhone: user.agency?.contactPhone || "",
-      whatsapp: user.agency?.whatsapp || "",
-      website: user.agency?.website || "",
-      description: user.agency?.description || "",
+      firstName: user.user.firstName || '',
+      lastName: user.user.lastName || '',
+      email: user.user.email || '',
+      phone: user.user.phone || '',
+      agencyName: user.agency?.name || '',
+      address: user.agency?.address || '',
+      provincia: user.agency?.provincia || '',
+      canton: user.agency?.canton || '',
+      contactEmail: user.agency?.contactEmail || '',
+      contactPhone: user.agency?.contactPhone || '',
+      whatsapp: user.agency?.whatsapp || '',
+      website: user.agency?.website || '',
+      description: user.agency?.description || '',
     });
   }, [navigate, form]);
 
@@ -143,7 +143,7 @@ export default function EditProfile() {
     try {
       // Mock API call - in real app this would update the backend
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
+
       // Update localStorage with new data
       const updatedUserData = {
         ...userData,
@@ -154,7 +154,7 @@ export default function EditProfile() {
           email: data.email,
           phone: data.phone,
         },
-        ...(userData!.user.role === "agency" && {
+        ...(userData!.user.role === 'agency' && {
           agency: {
             ...userData!.agency!,
             name: data.agencyName || userData!.agency!.name,
@@ -170,12 +170,12 @@ export default function EditProfile() {
         })
       };
 
-      localStorage.setItem("user", JSON.stringify(updatedUserData));
+      localStorage.setItem('user', JSON.stringify(updatedUserData));
       setUserData(updatedUserData);
 
-      toast.success("Tu información ha sido guardada exitosamente.");
+      toast.success('Tu información ha sido guardada exitosamente.');
     } catch (error) {
-      toast.error("No se pudo actualizar el perfil. Inténtalo de nuevo.");
+      toast.error('No se pudo actualizar el perfil. Inténtalo de nuevo.');
     } finally {
       setIsLoading(false);
     }
@@ -185,22 +185,22 @@ export default function EditProfile() {
     return <div>Cargando...</div>;
   }
 
-  const isAgency = userData.user.role === "agency";
-  const selectedProvincia = form.watch("provincia");
-  const availableCantones = selectedProvincia 
+  const isAgency = userData.user.role === 'agency';
+  const selectedProvincia = form.watch('provincia');
+  const availableCantones = selectedProvincia
     ? costaRicaProvinces.find(p => p.name === selectedProvincia)?.cantones || []
     : [];
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
           <Button
             variant="ghost"
-            onClick={() => navigate("/dashboard")}
+            onClick={() => navigate('/dashboard')}
             className="mb-4 text-gray-600 hover:text-gray-900"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -239,7 +239,7 @@ export default function EditProfile() {
                       </FormItem>
                     )}
                   />
-                  
+
                   <FormField
                     control={form.control}
                     name="lastName"
@@ -269,7 +269,7 @@ export default function EditProfile() {
                       </FormItem>
                     )}
                   />
-                  
+
                   <FormField
                     control={form.control}
                     name="phone"
@@ -318,8 +318,8 @@ export default function EditProfile() {
                       <FormItem>
                         <FormLabel>Descripción</FormLabel>
                         <FormControl>
-                          <Textarea 
-                            {...field} 
+                          <Textarea
+                            {...field}
                             placeholder="Describe tu agencia, experiencia y servicios..."
                             rows={3}
                           />
@@ -361,8 +361,8 @@ export default function EditProfile() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Cantón</FormLabel>
-                          <Select 
-                            onValueChange={field.onChange} 
+                          <Select
+                            onValueChange={field.onChange}
                             value={field.value}
                             disabled={!selectedProvincia}
                           >
@@ -426,7 +426,7 @@ export default function EditProfile() {
                         </FormItem>
                       )}
                     />
-                    
+
                     <FormField
                       control={form.control}
                       name="contactPhone"
@@ -456,7 +456,7 @@ export default function EditProfile() {
                         </FormItem>
                       )}
                     />
-                    
+
                     <FormField
                       control={form.control}
                       name="website"
@@ -480,7 +480,7 @@ export default function EditProfile() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => navigate("/dashboard")}
+                onClick={() => navigate('/dashboard')}
               >
                 Cancelar
               </Button>
@@ -490,7 +490,7 @@ export default function EditProfile() {
                 className="bg-[#FF6107] hover:bg-[#E55A06] text-white"
               >
                 {isLoading ? (
-                  "Guardando..."
+                  'Guardando...'
                 ) : (
                   <>
                     <Save className="mr-2 h-4 w-4" />

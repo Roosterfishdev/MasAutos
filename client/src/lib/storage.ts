@@ -12,7 +12,7 @@ export async function checkBucketAccess() {
       console.log('Bucket access check failed:', error.message);
       return false;
     }
-    
+
     return true;
   } catch (error) {
     console.error('Error checking bucket access:', error);
@@ -23,17 +23,17 @@ export async function checkBucketAccess() {
 export async function uploadCarImage(file: File, carId: string): Promise<string> {
   // Check if bucket exists first
   const bucketExists = await checkBucketAccess();
-  
+
   if (!bucketExists) {
     console.log('Supabase bucket not available, will use data URL fallback');
     throw new Error('Storage bucket not available');
   }
-  
+
   // Generate file path
   const fileExt = file.name.split('.').pop()?.toLowerCase();
   const fileName = `${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}_${Date.now()}.${fileExt}`;
   const filePath = `cars/${carId}/${fileName}`;
-  
+
   // Upload to Supabase Storage
   const { data, error } = await supabase.storage
     .from('car-images')

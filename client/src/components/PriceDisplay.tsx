@@ -9,12 +9,12 @@ interface PriceDisplayProps {
   secondaryClassName?: string;
 }
 
-export function PriceDisplay({ 
-  price, 
-  currency, 
+export function PriceDisplay({
+  price,
+  currency,
   showBothCurrencies = true,
-  primaryClassName = "text-lg font-bold text-gray-900",
-  secondaryClassName = "text-sm text-gray-600"
+  primaryClassName = 'text-lg font-bold text-gray-900',
+  secondaryClassName = 'text-sm text-gray-600'
 }: PriceDisplayProps) {
   const [displayData, setDisplayData] = useState<{
     primary: string;
@@ -24,18 +24,18 @@ export function PriceDisplay({
 
   useEffect(() => {
     let isMounted = true;
-    
+
     async function loadPriceData() {
-      if (!isMounted) return;
-      
+      if (!isMounted) {return;}
+
       setIsLoading(true);
       try {
-        const result = await formatPriceWithConversion({ 
-          price, 
-          currency, 
-          showBothCurrencies 
+        const result = await formatPriceWithConversion({
+          price,
+          currency,
+          showBothCurrencies
         });
-        
+
         if (isMounted) {
           setDisplayData(result);
         }
@@ -56,7 +56,7 @@ export function PriceDisplay({
     }
 
     const timeoutId = setTimeout(loadPriceData, 50); // Debounce to prevent excessive calls
-    
+
     return () => {
       isMounted = false;
       clearTimeout(timeoutId);

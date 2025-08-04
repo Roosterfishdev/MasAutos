@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useLocation } from "wouter";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/useToast";
-import { Mail } from "lucide-react";
-import masautosLogo from "../assets/masautos-logo.png";
-import { useTranslation } from "react-i18next";
-import { supabase } from "@/lib/supabase";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Link, useLocation } from 'wouter';
+import { z } from 'zod';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useToast } from '@/hooks/useToast';
+import { Mail } from 'lucide-react';
+import masautosLogo from '../assets/masautos-logo.png';
+import { useTranslation } from 'react-i18next';
+import { supabase } from '@/lib/supabase';
 
 const authSignupSchema = z.object({
   email: z.string().email(),
@@ -29,8 +29,8 @@ export default function AuthSignup() {
   const form = useForm<AuthSignupData>({
     resolver: zodResolver(authSignupSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
   });
 
@@ -42,7 +42,7 @@ export default function AuthSignup() {
         password: data.password,
       });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       console.log('Signup response:', signUpData);
 
@@ -55,10 +55,10 @@ export default function AuthSignup() {
       // If user is immediately authenticated (email confirmation disabled)
       if (signUpData.user && signUpData.session) {
         toast.success(t('auth.signupSuccessDesc'));
-        
+
         // Small delay to ensure auth state is updated
         setTimeout(() => {
-          navigate("/onboarding");
+          navigate('/onboarding');
         }, 1000);
       }
     } catch (error: any) {
@@ -74,7 +74,7 @@ export default function AuthSignup() {
       // Get the current origin, handle both localhost and Replit URLs
       const currentOrigin = window.location.origin;
       console.log('Current origin:', currentOrigin);
-      
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -85,7 +85,7 @@ export default function AuthSignup() {
         }
       });
 
-      if (error) throw error;
+      if (error) {throw error;}
     } catch (error: any) {
       console.error('Google sign-in error:', error);
       toast.error(error.message || t('auth.tryAgain'));
@@ -98,16 +98,16 @@ export default function AuthSignup() {
         <div className="text-center">
           <Link href="/">
             <div className="flex items-center justify-center mb-6">
-              <img 
-                src={masautosLogo} 
-                alt="MasAutos" 
+              <img
+                src={masautosLogo}
+                alt="MasAutos"
                 className="h-12 w-auto cursor-pointer"
               />
             </div>
           </Link>
           <h2 className="text-2xl font-bold text-gray-900">{t('auth.createAccount')}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            {t('auth.alreadyHaveAccount')}{" "}
+            {t('auth.alreadyHaveAccount')}{' '}
             <Link href="/login">
               <span className="font-medium text-blue-primary hover:text-blue-700 cursor-pointer">
                 {t('auth.login')}

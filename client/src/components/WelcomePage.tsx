@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
-import { CheckCircle } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
+import { CheckCircle } from 'lucide-react';
 
 interface WelcomePageProps {
   isOpen: boolean;
@@ -19,7 +19,7 @@ export default function WelcomePage({ isOpen, onClose, returnUrl }: WelcomePageP
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -41,7 +41,7 @@ export default function WelcomePage({ isOpen, onClose, returnUrl }: WelcomePageP
           >
             {t('welcome.keepBrowsing')}
           </Button>
-          
+
           <Button
             onClick={() => window.location.href = '/dashboard'}
             variant="outline"

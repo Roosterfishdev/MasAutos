@@ -20,10 +20,10 @@ export function CurrencyInput({
   currency,
   onValueChange,
   onCurrencyChange,
-  label = "Price",
-  placeholder = "Enter price",
+  label = 'Price',
+  placeholder = 'Enter price',
   error,
-  className = ""
+  className = ''
 }: CurrencyInputProps) {
   const [displayValue, setDisplayValue] = useState('');
   const [conversionPreview, setConversionPreview] = useState<string>('');
@@ -43,15 +43,15 @@ export function CurrencyInput({
       if (value > 0) {
         try {
           const convertedAmount = await convertPrice(
-            value, 
-            currency, 
+            value,
+            currency,
             currency === 'USD' ? 'CRC' : 'USD'
           );
-          
+
           const targetCurrency = currency === 'USD' ? 'CRC' : 'USD';
           const formattedAmount = formatInputValue(convertedAmount.toString(), targetCurrency);
           const symbol = targetCurrency === 'USD' ? '$' : '₡';
-          
+
           setConversionPreview(`≈ ${symbol}${formattedAmount}`);
         } catch (error) {
           setConversionPreview('');
@@ -66,10 +66,10 @@ export function CurrencyInput({
 
   const handleInputChange = (inputValue: string) => {
     setDisplayValue(inputValue);
-    
+
     // Extract numeric value
     const numericValue = parseFloat(inputValue.replace(/[^\d.]/g, ''));
-    
+
     if (!isNaN(numericValue) && validateCurrencyInput(inputValue, currency)) {
       onValueChange(numericValue);
     } else if (inputValue === '') {
@@ -78,8 +78,8 @@ export function CurrencyInput({
   };
 
   const handleCurrencyChange = async (newCurrency: 'USD' | 'CRC') => {
-    if (newCurrency === currency) return;
-    
+    if (newCurrency === currency) {return;}
+
     try {
       // Convert current value to new currency
       if (value > 0) {
@@ -96,7 +96,7 @@ export function CurrencyInput({
   return (
     <div className={`space-y-2 ${className}`}>
       {label && <Label>{label}</Label>}
-      
+
       <div className="flex space-x-2">
         <div className="flex-1">
           <div className="relative">
@@ -111,20 +111,20 @@ export function CurrencyInput({
               className={`pl-8 ${error ? 'border-red-500' : ''}`}
             />
           </div>
-          
+
           {conversionPreview && (
             <div className="text-xs text-gray-500 mt-1 pl-2">
               {conversionPreview}
             </div>
           )}
-          
+
           {error && (
             <div className="text-xs text-red-500 mt-1">
               {error}
             </div>
           )}
         </div>
-        
+
         <Select value={currency} onValueChange={handleCurrencyChange}>
           <SelectTrigger className="w-20">
             <SelectValue />

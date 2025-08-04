@@ -1,17 +1,17 @@
-import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
-import { useTranslation } from "react-i18next";
-import masautosLogoWhite from "../assets/masautos-logo-white.png";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { FaFacebook, FaTwitter, FaInstagram } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
+import masautosLogoWhite from '../assets/masautos-logo-white.png';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export default function Footer() {
   const { t } = useTranslation();
-  
+
   const footerSections = [
     {
       title: t('footer.browse'),
       links: [
         t('footer.searchCars'),
-        t('footer.advancedSearch'), 
+        t('footer.advancedSearch'),
         t('footer.popularMakes'),
         t('footer.featuredDealers')
       ]
@@ -21,7 +21,7 @@ export default function Footer() {
       links: [
         t('footer.sellYourCar'),
         t('footer.instantValuation'),
-        t('footer.sellingTips'), 
+        t('footer.sellingTips'),
         t('footer.dealerPortal')
       ]
     },
@@ -42,9 +42,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-6">
-              <img 
-                src={masautosLogoWhite} 
-                alt="MasAutos" 
+              <img
+                src={masautosLogoWhite}
+                alt="MasAutos"
                 className="h-8 w-auto"
               />
             </div>
@@ -63,7 +63,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          
+
           {footerSections.map((section, index) => (
             <div key={index}>
               <h4 className="text-lg font-semibold mb-4">{section.title}</h4>
@@ -79,7 +79,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        
+
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6">
             <p className="text-gray-400 text-sm">{t('footer.copyright')}</p>

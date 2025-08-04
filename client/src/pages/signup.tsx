@@ -1,51 +1,51 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useLocation } from "wouter";
-import { signupSchema, agencySignupSchema, type SignupData, type AgencySignupData } from "@shared/schema";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/useToast";
-import { useAuth } from "@/contexts/AuthContext";
-import { User, Building } from "lucide-react";
-import masautosLogo from "../assets/masautos-logo.png";
-import { provincias, getCantonesByProvincia } from "@/lib/costa-rica-locations";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Link, useLocation } from 'wouter';
+import { signupSchema, agencySignupSchema, type SignupData, type AgencySignupData } from '@shared/schema';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/useToast';
+import { useAuth } from '@/contexts/AuthContext';
+import { User, Building } from 'lucide-react';
+import masautosLogo from '../assets/masautos-logo.png';
+import { provincias, getCantonesByProvincia } from '@/lib/costa-rica-locations';
+import { useTranslation } from 'react-i18next';
 
 export default function Signup() {
   const [, navigate] = useLocation();
   const toast = useToast();
   const { t } = useTranslation();
   const { signUp } = useAuth();
-  const [userRole, setUserRole] = useState<"individual" | "agency">("individual");
-  const [selectedProvincia, setSelectedProvincia] = useState<string>("");
+  const [userRole, setUserRole] = useState<'individual' | 'agency'>('individual');
+  const [selectedProvincia, setSelectedProvincia] = useState<string>('');
   const [loading, setLoading] = useState(false);
 
   const form = useForm<AgencySignupData>({
-    resolver: zodResolver(userRole === "agency" ? agencySignupSchema : signupSchema),
-    mode: "onChange", // Enable real-time validation
+    resolver: zodResolver(userRole === 'agency' ? agencySignupSchema : signupSchema),
+    mode: 'onChange', // Enable real-time validation
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
       role: userRole, // Use userRole state
-      firstName: "",
-      lastName: "",
-      phone: "",
-      agencyName: "",
-      address: "",
-      provincia: "",
-      canton: "",
-      contactEmail: "",
-      contactPhone: "",
-      whatsapp: "",
-      website: "",
-      description: "",
+      firstName: '',
+      lastName: '',
+      phone: '',
+      agencyName: '',
+      address: '',
+      provincia: '',
+      canton: '',
+      contactEmail: '',
+      contactPhone: '',
+      whatsapp: '',
+      website: '',
+      description: '',
     },
   });
 
@@ -59,7 +59,7 @@ export default function Signup() {
         phone: data.phone,
       };
 
-      const agencyData = userRole === "agency" ? {
+      const agencyData = userRole === 'agency' ? {
         name: (data as AgencySignupData).agencyName,
         address: (data as AgencySignupData).address,
         provincia: (data as AgencySignupData).provincia,
@@ -72,17 +72,17 @@ export default function Signup() {
       } : null;
 
       await signUp(data.email, data.password, { ...userData, agencyData });
-      
-      toast.success(userRole === "agency" 
-        ? "Your agency account has been created with a 30-day free trial."
-        : "Your account has been created successfully.");
-      
+
+      toast.success(userRole === 'agency'
+        ? 'Your agency account has been created with a 30-day free trial.'
+        : 'Your account has been created successfully.');
+
       // Wait longer for auth state and profile to be fully loaded
       setTimeout(() => {
-        navigate("/dashboard");
+        navigate('/dashboard');
       }, 2000);
     } catch (error: any) {
-      toast.error(error.message || "Please try again.");
+      toast.error(error.message || 'Please try again.');
     } finally {
       setLoading(false);
     }
@@ -96,16 +96,16 @@ export default function Signup() {
         <div className="text-center mb-8">
           <Link href="/">
             <div className="flex items-center justify-center mb-6">
-              <img 
-                src={masautosLogo} 
-                alt="MasAutos" 
+              <img
+                src={masautosLogo}
+                alt="MasAutos"
                 className="h-12 w-auto cursor-pointer"
               />
             </div>
           </Link>
           <h2 className="text-2xl font-bold text-gray-900">{t('auth.signup')}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            {t('auth.alreadyHaveAccount')}{" "}
+            {t('auth.alreadyHaveAccount')}{' '}
             <Link href="/login">
               <span className="font-medium text-blue-primary hover:text-blue-700 cursor-pointer">
                 {t('auth.login')}
@@ -129,13 +129,13 @@ export default function Signup() {
                   <Label className="text-base font-medium">Account Type</Label>
                   <RadioGroup
                     value={userRole}
-                    onValueChange={(value: "individual" | "agency") => {
+                    onValueChange={(value: 'individual' | 'agency') => {
                       setUserRole(value);
-                      form.setValue("role", value);
+                      form.setValue('role', value);
                       // Clear form errors when switching roles
                       form.clearErrors();
                       // Reset resolver for new role type
-                      const newResolver = zodResolver(value === "agency" ? agencySignupSchema : signupSchema);
+                      const newResolver = zodResolver(value === 'agency' ? agencySignupSchema : signupSchema);
                       // Don't reset form values, just update validation
                     }}
                     className="grid grid-cols-2 gap-4"
@@ -233,10 +233,10 @@ export default function Signup() {
                 />
 
                 {/* Agency Fields */}
-                {userRole === "agency" && (
+                {userRole === 'agency' && (
                   <div className="space-y-4 border-t pt-6">
                     <h3 className="text-lg font-medium text-gray-900">Agency Information</h3>
-                    
+
                     <FormField
                       control={form.control}
                       name="agencyName"
@@ -262,7 +262,7 @@ export default function Signup() {
                               onValueChange={(value) => {
                                 field.onChange(value);
                                 setSelectedProvincia(value);
-                                form.setValue("canton", "");
+                                form.setValue('canton', '');
                               }}
                               value={field.value}
                             >

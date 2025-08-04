@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
-import { useParams, useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
-import { 
-  ArrowLeft, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Globe, 
-  MessageCircle, 
+import { useState, useEffect } from 'react';
+import { useParams, useLocation } from 'wouter';
+import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import {
+  ArrowLeft,
+  MapPin,
+  Phone,
+  Mail,
+  Globe,
+  MessageCircle,
   Star,
   Calendar,
   Gauge,
@@ -17,14 +17,14 @@ import {
   Shield,
   ExternalLink,
   Navigation
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import Header from "@/components/Header";
-import CarCard from "@/components/CarCard";
-import { type Car } from "@shared/schema";
+} from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import Header from '@/components/Header';
+import CarCard from '@/components/CarCard';
+import { type Car } from '@shared/schema';
 
 interface AgencyData {
   id: string;
@@ -57,82 +57,82 @@ export default function DealershipPage() {
 
   // Mock dealership data - in real app this would come from API
   const dealershipData: AgencyData = {
-    id: id || "agency-1",
-    name: "Auto Premium Costa Rica",
-    logoUrl: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
-    address: "Avenida Central 123, San José",
-    provincia: "San José",
-    canton: "San José",
-    contactEmail: "ventas@autopremium.cr",
-    contactPhone: "+506 2222-3333",
-    whatsapp: "+506 8888-9999",
-    website: "www.autopremium.cr",
-    description: "Concesionario especializado en vehículos premium con más de 15 años de experiencia en Costa Rica. Ofrecemos las mejores marcas con garantía y financiamiento disponible.",
+    id: id || 'agency-1',
+    name: 'Auto Premium Costa Rica',
+    logoUrl: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200',
+    address: 'Avenida Central 123, San José',
+    provincia: 'San José',
+    canton: 'San José',
+    contactEmail: 'ventas@autopremium.cr',
+    contactPhone: '+506 2222-3333',
+    whatsapp: '+506 8888-9999',
+    website: 'www.autopremium.cr',
+    description: 'Concesionario especializado en vehículos premium con más de 15 años de experiencia en Costa Rica. Ofrecemos las mejores marcas con garantía y financiamiento disponible.',
     isTrialActive: false,
-    trialEndsAt: "",
+    trialEndsAt: '',
     user: {
-      id: "seller-123",
-      email: "carlos.mendez@autopremium.cr",
-      role: "agency",
-      firstName: "Carlos",
-      lastName: "Méndez",
-      phone: "+506 8888-9999"
+      id: 'seller-123',
+      email: 'carlos.mendez@autopremium.cr',
+      role: 'agency',
+      firstName: 'Carlos',
+      lastName: 'Méndez',
+      phone: '+506 8888-9999'
     }
   };
 
   // Mock cars data for this dealership
   const { data: cars, isLoading } = useQuery({
-    queryKey: ["/api/cars", "dealership", id],
+    queryKey: ['/api/cars', 'dealership', id],
     queryFn: async () => {
       // Mock data - in real app this would filter by dealership ID
       const mockCars: Car[] = [
         {
-          id: "1",
-          title: "2022 BMW X2 M35i - Like New",
-          make: "BMW",
-          model: "X2 M35i",
+          id: '1',
+          title: '2022 BMW X2 M35i - Like New',
+          make: 'BMW',
+          model: 'X2 M35i',
           year: 2022,
-          price: "45000",
+          price: '45000',
           mileage: 22500,
-          transmission: "Automatic",
-          imageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-          description: "Excellent condition BMW X2 M35i with all premium features.",
-          features: ["AWD", "Premium Audio", "Navigation", "Leather Seats"],
-          status: "available",
+          transmission: 'Automatic',
+          imageUrl: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+          description: 'Excellent condition BMW X2 M35i with all premium features.',
+          features: ['AWD', 'Premium Audio', 'Navigation', 'Leather Seats'],
+          status: 'available',
           userId: dealershipData.user.id,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
         },
         {
-          id: "2",
-          title: "2023 Mercedes-Benz GLA 250 - Certified",
-          make: "Mercedes-Benz",
-          model: "GLA 250",
+          id: '2',
+          title: '2023 Mercedes-Benz GLA 250 - Certified',
+          make: 'Mercedes-Benz',
+          model: 'GLA 250',
           year: 2023,
-          price: "52000",
+          price: '52000',
           mileage: 15000,
-          transmission: "Automatic",
-          imageUrl: "https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-          description: "Certified pre-owned Mercedes-Benz GLA with full warranty.",
-          features: ["Certified", "Premium Audio", "Navigation", "Sunroof"],
-          status: "available",
+          transmission: 'Automatic',
+          imageUrl: 'https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+          description: 'Certified pre-owned Mercedes-Benz GLA with full warranty.',
+          features: ['Certified', 'Premium Audio', 'Navigation', 'Sunroof'],
+          status: 'available',
           userId: dealershipData.user.id,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
         },
         {
-          id: "3",
-          title: "2021 Audi Q3 Quattro - Premium Package",
-          make: "Audi",
-          model: "Q3",
+          id: '3',
+          title: '2021 Audi Q3 Quattro - Premium Package',
+          make: 'Audi',
+          model: 'Q3',
           year: 2021,
-          price: "38000",
+          price: '38000',
           mileage: 35000,
-          transmission: "Automatic",
-          imageUrl: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-          description: "Audi Q3 with premium package and quattro all-wheel drive.",
-          features: ["AWD", "Premium Audio", "Leather Seats", "Sunroof"],
-          status: "available",
+          transmission: 'Automatic',
+          imageUrl: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+          description: 'Audi Q3 with premium package and quattro all-wheel drive.',
+          features: ['AWD', 'Premium Audio', 'Leather Seats', 'Sunroof'],
+          status: 'available',
           userId: dealershipData.user.id,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
@@ -160,14 +160,14 @@ export default function DealershipPage() {
   const handleContactWhatsApp = () => {
     if (dealershipData.whatsapp) {
       const phone = dealershipData.whatsapp.replace(/\D/g, '');
-      const message = encodeURIComponent(`Hola, estoy interesado en sus vehículos en CarMarket.`);
+      const message = encodeURIComponent('Hola, estoy interesado en sus vehículos en CarMarket.');
       window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
     }
   };
 
   const handleContactEmail = () => {
     const subject = encodeURIComponent(`Consulta sobre vehículos - ${dealershipData.name}`);
-    const body = encodeURIComponent(`Hola, estoy interesado en conocer más sobre sus vehículos disponibles.`);
+    const body = encodeURIComponent('Hola, estoy interesado en conocer más sobre sus vehículos disponibles.');
     window.open(`mailto:${dealershipData.contactEmail}?subject=${subject}&body=${body}`);
   };
 
@@ -178,12 +178,12 @@ export default function DealershipPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <Button
           variant="ghost"
-          onClick={() => navigate("/")}
+          onClick={() => navigate('/')}
           className="mb-6 text-gray-600 hover:text-gray-900"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -230,7 +230,7 @@ export default function DealershipPage() {
                         <span>{dealershipData.contactPhone}</span>
                       </div>
                     )}
-                    
+
                     {dealershipData.whatsapp && (
                       <div className="flex items-center text-sm">
                         <MessageCircle className="mr-2 h-4 w-4 text-green-600" />
@@ -248,7 +248,7 @@ export default function DealershipPage() {
                     {dealershipData.website && (
                       <div className="flex items-center text-sm">
                         <Globe className="mr-2 h-4 w-4 text-[#FF6107]" />
-                        <a 
+                        <a
                           href={`https://${dealershipData.website}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -263,7 +263,7 @@ export default function DealershipPage() {
                       <div className="flex items-center text-sm">
                         <MapPin className="mr-2 h-4 w-4 text-[#FF6107]" />
                         <span>
-                          {dealershipData.address || 
+                          {dealershipData.address ||
                            `${dealershipData.canton}, ${dealershipData.provincia}`}
                         </span>
                       </div>
@@ -286,17 +286,17 @@ export default function DealershipPage() {
 
                   {/* Action Buttons */}
                   <div className="space-y-2">
-                    <Button 
+                    <Button
                       className="w-full bg-[#FF6107] hover:bg-[#E55A06] text-white"
                       onClick={handleContactPhone}
                     >
                       <Phone className="mr-2 h-4 w-4" />
                       Llamar Ahora
                     </Button>
-                    
+
                     {dealershipData.whatsapp && (
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full"
                         onClick={handleContactWhatsApp}
                       >
@@ -305,8 +305,8 @@ export default function DealershipPage() {
                       </Button>
                     )}
 
-                    <Button 
-                      variant="outline" 
+                    <Button
+                      variant="outline"
                       className="w-full"
                       onClick={handleContactEmail}
                     >
@@ -326,17 +326,17 @@ export default function DealershipPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className="w-full justify-start"
                     onClick={openWaze}
                   >
                     <ExternalLink className="mr-2 h-4 w-4" />
                     Abrir en Waze
                   </Button>
-                  
-                  <Button 
-                    variant="outline" 
+
+                  <Button
+                    variant="outline"
                     className="w-full justify-start"
                     onClick={openGoogleMaps}
                   >

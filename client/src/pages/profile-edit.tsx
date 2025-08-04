@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "wouter";
-import { User, Save, ArrowLeft } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/useToast";
-import Header from "@/components/Header";
-import { useTranslation } from "react-i18next";
+import { useEffect, useState } from 'react';
+import { useLocation } from 'wouter';
+import { User, Save, ArrowLeft } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/useToast';
+import Header from '@/components/Header';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileEdit() {
   const { user: authUser, loading } = useAuth();
@@ -18,17 +18,17 @@ export default function ProfileEdit() {
   const toast = useToast();
 
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    phone: "",
-    email: "",
+    firstName: '',
+    lastName: '',
+    phone: '',
+    email: '',
   });
 
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!loading && !authUser) {
-      navigate("/login");
+      navigate('/login');
     }
   }, [authUser, loading, navigate]);
 
@@ -37,10 +37,10 @@ export default function ProfileEdit() {
       // For now, use basic info from Supabase Auth
       // Later we can fetch full profile data from our API
       setFormData({
-        firstName: "",
-        lastName: "",
-        phone: "",
-        email: authUser.email || "",
+        firstName: '',
+        lastName: '',
+        phone: '',
+        email: authUser.email || '',
       });
     }
   }, [authUser]);
@@ -58,10 +58,10 @@ export default function ProfileEdit() {
     try {
       // TODO: Implement profile update API call
       await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
-      
-      toast.success("Your profile has been successfully updated.");
+
+      toast.success('Your profile has been successfully updated.');
     } catch (error) {
-      toast.error("Failed to update profile. Please try again.");
+      toast.error('Failed to update profile. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -78,12 +78,12 @@ export default function ProfileEdit() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 flex items-center">
-          <Button 
-            variant="ghost" 
-            onClick={() => navigate("/dashboard")}
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/dashboard')}
             className="mr-4"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -161,7 +161,7 @@ export default function ProfileEdit() {
                 </div>
 
                 <div className="flex justify-end">
-                  <Button 
+                  <Button
                     onClick={handleSave}
                     disabled={saving}
                     className="bg-orange-primary text-white hover:bg-orange-600"
@@ -192,9 +192,9 @@ export default function ProfileEdit() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="font-medium text-gray-900">
-                    {formData.firstName && formData.lastName 
+                    {formData.firstName && formData.lastName
                       ? `${formData.firstName} ${formData.lastName}`
-                      : authUser.email?.split('@')[0] || "User"
+                      : authUser.email?.split('@')[0] || 'User'
                     }
                   </p>
                   <p className="text-sm text-gray-600">{formData.email}</p>
@@ -202,7 +202,7 @@ export default function ProfileEdit() {
                     <p className="text-sm text-gray-600">{formData.phone}</p>
                   )}
                 </div>
-                
+
                 <div className="pt-4 border-t">
                   <p className="text-sm text-gray-500">
                     Account created: {new Date(authUser.created_at || Date.now()).toLocaleDateString()}

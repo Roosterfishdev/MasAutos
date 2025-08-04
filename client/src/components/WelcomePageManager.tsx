@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import WelcomePage from "./WelcomePage";
-import { useAuth } from "@/contexts/AuthContext";
+import { useState, useEffect } from 'react';
+import WelcomePage from './WelcomePage';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function WelcomePageManager() {
   const [showWelcome, setShowWelcome] = useState(false);
@@ -12,11 +12,11 @@ export default function WelcomePageManager() {
     if (user && user.role) { // User has completed onboarding (has a role)
       const shouldShowWelcome = sessionStorage.getItem('showWelcomeAfterOnboarding');
       const storedReturnUrl = sessionStorage.getItem('returnUrlAfterOnboarding');
-      
+
       if (shouldShowWelcome === 'true') {
         setReturnUrl(storedReturnUrl || '');
         setShowWelcome(true);
-        
+
         // Clean up sessionStorage
         sessionStorage.removeItem('showWelcomeAfterOnboarding');
         sessionStorage.removeItem('returnUrlAfterOnboarding');
@@ -30,7 +30,7 @@ export default function WelcomePageManager() {
   };
 
   return (
-    <WelcomePage 
+    <WelcomePage
       isOpen={showWelcome}
       onClose={handleClose}
       returnUrl={returnUrl}

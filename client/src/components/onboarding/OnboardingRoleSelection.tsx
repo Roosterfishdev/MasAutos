@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { User, Building } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import type { UserRole } from "@/pages/onboarding";
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { User, Building } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { UserRole } from '@/pages/onboarding';
 
 interface OnboardingRoleSelectionProps {
   selectedRole: UserRole | null;
@@ -23,8 +23,8 @@ export default function OnboardingRoleSelection({ selectedRole, onRoleSelect }: 
           {/* Individual Seller */}
           <div
             className={`border-2 rounded-lg p-6 cursor-pointer transition-all hover:shadow-md ${
-              selectedRole === 'individual' 
-                ? 'border-orange-primary bg-orange-50' 
+              selectedRole === 'individual'
+                ? 'border-orange-primary bg-orange-50'
                 : 'border-gray-200 hover:border-gray-300'
             }`}
             onClick={() => onRoleSelect('individual')}
@@ -48,8 +48,8 @@ export default function OnboardingRoleSelection({ selectedRole, onRoleSelect }: 
           {/* Car Agency */}
           <div
             className={`border-2 rounded-lg p-6 cursor-pointer transition-all hover:shadow-md ${
-              selectedRole === 'agency' 
-                ? 'border-orange-primary bg-orange-50' 
+              selectedRole === 'agency'
+                ? 'border-orange-primary bg-orange-50'
                 : 'border-gray-200 hover:border-gray-300'
             }`}
             onClick={() => onRoleSelect('agency')}

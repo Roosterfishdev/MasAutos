@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
-import { useAuth } from "@/contexts/AuthContext";
-import { Progress } from "@/components/ui/progress";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useTranslation } from "react-i18next";
-import masautosLogo from "../assets/masautos-logo.png";
-import OnboardingRoleSelection from "@/components/onboarding/OnboardingRoleSelection";
-import OnboardingProfileForm from "@/components/onboarding/OnboardingProfileForm";
-import OnboardingConfirmation from "@/components/onboarding/OnboardingConfirmation";
+import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { useAuth } from '@/contexts/AuthContext';
+import { Progress } from '@/components/ui/progress';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
+import masautosLogo from '../assets/masautos-logo.png';
+import OnboardingRoleSelection from '@/components/onboarding/OnboardingRoleSelection';
+import OnboardingProfileForm from '@/components/onboarding/OnboardingProfileForm';
+import OnboardingConfirmation from '@/components/onboarding/OnboardingConfirmation';
 
 export type OnboardingStep = 'role' | 'profile' | 'confirmation';
 export type UserRole = 'individual' | 'agency';
