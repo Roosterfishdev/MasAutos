@@ -53,7 +53,11 @@ export default function CarCard({ car }: CarCardProps) {
   return (
     <div 
       className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
-      onClick={() => navigate(`/car/${carSlug}`)}
+      onClick={(e) => {
+        console.log('🚗 CAR CARD CLICKED - navigating to:', `/car/${carSlug}`);
+        console.log('🚗 Event details:', { target: e.target, currentTarget: e.currentTarget });
+        navigate(`/car/${carSlug}`)
+      }}
     >
       <CarImageCarousel
         images={car.images || []}
@@ -147,6 +151,7 @@ export default function CarCard({ car }: CarCardProps) {
                 : "border-gray-300 text-gray-600 hover:bg-gray-50"
             }`}
             onClick={(e) => {
+              console.log('❤️ HEART BUTTON CLICKED');
               e.stopPropagation();
               if (user) {
                 toggleLike(car.id);
