@@ -8,18 +8,23 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff, Heart } from "lucide-react";
+import { FaGoogle } from "react-icons/fa";
+import { supabase } from "@/lib/supabase";
+import WelcomePage from "./WelcomePage";
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess?: () => void;
+  returnUrl?: string;
 }
 
-export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
+export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: AuthModalProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showWelcome, setShowWelcome] = useState(false);
   const { signIn, signUp } = useAuth();
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -51,24 +56,47 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
     setIsLoading(true);
 
     try {
-      // Create individual seller account by default - skip onboarding
-      const userData = {
-        role: 'individual',
-        firstName: email.split('@')[0], // Use email prefix as default firstName
-        lastName: '',
-        phone: ''
-      };
-      
-      await signUp(email, password, userData);
+      // Use standard signup flow without pre-assigned role
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+
       toast({
         title: t('auth.signUpSuccess'),
         variant: "default"
       });
       onClose();
-      onSuccess?.();
+      setShowWelcome(true);
+      // User will be redirected to onboarding by the auth state listener
     } catch (error: any) {
       toast({
         title: error.message || t('auth.signUpError'),
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`
+        }
+      });
+      
+      if (error) throw error;
+      
+      onClose();
+    } catch (error: any) {
+      toast({
+        title: error.message || t('auth.googleError'),
         variant: "destructive"
       });
     } finally {
@@ -89,7 +117,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
+    <>
+      <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
@@ -151,12 +180,34 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
 
               <Button
                 type="submit"
-                className="w-full bg-orange-500 hover:bg-orange-600"
+                className="w-full bg-[#FF6107] hover:bg-[#e55506]"
                 disabled={isLoading}
               >
                 {isLoading ? t('auth.signingIn') : t('auth.signIn')}
               </Button>
             </form>
+            
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  {t('auth.orContinueWith')}
+                </span>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleGoogleSignIn}
+              disabled={isLoading}
+              className="w-full"
+            >
+              <FaGoogle className="mr-2 h-4 w-4" />
+              {t('auth.continueWithGoogle')}
+            </Button>
           </TabsContent>
 
           <TabsContent value="signup" className="space-y-4">
@@ -204,23 +255,48 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                 <p className="text-xs text-gray-500">{t('auth.passwordRequirement')}</p>
               </div>
 
-              <div className="bg-blue-50 p-3 rounded-md">
-                <p className="text-sm text-blue-800">
-                  {t('auth.individualAccountNote')}
-                </p>
-              </div>
+
 
               <Button
                 type="submit"
-                className="w-full bg-orange-500 hover:bg-orange-600"
+                className="w-full bg-[#FF6107] hover:bg-[#e55506]"
                 disabled={isLoading}
               >
                 {isLoading ? t('auth.creatingAccount') : t('auth.createAccount')}
               </Button>
             </form>
+            
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  {t('auth.orContinueWith')}
+                </span>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleGoogleSignIn}
+              disabled={isLoading}
+              className="w-full"
+            >
+              <FaGoogle className="mr-2 h-4 w-4" />
+              {t('auth.continueWithGoogle')}
+            </Button>
           </TabsContent>
         </Tabs>
       </DialogContent>
-    </Dialog>
+      </Dialog>
+      
+      <WelcomePage 
+        isOpen={showWelcome}
+        onClose={() => setShowWelcome(false)}
+        returnUrl={returnUrl}
+      />
+    </>
   );
 }

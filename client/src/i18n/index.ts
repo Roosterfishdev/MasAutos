@@ -84,6 +84,15 @@ const resources = {
       "auth.creatingAccount": "Creating account...",
       "auth.createAccount": "Create Account",
       "auth.individualAccountNote": "Your account will be set up as an individual seller by default.",
+      "auth.orContinueWith": "Or continue with",
+      "auth.continueWithGoogle": "Continue with Google",
+      "auth.googleError": "Google sign-in failed",
+      
+      // Welcome page
+      "welcome.title": "Welcome to MasAutos!",
+      "welcome.message": "Your account has been created successfully. You can now save your favorite vehicles and access personalized features.",
+      "welcome.keepBrowsing": "Keep Browsing",
+      "welcome.goToDashboard": "Go to Dashboard",
       
       // Agency Signup
       "agency.title": "Agency Information",
@@ -248,6 +257,7 @@ const resources = {
       "likes.likedVehicles": "Liked Vehicles",
       "likes.noLikedVehicles": "You don't have any liked vehicles yet",
       "likes.noLikedVehiclesDesc": "Vehicles you mark as favorites will appear here",
+      "likes.vehicleSaved": "Vehicle saved! Check your dashboard",
       
       // Common navigation
       "common.previous": "Previous",
@@ -588,6 +598,15 @@ const resources = {
       "auth.creatingAccount": "Creando cuenta...",
       "auth.createAccount": "Crear Cuenta",
       "auth.individualAccountNote": "Tu cuenta se configurará como vendedor individual por defecto.",
+      "auth.orContinueWith": "O continúa con",
+      "auth.continueWithGoogle": "Continuar con Google",
+      "auth.googleError": "Error al iniciar sesión con Google",
+      
+      // Welcome page
+      "welcome.title": "¡Bienvenido a MasAutos!",
+      "welcome.message": "Tu cuenta ha sido creada exitosamente. Ahora puedes guardar tus vehículos favoritos y acceder a funciones personalizadas.",
+      "welcome.keepBrowsing": "Seguir Navegando",
+      "welcome.goToDashboard": "Ir al Panel",
       
       // Agency Signup
       "agency.title": "Información de la Agencia",

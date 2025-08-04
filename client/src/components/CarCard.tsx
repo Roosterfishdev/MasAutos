@@ -188,6 +188,7 @@ export default function CarCard({ car }: CarCardProps) {
         isOpen={isOpen}
         onClose={closeModal}
         onSuccess={handleAuthSuccess}
+        returnUrl={returnUrl}
       />
     </div>
   );

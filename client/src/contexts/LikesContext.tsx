@@ -130,6 +130,11 @@ export function LikesProvider({ children }: { children: ReactNode }) {
         toast.success(t('likes.guestLikeMessage'));
       }
     }
+    
+    // Show success message for authenticated users when liking
+    if (user && !isCurrentlyLiked) {
+      toast.success(t('likes.vehicleSaved'));
+    }
   };
 
   const syncGuestLikes = async () => {
