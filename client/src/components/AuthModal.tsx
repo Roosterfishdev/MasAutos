@@ -146,7 +146,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
 
   return (
     <>
-      <Dialog open={isOpen} onOpenChange={handleClose}>
+      <Dialog open={isOpen} onOpenChange={(open) => {
+        console.log('Dialog open change:', open);
+        if (!open) handleClose();
+      }}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
@@ -159,8 +162,24 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
 
         <Tabs defaultValue="signin" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="signin">{t('auth.signIn')}</TabsTrigger>
-            <TabsTrigger value="signup">{t('auth.signUp')}</TabsTrigger>
+            <TabsTrigger 
+              value="signin"
+              onClick={(e) => {
+                console.log('Sign In tab clicked');
+                e.stopPropagation();
+              }}
+            >
+              {t('auth.signIn')}
+            </TabsTrigger>
+            <TabsTrigger 
+              value="signup"
+              onClick={(e) => {
+                console.log('Sign Up tab clicked');
+                e.stopPropagation();
+              }}
+            >
+              {t('auth.signUp')}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="signin" className="space-y-4">
