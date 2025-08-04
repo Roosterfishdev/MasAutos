@@ -54,8 +54,18 @@ export default function CarCard({ car }: CarCardProps) {
     <div 
       className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
       onClick={(e) => {
+        // Check if a modal is open - if so, don't navigate
+        const authModal = document.querySelector('[data-auth-modal]');
+        const isModalOpen = authModal && window.getComputedStyle(authModal).display !== 'none';
+        
+        if (isModalOpen) {
+          console.log('🚫 MODAL OPEN - preventing card navigation');
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        
         console.log('🚗 CAR CARD CLICKED - navigating to:', `/car/${carSlug}`);
-        console.log('🚗 Event details:', { target: e.target, currentTarget: e.currentTarget });
         navigate(`/car/${carSlug}`)
       }}
     >

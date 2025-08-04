@@ -152,7 +152,18 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         console.log('Dialog open change:', open);
         if (!open) handleClose();
       }}>
-      <DialogContent className="sm:max-w-md" data-auth-modal>
+      <DialogContent 
+        className="sm:max-w-md" 
+        data-auth-modal
+        onClick={(e) => {
+          console.log('🔒 MODAL CONTENT CLICKED - stopping propagation');
+          e.stopPropagation();
+        }}
+        onFocus={(e) => {
+          console.log('🔒 MODAL CONTENT FOCUSED');
+          e.stopPropagation();
+        }}
+      >
         <DialogHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
             <Heart className="w-6 h-6 text-red-500" />
