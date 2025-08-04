@@ -40,38 +40,38 @@ export default function Hero() {
 
   return (
     <section
-      className="min-h-screen flex items-center relative bg-cover bg-center bg-no-repeat"
+      className="h-screen flex flex-col justify-center relative bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${heroBackground})` }}
     >
       {/* Dark overlay for better text readability */}
       <div className="absolute inset-0 bg-black bg-opacity-40"></div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 h-full flex flex-col justify-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center h-full lg:h-auto">
           {/* Left Panel - Search Form */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-4xl lg:text-5xl font-bold text-white leading-tight drop-shadow-lg">
+          <div className="space-y-6 lg:space-y-8">
+            <div className="space-y-3 pt-16 sm:pt-20 lg:pt-0">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight drop-shadow-lg">
                 Encuentra tu Auto Perfecto en Costa Rica
               </h1>
-              <p className="text-xl text-white leading-relaxed drop-shadow-md">
+              <p className="text-lg sm:text-xl text-white leading-normal drop-shadow-md">
                 Explora miles de autos de concesionarios y particulares confiables
               </p>
             </div>
 
             {/* Filter Form */}
-            <div className="bg-white rounded-2xl shadow-lg p-8 space-y-6">
-              <form onSubmit={handleSearchSubmit} className="space-y-6">
+            <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 space-y-4 lg:space-y-6">
+              <form onSubmit={handleSearchSubmit} className="space-y-4 lg:space-y-6">
                 {/* Main Filters - Always Visible */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   {/* Marca */}
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-700">Marca</Label>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs sm:text-sm font-medium text-gray-700">Marca</Label>
                     <Select
                       value={searchForm.make}
                       onValueChange={(value) => setSearchForm({...searchForm, make: value})}
                     >
-                      <SelectTrigger className="h-12">
+                      <SelectTrigger className="h-10 sm:h-12 text-sm">
                         <SelectValue placeholder="Cualquier Marca" />
                       </SelectTrigger>
                       <SelectContent>
@@ -92,38 +92,38 @@ export default function Hero() {
                   </div>
 
                   {/* Modelo */}
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-700">Modelo</Label>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs sm:text-sm font-medium text-gray-700">Modelo</Label>
                     <Input
                       type="text"
                       placeholder="Cualquier Modelo"
                       value={searchForm.model}
                       onChange={(e) => setSearchForm({...searchForm, model: e.target.value})}
-                      className="h-12"
+                      className="h-10 sm:h-12 text-sm"
                     />
                   </div>
 
                   {/* Precio Máximo */}
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-700">Precio Máximo</Label>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs sm:text-sm font-medium text-gray-700">Precio Máximo</Label>
                     <Input
                       type="number"
                       placeholder="Cualquier Precio"
                       value={searchForm.priceMax}
                       onChange={(e) => setSearchForm({...searchForm, priceMax: e.target.value})}
-                      className="h-12"
+                      className="h-10 sm:h-12 text-sm"
                     />
                   </div>
 
                   {/* Año */}
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-700">Año</Label>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs sm:text-sm font-medium text-gray-700">Año</Label>
                     <Input
                       type="number"
                       placeholder="Cualquier Año"
                       value={searchForm.year}
                       onChange={(e) => setSearchForm({...searchForm, year: e.target.value})}
-                      className="h-12"
+                      className="h-10 sm:h-12 text-sm"
                       min="1990"
                       max={new Date().getFullYear()}
                     />
@@ -135,7 +135,7 @@ export default function Hero() {
                   <button
                     type="button"
                     onClick={() => setShowMoreFilters(!showMoreFilters)}
-                    className="text-blue-primary hover:text-blue-700 underline hover:no-underline text-sm font-medium transition-colors"
+                    className="text-blue-primary hover:text-blue-700 underline hover:no-underline text-xs sm:text-sm font-medium transition-colors"
                   >
                     {showMoreFilters ? 'Mostrar menos' : 'Mostrar más'}
                   </button>
@@ -143,27 +143,27 @@ export default function Hero() {
 
                 {/* Expanded Filters */}
                 {showMoreFilters && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-100">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-3 border-t border-gray-100">
                     {/* Kilometraje */}
-                    <div className="space-y-2">
-                      <Label className="text-sm font-medium text-gray-700">Kilometraje Máximo</Label>
+                    <div className="space-y-1.5">
+                      <Label className="text-xs sm:text-sm font-medium text-gray-700">Kilometraje Máximo</Label>
                       <Input
                         type="number"
                         placeholder="Cualquier Kilometraje"
                         value={searchForm.mileageMax}
                         onChange={(e) => setSearchForm({...searchForm, mileageMax: e.target.value})}
-                        className="h-12"
+                        className="h-10 sm:h-12 text-sm"
                       />
                     </div>
 
                     {/* Tipo de Combustible */}
-                    <div className="space-y-2">
-                      <Label className="text-sm font-medium text-gray-700">Tipo de Combustible</Label>
+                    <div className="space-y-1.5">
+                      <Label className="text-xs sm:text-sm font-medium text-gray-700">Tipo de Combustible</Label>
                       <Select
                         value={searchForm.fuelType}
                         onValueChange={(value) => setSearchForm({...searchForm, fuelType: value})}
                       >
-                        <SelectTrigger className="h-12">
+                        <SelectTrigger className="h-10 sm:h-12 text-sm">
                           <SelectValue placeholder="Cualquier Tipo" />
                         </SelectTrigger>
                         <SelectContent>
@@ -183,9 +183,9 @@ export default function Hero() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full h-12 bg-orange-primary hover:bg-orange-600 text-white font-medium text-lg"
+                  className="w-full h-10 sm:h-12 bg-orange-primary hover:bg-orange-600 text-white font-medium text-base sm:text-lg"
                 >
-                  <Search className="mr-2 h-5 w-5" />
+                  <Search className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Search Cars
                 </Button>
               </form>
