@@ -62,12 +62,25 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
 
     try {
       // Use standard signup flow without pre-assigned role
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
       });
 
       if (error) throw error;
+
+      console.log('Signup result:', data);
+
+      // Check if email confirmation is required
+      if (data.user && !data.session) {
+        toast({
+          title: 'Revisa tu correo',
+          description: 'Te hemos enviado un enlace de confirmación',
+          variant: "default"
+        });
+        onClose();
+        return;
+      }
 
       toast({
         title: t('auth.signUpSuccess'),
