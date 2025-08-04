@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       } else if (response.status === 404) {
         // User profile doesn't exist, this is a new user who needs onboarding
-        console.log('New user detected - profile not found, needs onboarding')
+        console.log('New user detected - profile not found, needs onboarding', supabaseUser.email)
         
         // Create a minimal user object with just Supabase auth data
         const newUser: ExtendedUser = {
@@ -68,11 +68,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         
         // Redirect new users to onboarding (since they don't have a role/profile yet)
         if (!window.location.pathname.includes('/onboarding') && !newUser.role) {
-          console.log('Redirecting new user to onboarding...')
+          console.log('Redirecting new user to onboarding...', window.location.pathname)
           // Use setTimeout to ensure the auth state is properly set before redirect
           setTimeout(() => {
+            console.log('Executing redirect to onboarding...')
             window.location.href = '/onboarding';
-          }, 100);
+          }, 200);
         }
       } else {
         console.error('Failed to fetch user profile')
