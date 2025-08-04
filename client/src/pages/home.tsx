@@ -69,19 +69,24 @@ export default function Home() {
         {/* Featured Cars Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-2">{t('home.featuredCars')}</h3>
-              <p className="text-gray-600">{t('home.featuredDescription')}</p>
+          <div className="mb-8">
+            {/* Title and Description - Always Stacked on Left */}
+            <div className="mb-4">
+              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{t('home.featuredCars')}</h3>
+              <p className="text-gray-600 text-sm sm:text-base">{t('home.featuredDescription')}</p>
             </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-500">{t('common.sortBy')}:</span>
-              <select className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-primary focus:border-transparent">
-                <option>{t('sort.priceLowToHigh')}</option>
-                <option>{t('sort.priceHighToLow')}</option>
-                <option>{t('sort.yearNewestFirst')}</option>
-                <option>{t('sort.mileageLowToHigh')}</option>
-              </select>
+            
+            {/* Filter - Right Aligned on Mobile */}
+            <div className="flex justify-end">
+              <div className="flex items-center space-x-2 sm:space-x-4">
+                <span className="text-xs sm:text-sm text-gray-500">{t('common.sortBy')}:</span>
+                <select className="border border-gray-300 rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-primary focus:border-transparent">
+                  <option>{t('sort.priceLowToHigh')}</option>
+                  <option>{t('sort.priceHighToLow')}</option>
+                  <option>{t('sort.yearNewestFirst')}</option>
+                  <option>{t('sort.mileageLowToHigh')}</option>
+                </select>
+              </div>
             </div>
           </div>
 
