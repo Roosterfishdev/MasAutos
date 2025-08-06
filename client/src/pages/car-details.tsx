@@ -294,13 +294,14 @@ export default function CarDetails() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
               {/* Thumbnail Images */}
               <div className="md:col-span-1 order-2 md:order-1">
-                <div className="grid grid-cols-4 md:grid-cols-1 gap-2 h-full">
+                {/* Mobile: Horizontal Grid */}
+                <div className="grid grid-cols-4 gap-2 md:hidden">
                   {(carData.images || []).map((image: string, index: number) => (
                     <CarImage
                       key={index}
                       imagePath={image}
                       alt={`${carData.make} ${carData.model} view ${index + 1}`}
-                      className={`w-full h-20 md:h-24 object-cover rounded-lg cursor-pointer border-2 transition-all ${
+                      className={`w-full h-20 object-cover rounded-lg cursor-pointer border-2 transition-all ${
                         selectedImageIndex === index
                           ? 'border-[#FF6107]'
                           : 'border-gray-200 hover:border-gray-300'
@@ -308,6 +309,27 @@ export default function CarDetails() {
                       onClick={() => setSelectedImageIndex(index)}
                     />
                   ))}
+                </div>
+                
+                {/* Desktop: Vertical Grid with Height Matching */}
+                <div className="hidden md:block h-96">
+                  <div className="h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 pr-1">
+                    <div className="grid grid-cols-1 gap-2">
+                      {(carData.images || []).map((image: string, index: number) => (
+                        <CarImage
+                          key={index}
+                          imagePath={image}
+                          alt={`${carData.make} ${carData.model} view ${index + 1}`}
+                          className={`w-full h-24 object-cover rounded-lg cursor-pointer border-2 transition-all ${
+                            selectedImageIndex === index
+                              ? 'border-[#FF6107]'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                          onClick={() => setSelectedImageIndex(index)}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 
