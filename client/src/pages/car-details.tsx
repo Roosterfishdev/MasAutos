@@ -274,7 +274,7 @@ export default function CarDetails() {
           {t('common.back')}
         </Button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Main Content - Images and Details */}
           <div className="lg:col-span-3">
             {/* Title Section */}
@@ -551,7 +551,11 @@ export default function CarDetails() {
 
           {/* Seller Information Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-8 space-y-6 h-fit">
+            {/* Spacer to align with main image */}
+            <div className="hidden lg:block">
+              <div className="h-32"></div> {/* Title section + price + margin to align with image */}
+            </div>
+            <div className="sticky top-8 space-y-6">
               {/* Seller Profile Card */}
               <Card>
                 <CardContent className="space-y-4 pt-6">
