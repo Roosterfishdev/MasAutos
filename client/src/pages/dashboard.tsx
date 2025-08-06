@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3 } from 'lucide-react';
+import { User, Car, Building, Calendar, Phone, Mail, Globe, MapPin, MessageCircle, Plus, BarChart3, Edit, FileText, Eye } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -16,12 +16,25 @@ export default function Dashboard() {
   const [, navigate] = useLocation();
   const { t } = useTranslation();
 
+  const [showDrafts, setShowDrafts] = useState(false);
+
   // Fetch user's cars count
   const { data: userCars = [] } = useQuery({
     queryKey: ['/api/cars', authUser?.id],
     queryFn: () => fetch(`/api/cars?userId=${authUser?.id}`).then(res => res.json()),
     enabled: !!authUser,
   });
+
+  // Fetch user's draft cars
+  const { data: draftCars = [] } = useQuery({
+    queryKey: ['/api/cars/drafts', authUser?.id],
+    queryFn: () => fetch(`/api/cars?userId=${authUser?.id}&status=draft`).then(res => res.json()),
+    enabled: !!authUser,
+  });
+
+  // Filter published cars
+  const publishedCars = userCars.filter((car: any) => car.status === 'available');
+  const totalCars = publishedCars.length;
 
   useEffect(() => {
     if (!loading && !authUser) {
@@ -213,7 +226,7 @@ export default function Dashboard() {
                     <Car className="h-8 w-8 text-orange-primary" />
                     <div className="ml-4">
                       <p className="text-sm font-medium text-gray-600">{t('dashboard.activeCars')}</p>
-                      <p className="text-2xl font-bold text-gray-900">{userCars.length}</p>
+                      <p className="text-2xl font-bold text-gray-900">{totalCars}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -263,6 +276,18 @@ export default function Dashboard() {
                   </Button>
                   <Button
                     variant="outline"
+                    onClick={() => setShowDrafts(!showDrafts)}
+                    className={`relative ${draftCars.length > 0 ? 'border-orange-300 text-orange-700' : ''}`}
+                  >
+                    <FileText className="mr-2 h-4 w-4" />
+                    Borradores {draftCars.length > 0 && (
+                      <Badge className="ml-2 bg-orange-100 text-orange-800 text-xs">
+                        {draftCars.length}
+                      </Badge>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
                     onClick={() => navigate('/profile/edit')}
                   >
                     <User className="mr-2 h-4 w-4" />
@@ -289,6 +314,87 @@ export default function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Draft Listings Section */}
+            {showDrafts && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    <span className="flex items-center">
+                      <FileText className="mr-2 h-5 w-5" />
+                      Borradores guardados
+                      {draftCars.length > 0 && (
+                        <Badge className="ml-2" variant="secondary">
+                          {draftCars.length}
+                        </Badge>
+                      )}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowDrafts(false)}
+                    >
+                      Ocultar
+                    </Button>
+                  </CardTitle>
+                  <CardDescription>
+                    Continúa trabajando en tus listados guardados como borradores
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {draftCars.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <FileText className="mx-auto h-12 w-12 text-gray-300 mb-4" />
+                      <p>No tienes borradores guardados</p>
+                      <p className="text-sm">Los borradores aparecerán aquí cuando guardes un listado sin publicar</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {draftCars.map((car: any) => (
+                        <div
+                          key={car.id}
+                          className="border rounded-lg p-4 hover:bg-gray-50 transition-colors"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex-1">
+                              <h4 className="font-medium text-gray-900">
+                                {car.year || 'N/A'} {car.make || 'Marca'} {car.model || 'Modelo'}
+                              </h4>
+                              <p className="text-sm text-gray-600">
+                                {car.price ? `${car.currency === 'USD' ? '$' : '₡'}${car.price.toLocaleString()}` : 'Sin precio'}
+                                {car.mileage && ` • ${car.mileage.toLocaleString()} km`}
+                              </p>
+                              <p className="text-xs text-gray-500 mt-1">
+                                Guardado como borrador
+                              </p>
+                            </div>
+                            <div className="flex gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate(`/car/${car.id}`)}
+                              >
+                                <Eye className="w-4 h-4 mr-1" />
+                                Ver
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate(`/edit-car/${car.id}`)}
+                                className="text-orange-600 border-orange-300 hover:bg-orange-50"
+                              >
+                                <Edit className="w-4 h-4 mr-1" />
+                                Continuar
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
 
             {/* Recent Activity */}
             <Card>

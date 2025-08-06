@@ -115,6 +115,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         transmission,
         condition,
         features,
+        status,
         page = "1",
         limit = "50"
       } = req.query;
@@ -203,6 +204,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             )
           );
         });
+      }
+
+      if (status) {
+        cars = cars.filter(car => car.status === status.toString());
       }
 
       // Apply pagination
