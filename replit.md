@@ -52,6 +52,8 @@ Target Market: Costa Rica exclusively - forms and location fields customized for
 - Enhanced Buy page filters with manual application system, currency toggle for price range, number formatting, and reordered layout for improved user experience (completed August 2025).
 - Guest like functionality with localStorage persistence, beforeunload warnings, and automatic sync on user authentication (completed August 2025).
 - WelcomePage component with conditional display - appears only for signups/signins triggered through the car "like" flow, providing "Keep Browsing" and "Go to Dashboard" options with proper return URL handling (completed August 2025).
+- Comprehensive Hero search box enhancements with dynamic Make/Model dropdowns (125+ brands), formatted price/mileage inputs with thousand separators, year dropdown (2025-1960), and integrated car brand logos (completed August 2025).
+- Car details page comprehensive improvements including functional lightbox gallery with keyboard navigation, gallery height alignment, contact box vertical alignment, seller logo placeholders, professional black icons for "Información General", and orange-styled checkmarks for "Características" section (completed August 2025).
 
 ### Feature Specifications
 - **User Management**: Complete authentication system with email/password, roles (individual/agency), personal info.

@@ -96,6 +96,35 @@ export default function CarDetails() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
+  // Extract car ID from slug or use direct ID (for backwards compatibility)
+  const carId = slug ? slug.split('-').pop() : id;
+
+  // Fetch real car data from API
+  const { data: carData, isLoading: carLoading, error: carError } = useQuery({
+    queryKey: ['/api/cars', carId],
+    queryFn: async () => {
+      const response = await fetch(`/api/cars/${carId}`);
+      if (!response.ok) {
+        throw new Error('Car not found');
+      }
+      return response.json();
+    },
+    enabled: !!carId
+  });
+
+  // Fetch seller data from API
+  const { data: sellerData, isLoading: sellerLoading } = useQuery({
+    queryKey: ['/api/auth/profile', carData?.userId],
+    queryFn: async () => {
+      const response = await fetch(`/api/auth/profile/${carData.userId}`);
+      if (!response.ok) {
+        throw new Error('Seller not found');
+      }
+      return response.json();
+    },
+    enabled: !!carData?.userId
+  });
+
   // Handle keyboard navigation for lightbox
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
@@ -126,35 +155,6 @@ export default function CarDetails() {
       document.body.style.overflow = 'unset';
     };
   }, [isLightboxOpen, carData?.images?.length]);
-
-  // Extract car ID from slug or use direct ID (for backwards compatibility)
-  const carId = slug ? slug.split('-').pop() : id;
-
-  // Fetch real car data from API
-  const { data: carData, isLoading: carLoading, error: carError } = useQuery({
-    queryKey: ['/api/cars', carId],
-    queryFn: async () => {
-      const response = await fetch(`/api/cars/${carId}`);
-      if (!response.ok) {
-        throw new Error('Car not found');
-      }
-      return response.json();
-    },
-    enabled: !!carId
-  });
-
-  // Fetch seller data from API
-  const { data: sellerData, isLoading: sellerLoading } = useQuery({
-    queryKey: ['/api/auth/profile', carData?.userId],
-    queryFn: async () => {
-      const response = await fetch(`/api/auth/profile/${carData.userId}`);
-      if (!response.ok) {
-        throw new Error('Seller not found');
-      }
-      return response.json();
-    },
-    enabled: !!carData?.userId
-  });
 
   // Generate SEO data
   const seoTitle = carData ? t('seo.carTitle', {
