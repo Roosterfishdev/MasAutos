@@ -52,7 +52,10 @@ import {
   Tag,
   Factory,
   FuelIcon,
-  Palette
+  Palette,
+  Heart,
+  BarChart3,
+  Home
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -61,6 +64,11 @@ import { Separator } from '@/components/ui/separator';
 import Header from '@/components/Header';
 import CarImage from '@/components/CarImage';
 import { PriceDisplay } from '@/components/PriceDisplay';
+import { useLikes } from '@/contexts/LikesContext';
+import { useComparison } from '@/contexts/ComparisonContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { useAuthModal } from '@/hooks/useAuthModal';
+import AuthModal from '@/components/AuthModal';
 import { type Car } from '@shared/schema';
 
 interface UserData {
@@ -95,6 +103,12 @@ export default function CarDetails() {
   const { t } = useTranslation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  
+  // Like and comparison functionality
+  const { toggleLike, isLiked } = useLikes();
+  const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
+  const { user } = useAuth();
+  const { isOpen, openModal, closeModal, handleAuthSuccess } = useAuthModal();
 
   // Extract car ID from slug or use direct ID (for backwards compatibility)
   const carId = slug ? slug.split('-').pop() : id;
@@ -277,6 +291,35 @@ export default function CarDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Main Content - Images and Details */}
           <div className="lg:col-span-3">
+            {/* Breadcrumbs */}
+            <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-4">
+              <button
+                onClick={() => navigate('/')}
+                className="hover:text-orange-primary transition-colors flex items-center"
+              >
+                <Home className="w-4 h-4 mr-1" />
+                {t('nav.home')}
+              </button>
+              <span>/</span>
+              <button
+                onClick={() => navigate('/buy')}
+                className="hover:text-orange-primary transition-colors"
+              >
+                {t('nav.buy')}
+              </button>
+              <span>/</span>
+              <button
+                onClick={() => navigate(`/buy?make=${encodeURIComponent(carData.make)}`)}
+                className="hover:text-orange-primary transition-colors"
+              >
+                {carData.make}
+              </button>
+              <span>/</span>
+              <span className="text-gray-900 font-medium">
+                {carData.year} {carData.model}
+              </span>
+            </nav>
+
             {/* Title Section */}
             <div className="mb-6">
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
@@ -352,6 +395,59 @@ export default function CarDetails() {
                   </Button>
                 </div>
               </div>
+            </div>
+
+            {/* Like & Compare Buttons */}
+            <div className="flex justify-end gap-3 mb-8">
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => {
+                  if (!user) {
+                    openModal();
+                  } else {
+                    toggleLike(carData.id);
+                  }
+                }}
+                className={`px-6 py-3 rounded-full border-2 transition-all ${
+                  isLiked(carData.id)
+                    ? 'border-red-400 bg-red-50 text-red-700 hover:bg-red-100'
+                    : 'border-gray-300 hover:border-gray-400'
+                }`}
+              >
+                <Heart 
+                  className={`w-5 h-5 mr-2 ${
+                    isLiked(carData.id) ? 'fill-current' : ''
+                  }`}
+                />
+                <span className="font-bold">
+                  {isLiked(carData.id) ? t('likes.saved') : t('likes.save')}
+                </span>
+              </Button>
+
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => {
+                  const isCurrentlyInCompare = isInCompare(carData.id);
+                  if (isCurrentlyInCompare) {
+                    removeFromCompare(carData.id);
+                  } else if (compareVehicles.length < 4) {
+                    addToCompare(carData);
+                  }
+                }}
+                disabled={!isInCompare(carData.id) && compareVehicles.length >= 4}
+                className={`px-6 py-3 rounded-full border-2 transition-all ${
+                  isInCompare(carData.id)
+                    ? 'border-blue-400 bg-blue-50 text-blue-700 hover:bg-blue-100'
+                    : 'border-gray-300 hover:border-gray-400'
+                } disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
+                <BarChart3 className="w-5 h-5 mr-2" />
+                <span className="font-bold">
+                  {isInCompare(carData.id) ? t('comparison.inComparison') : t('comparison.compare')}
+                </span>
+              </Button>
             </div>
 
             {/* Lightbox Modal */}
@@ -759,6 +855,13 @@ export default function CarDetails() {
         </div>
       </div>
     </div>
+
+    {/* Auth Modal */}
+    <AuthModal 
+      isOpen={isOpen}
+      onClose={closeModal}
+      onAuthSuccess={handleAuthSuccess}
+    />
     </>
   );
 }

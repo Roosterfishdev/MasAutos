@@ -137,6 +137,7 @@ const resources = {
       'dashboard.activityDescription': 'Your listings and inquiries will appear here',
 
       // Navigation
+      'nav.home': 'Home',
       'nav.buy': 'Buy',
       'nav.sell': 'Sell',
       'nav.finance': 'Finance',
@@ -162,6 +163,25 @@ const resources = {
       'car.notFoundDesc': "The listing you're looking for doesn't exist or has been removed.",
       'car.generalInformation': 'General Information',
       'car.characteristics': 'Characteristics',
+
+      // Likes
+      'likes.save': 'Save',
+      'likes.saved': 'Saved',
+      'likes.beforeUnloadWarning': 'You have saved cars. Sign in to keep them or they will be lost.',
+      'likes.syncSuccess': 'Your saved cars have been synchronized.',
+      'likes.syncError': 'Failed to sync your saved cars.',
+      'likes.likedVehicles': 'Liked Vehicles',
+
+      // Comparison
+      'comparison.compare': 'Compare',
+      'comparison.inComparison': 'In Comparison',
+      'comparison.title': 'Vehicle Comparison',
+      'comparison.hide': 'Hide',
+      'comparison.show': 'Show',
+      'comparison.clear': 'Clear',
+      'comparison.compareVehicles': 'Compare Vehicles',
+      'comparison.noVehicles': 'No vehicles to compare',
+      'comparison.addVehiclesToCompare': 'Add vehicles to compare their specifications',
 
       // Home Page
       'home.loadMoreCars': 'Load More Cars',
@@ -651,6 +671,7 @@ const resources = {
       'dashboard.activityDescription': 'Sus anuncios y consultas aparecerán aquí',
 
       // Navigation
+      'nav.home': 'Inicio',
       'nav.buy': 'Comprar',
       'nav.sell': 'Vender',
       'nav.finance': 'Financiamiento',
@@ -676,6 +697,25 @@ const resources = {
       'car.notFoundDesc': 'El anuncio que busca no existe o ha sido eliminado.',
       'car.generalInformation': 'Información General',
       'car.characteristics': 'Características',
+
+      // Likes
+      'likes.save': 'Guardar',
+      'likes.saved': 'Guardado',
+      'likes.beforeUnloadWarning': 'Tienes vehículos guardados. Inicia sesión para conservarlos o se perderán.',
+      'likes.syncSuccess': 'Tus vehículos guardados han sido sincronizados.',
+      'likes.syncError': 'Error al sincronizar tus vehículos guardados.',
+      'likes.likedVehicles': 'Vehículos Favoritos',
+
+      // Comparison
+      'comparison.compare': 'Comparar',
+      'comparison.inComparison': 'En Comparación',
+      'comparison.title': 'Comparación de Vehículos',
+      'comparison.hide': 'Ocultar',
+      'comparison.show': 'Mostrar',
+      'comparison.clear': 'Limpiar',
+      'comparison.compareVehicles': 'Comparar Vehículos',
+      'comparison.noVehicles': 'No hay vehículos para comparar',
+      'comparison.addVehiclesToCompare': 'Agrega vehículos para comparar sus especificaciones',
 
       // Home Page
       'home.loadMoreCars': 'Cargar Más Autos',
