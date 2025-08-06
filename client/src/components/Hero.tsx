@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Search, Car as CarIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { popularMakesInCostaRica } from '@/lib/car-makes';
+import { popularMakesInCostaRica, carMakes } from '@/lib/car-makes';
+import { carModelsByMake } from '@/lib/car-models';
 import { CarLogo } from '@/components/CarLogo';
 import heroBackground from '@assets/pexels-kokorevas-29847092_1754091643782.jpg';
 
@@ -22,6 +23,41 @@ export default function Hero() {
     mileageMax: '',
     fuelType: ''
   });
+
+  // Generate year options from current year down to 1960
+  const yearOptions = useMemo(() => {
+    const currentYear = new Date().getFullYear();
+    const years = [];
+    for (let year = currentYear; year >= 1960; year--) {
+      years.push(year.toString());
+    }
+    return years;
+  }, []);
+
+  // Get available models based on selected make
+  const availableModels = useMemo(() => {
+    if (!searchForm.make || searchForm.make === 'all') return [];
+    return carModelsByMake[searchForm.make] || [];
+  }, [searchForm.make]);
+
+  // Format number with thousand separators
+  const formatNumber = (value: string) => {
+    if (!value) return '';
+    const number = value.replace(/[^\d]/g, '');
+    return number.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+
+  // Handle price input with formatting
+  const handlePriceChange = (value: string) => {
+    const numericValue = value.replace(/[^\d]/g, '');
+    setSearchForm({...searchForm, priceMax: numericValue});
+  };
+
+  // Handle mileage input with formatting
+  const handleMileageChange = (value: string) => {
+    const numericValue = value.replace(/[^\d]/g, '');
+    setSearchForm({...searchForm, mileageMax: numericValue});
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,24 +105,47 @@ export default function Hero() {
                     <Label className="text-xs sm:text-sm font-medium text-gray-700">Marca</Label>
                     <Select
                       value={searchForm.make}
-                      onValueChange={(value) => setSearchForm({...searchForm, make: value})}
+                      onValueChange={(value) => {
+                        setSearchForm({...searchForm, make: value, model: ''}); // Reset model when make changes
+                      }}
                     >
                       <SelectTrigger className="h-10 sm:h-12 text-sm">
                         <SelectValue placeholder="Cualquier Marca" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="max-h-[300px]">
                         <SelectItem value="all">Cualquier Marca</SelectItem>
+                        
+                        {/* Popular Makes Section */}
+                        <div className="px-2 py-1.5 text-xs font-semibold text-gray-500 bg-gray-50">
+                          Popular en Costa Rica
+                        </div>
                         {popularMakesInCostaRica.map((make) => {
                           const makeObj = typeof make === 'object' ? make : { value: make, label: make };
                           return (
-                            <SelectItem key={makeObj.value} value={makeObj.value}>
+                            <SelectItem key={`popular-${makeObj.value}`} value={makeObj.value}>
                               <div className="flex items-center space-x-3">
-                                <CarLogo make={makeObj.label} size={20} />
+                                <CarLogo make={makeObj.label} size={16} />
                                 <span>{makeObj.label}</span>
                               </div>
                             </SelectItem>
                           );
                         })}
+                        
+                        {/* Separator */}
+                        <div className="my-1 h-px bg-gray-200" />
+                        
+                        {/* All Makes Section */}
+                        <div className="px-2 py-1.5 text-xs font-semibold text-gray-500 bg-gray-50">
+                          Todas las Marcas
+                        </div>
+                        {carMakes.filter(make => !popularMakesInCostaRica.includes(make)).map((make) => (
+                          <SelectItem key={`all-${make}`} value={make}>
+                            <div className="flex items-center space-x-3">
+                              <CarLogo make={make} size={16} />
+                              <span>{make}</span>
+                            </div>
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -94,39 +153,65 @@ export default function Hero() {
                   {/* Modelo */}
                   <div className="space-y-1.5">
                     <Label className="text-xs sm:text-sm font-medium text-gray-700">Modelo</Label>
-                    <Input
-                      type="text"
-                      placeholder="Cualquier Modelo"
+                    <Select
                       value={searchForm.model}
-                      onChange={(e) => setSearchForm({...searchForm, model: e.target.value})}
-                      className="h-10 sm:h-12 text-sm"
-                    />
+                      onValueChange={(value) => setSearchForm({...searchForm, model: value})}
+                      disabled={!searchForm.make || searchForm.make === 'all'}
+                    >
+                      <SelectTrigger className="h-10 sm:h-12 text-sm">
+                        <SelectValue placeholder={
+                          !searchForm.make || searchForm.make === 'all' 
+                            ? "Selecciona marca primero" 
+                            : "Cualquier Modelo"
+                        } />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[300px]">
+                        <SelectItem value="all">Cualquier Modelo</SelectItem>
+                        {availableModels.map((model) => (
+                          <SelectItem key={model} value={model}>
+                            {model}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   {/* Precio Máximo */}
                   <div className="space-y-1.5">
                     <Label className="text-xs sm:text-sm font-medium text-gray-700">Precio Máximo</Label>
-                    <Input
-                      type="number"
-                      placeholder="Cualquier Precio"
-                      value={searchForm.priceMax}
-                      onChange={(e) => setSearchForm({...searchForm, priceMax: e.target.value})}
-                      className="h-10 sm:h-12 text-sm"
-                    />
+                    <div className="relative">
+                      <Input
+                        type="text"
+                        placeholder="Cualquier Precio"
+                        value={formatNumber(searchForm.priceMax)}
+                        onChange={(e) => handlePriceChange(e.target.value)}
+                        className="h-10 sm:h-12 text-sm pl-8 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none">
+                        ₡
+                      </span>
+                    </div>
                   </div>
 
                   {/* Año */}
                   <div className="space-y-1.5">
                     <Label className="text-xs sm:text-sm font-medium text-gray-700">Año</Label>
-                    <Input
-                      type="number"
-                      placeholder="Cualquier Año"
+                    <Select
                       value={searchForm.year}
-                      onChange={(e) => setSearchForm({...searchForm, year: e.target.value})}
-                      className="h-10 sm:h-12 text-sm"
-                      min="1990"
-                      max={new Date().getFullYear()}
-                    />
+                      onValueChange={(value) => setSearchForm({...searchForm, year: value})}
+                    >
+                      <SelectTrigger className="h-10 sm:h-12 text-sm">
+                        <SelectValue placeholder="Cualquier Año" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[300px]">
+                        <SelectItem value="all">Cualquier Año</SelectItem>
+                        {yearOptions.map((year) => (
+                          <SelectItem key={year} value={year}>
+                            {year}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 
@@ -147,13 +232,18 @@ export default function Hero() {
                     {/* Kilometraje */}
                     <div className="space-y-1.5">
                       <Label className="text-xs sm:text-sm font-medium text-gray-700">Kilometraje Máximo</Label>
-                      <Input
-                        type="number"
-                        placeholder="Cualquier Kilometraje"
-                        value={searchForm.mileageMax}
-                        onChange={(e) => setSearchForm({...searchForm, mileageMax: e.target.value})}
-                        className="h-10 sm:h-12 text-sm"
-                      />
+                      <div className="relative">
+                        <Input
+                          type="text"
+                          placeholder="Cualquier Kilometraje"
+                          value={formatNumber(searchForm.mileageMax)}
+                          onChange={(e) => handleMileageChange(e.target.value)}
+                          className="h-10 sm:h-12 text-sm pr-8 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        />
+                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none">
+                          km
+                        </span>
+                      </div>
                     </div>
 
                     {/* Tipo de Combustible */}
