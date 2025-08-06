@@ -12,9 +12,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/useToast';
 import { useAuth } from '@/contexts/AuthContext';
-import { Car, Upload, X, DollarSign, Loader2, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { Car, Upload, X, DollarSign, Loader2, ArrowLeft, ArrowRight, Check, Save, Star } from 'lucide-react';
 import { insertCarSchema } from '@shared/schema';
 import { apiRequest } from '@/lib/queryClient';
+import { z } from 'zod';
 import { carMakes, getOrganizedMakes } from '@/lib/car-makes';
 import { getModelsByMake, hasModelsForMake } from '@/lib/car-models';
 import { getFeaturesByCategory } from '@/lib/car-features';
@@ -24,7 +25,6 @@ import ListingSuccess from '@/components/ListingSuccess';
 import { Progress } from '@/components/ui/progress';
 import { uploadCarImage } from '@/lib/storage';
 import { CurrencyInput } from '@/components/CurrencyInput';
-import type { z } from 'zod';
 
 type CarListingData = z.infer<typeof insertCarSchema>;
 
@@ -113,13 +113,25 @@ export default function AddCar() {
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
   const [showAllFeatures, setShowAllFeatures] = useState(false);
+  const [selectedCoverImage, setSelectedCoverImage] = useState<number>(0);
+  const [selectAllFeatures, setSelectAllFeatures] = useState(false);
 
   const { popular: popularMakes, others: otherMakes } = getOrganizedMakes();
   const availableModels = selectedMake ? getModelsByMake(selectedMake) : [];
   const hasModels = selectedMake ? hasModelsForMake(selectedMake) : false;
 
   const form = useForm<CarListingData>({
-    resolver: zodResolver(insertCarSchema),
+    resolver: zodResolver(insertCarSchema.extend({
+      // Make basic fields required
+      make: z.string().min(1, "Make is required"),
+      model: z.string().min(1, "Model is required"),
+      year: z.number().min(1960, "Year must be 1960 or later").max(2025, "Year cannot be in the future"),
+      mileage: z.number().min(0, "Mileage is required"),
+      condition: z.string().min(1, "Condition is required"),
+      price: z.string().min(1, "Price is required"),
+      type: z.string().min(1, "Vehicle type is required"),
+      fuelType: z.string().min(1, "Fuel type is required")
+    })),
     defaultValues: {
       title: '',
       make: '',
@@ -128,8 +140,8 @@ export default function AddCar() {
       mileage: 0,
       price: '',
       currency: 'CRC',
-      condition: 'regular',
-      fuelType: 'gas',
+      condition: '',
+      fuelType: '',
       plateNumber: '',
       transmission: 'manual',
       engineSize: '',
@@ -137,7 +149,7 @@ export default function AddCar() {
       interiorColor: '',
       numberOfPassengers: undefined,
       description: '',
-      type: 'sedan',
+      type: '',
       acceptsTrade: false,
       features: []
     }
@@ -204,7 +216,7 @@ export default function AddCar() {
   };
 
   const createCarMutation = useMutation({
-    mutationFn: async (data: CarListingData) => {
+    mutationFn: async (data: CarListingData & { isDraft?: boolean }) => {
       if (!user) {
         throw new Error('You must be logged in to create a car listing');
       }
@@ -216,6 +228,7 @@ export default function AddCar() {
         title,
         images: [], // Start with empty images array
         userId: user.id,
+        status: data.isDraft ? 'draft' : 'available',
         // Ensure numeric fields are properly typed
         price: parseFloat(data.price || '0'),
         year: parseInt(data.year?.toString() || '0'),
@@ -254,6 +267,13 @@ export default function AddCar() {
           }
         }
 
+        // Reorder images with cover image first
+        if (selectedCoverImage > 0 && imagePaths.length > selectedCoverImage) {
+          const coverImage = imagePaths[selectedCoverImage];
+          imagePaths.splice(selectedCoverImage, 1);
+          imagePaths.unshift(coverImage);
+        }
+
         // Update the car with image paths
         const updateResponse = await fetch(`/api/cars/${carId}`, {
           method: 'PATCH',
@@ -272,10 +292,15 @@ export default function AddCar() {
 
       return createdCar;
     },
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['/api/cars'] });
-      setCreatedCar({ id: data.id, title: `${data.year} ${data.make} ${data.model}` });
-      setShowSuccess(true);
+      if (variables.isDraft) {
+        toast.success('Borrador guardado exitosamente');
+        navigate('/dashboard');
+      } else {
+        setCreatedCar({ id: data.id, title: `${data.year} ${data.make} ${data.model}` });
+        setShowSuccess(true);
+      }
     },
     onError: (error: any) => {
       toast.error(error.message || 'Failed to create car listing. Please try again.');
@@ -371,19 +396,20 @@ export default function AddCar() {
     }
   };
 
-  const onSubmit = (data: CarListingData) => {
-    // Validate description for spam/links
-    if (data.description && containsSpamOrLinks(data.description)) {
+  const onSubmit = (data: CarListingData, isDraft = false) => {
+    // Validate description for spam/links only for published listings
+    if (!isDraft && data.description && containsSpamOrLinks(data.description)) {
       toast.error(t('validation.descriptionSpam'));
       return;
     }
 
-    if (uploadedFiles.length === 0) {
+    // For published listings, require at least one image
+    if (!isDraft && uploadedFiles.length === 0) {
       toast.error(t('validation.uploadOneImage'));
       return;
     }
 
-    createCarMutation.mutate(data);
+    createCarMutation.mutate({ ...data, isDraft });
   };
 
   if (showSuccess && createdCar) {
@@ -541,15 +567,20 @@ export default function AddCar() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('car.year')} *</FormLabel>
-              <FormControl>
-                <Input
-                  type="number"
-                  min="1900"
-                  max={new Date().getFullYear() + 1}
-                  {...field}
-                  onChange={(e) => field.onChange(parseInt(e.target.value))}
-                />
-              </FormControl>
+              <Select onValueChange={(value) => field.onChange(parseInt(value))} value={field.value?.toString()}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccionar año" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent className="max-h-[300px]">
+                  {Array.from({ length: 2025 - 1960 + 1 }, (_, i) => 2025 - i).map((year) => (
+                    <SelectItem key={year} value={year.toString()}>
+                      {year}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
@@ -765,14 +796,22 @@ export default function AddCar() {
             <FormItem>
               <FormLabel>Tamaño de motor</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Ej: 2000 cc"
-                  value={field.value || ''}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  name={field.name}
-                  ref={field.ref}
-                />
+                <div className="relative">
+                  <Input
+                    placeholder="Ej: 2000"
+                    value={field.value?.replace('cc', '').trim() || ''}
+                    onChange={(e) => {
+                      const value = e.target.value.replace(/\D/g, ''); // Only allow numbers
+                      field.onChange(value ? `${value}cc` : '');
+                    }}
+                    onBlur={field.onBlur}
+                    name={field.name}
+                    ref={field.ref}
+                  />
+                  <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm pointer-events-none">
+                    cc
+                  </span>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -891,7 +930,30 @@ export default function AddCar() {
         />
 
         <div>
-          <FormLabel className="text-base font-semibold">{t('car.features')}</FormLabel>
+          <div className="flex items-center justify-between mb-4">
+            <FormLabel className="text-base font-semibold">{t('car.features')}</FormLabel>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const allFeatures = Object.values(featureCategories).flat();
+                const currentFeatures = form.getValues('features') || [];
+                
+                if (selectAllFeatures) {
+                  // Deselect all
+                  form.setValue('features', []);
+                  setSelectAllFeatures(false);
+                } else {
+                  // Select all
+                  form.setValue('features', allFeatures);
+                  setSelectAllFeatures(true);
+                }
+              }}
+            >
+              {selectAllFeatures ? 'Deseleccionar todo' : 'Seleccionar todo'}
+            </Button>
+          </div>
           <p className="text-sm text-gray-600 mb-4">{t('car.featuresDesc')}</p>
 
           {Object.entries(featureCategories).map(([category, features]) => (
@@ -966,21 +1028,45 @@ export default function AddCar() {
         </div>
 
         {uploadedFiles.length > 0 && (
-          <div className="mt-6">
-            <h4 className="font-medium text-gray-900 mb-3">
-              {t('car.uploadedImages')} ({uploadedFiles.length}/10)
-            </h4>
+          <div className="mt-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h4 className="font-medium text-gray-900">
+                {t('car.uploadedImages')} ({uploadedFiles.length}/10)
+              </h4>
+              <p className="text-sm text-gray-600">Selecciona la imagen principal</p>
+            </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {previewUrls.map((url, index) => (
                 <div key={index} className="relative group">
-                  <img
-                    src={url}
-                    alt={`Preview ${index + 1}`}
-                    className="w-full h-32 object-cover rounded-lg border border-gray-200"
-                  />
+                  <div 
+                    className={`relative cursor-pointer ${
+                      selectedCoverImage === index ? 'ring-2 ring-[#FF6107] ring-offset-2' : ''
+                    }`}
+                    onClick={() => setSelectedCoverImage(index)}
+                  >
+                    <img
+                      src={url}
+                      alt={`Preview ${index + 1}`}
+                      className="w-full h-32 object-cover rounded-lg border border-gray-200"
+                    />
+                    {selectedCoverImage === index && (
+                      <div className="absolute top-2 left-2 bg-[#FF6107] text-white rounded-full p-1">
+                        <Star className="w-4 h-4 fill-current" />
+                      </div>
+                    )}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => removeFile(index)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeFile(index);
+                      // Update selected cover image if we removed the current cover
+                      if (selectedCoverImage === index) {
+                        setSelectedCoverImage(0);
+                      } else if (selectedCoverImage > index) {
+                        setSelectedCoverImage(selectedCoverImage - 1);
+                      }
+                    }}
                     className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     <X className="w-4 h-4" />
@@ -1046,7 +1132,7 @@ export default function AddCar() {
             </div>
           </div>
 
-          {formData.description && (
+          {formData.description && formData.description.trim().length > 0 && (
             <div>
               <h4 className="font-medium text-gray-900">Description</h4>
               <p className="text-sm text-gray-600">{formData.description}</p>
@@ -1149,7 +1235,7 @@ export default function AddCar() {
 
             <CardContent>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-6">
+                <form onSubmit={form.handleSubmit((data) => onSubmit(data, false))} className="space-y-6">
                   {renderStepContent()}
 
                   <div className="flex justify-between pt-6 border-t">
@@ -1174,30 +1260,55 @@ export default function AddCar() {
                         <ArrowRight className="w-4 h-4" />
                       </Button>
                     ) : (
-                      <Button
-                        type="submit"
-                        disabled={createCarMutation.isPending || !validateCurrentStep()}
-                        className="flex items-center gap-2 bg-[#FF6107] hover:bg-[#E55506] disabled:opacity-50"
-                        onClick={() => {
-                          // Additional validation before submission
-                          if (validateCurrentStep()) {
+                      <div className="flex gap-3">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={createCarMutation.isPending}
+                          className="flex items-center gap-2"
+                          onClick={() => {
                             const formData = form.getValues();
-                            onSubmit(formData);
-                          }
-                        }}
-                      >
-                        {createCarMutation.isPending ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                            {t('car.publishing')}
-                          </>
-                        ) : (
-                          <>
-                            {t('car.publishListing')}
-                            <Upload className="w-4 h-4" />
-                          </>
-                        )}
-                      </Button>
+                            onSubmit(formData, true); // Save as draft
+                          }}
+                        >
+                          {createCarMutation.isPending ? (
+                            <>
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                              Guardando...
+                            </>
+                          ) : (
+                            <>
+                              <Save className="w-4 h-4" />
+                              Guardar como borrador
+                            </>
+                          )}
+                        </Button>
+                        
+                        <Button
+                          type="submit"
+                          disabled={createCarMutation.isPending || !validateCurrentStep()}
+                          className="flex items-center gap-2 bg-[#FF6107] hover:bg-[#E55506] disabled:opacity-50"
+                          onClick={() => {
+                            // Additional validation before submission
+                            if (validateCurrentStep()) {
+                              const formData = form.getValues();
+                              onSubmit(formData, false); // Publish listing
+                            }
+                          }}
+                        >
+                          {createCarMutation.isPending ? (
+                            <>
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                              {t('car.publishing')}
+                            </>
+                          ) : (
+                            <>
+                              {t('car.publishListing')}
+                              <Upload className="w-4 h-4" />
+                            </>
+                          )}
+                        </Button>
+                      </div>
                     )}
                   </div>
                 </form>
