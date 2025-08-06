@@ -5,12 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import CarImageCarousel from '@/components/CarImageCarousel';
 import { generateCarSlug } from '@/utils/seo';
-import { useComparison } from '@/contexts/ComparisonContext';
-import { useLikes } from '@/contexts/LikesContext';
-import { useAuthModal } from '@/hooks/useAuthModal';
-import { useAuth } from '@/contexts/AuthContext';
-import { BarChart3, Check, Gauge, Calendar, Award, Heart } from 'lucide-react';
-import AuthModal from '@/components/AuthModal';
+import { Gauge, Calendar, Award } from 'lucide-react';
 import { PriceDisplay } from '@/components/PriceDisplay';
 
 interface CarCardProps {
@@ -32,16 +27,9 @@ function getStatusBadge(features: string[]) {
 export default function CarCard({ car }: CarCardProps) {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
-  const [location] = useLocation();
-  const { addToCompare, removeFromCompare, isInCompare, compareVehicles } = useComparison();
-  const { toggleLike, isLiked } = useLikes();
-  const { user } = useAuth();
-  const { isOpen, openModal, closeModal, handleAuthSuccess, returnUrl } = useAuthModal();
   const statusBadge = getStatusBadge(car.features || []);
 
   const carSlug = generateCarSlug(car);
-  const isInComparison = isInCompare(car.id);
-  const canAddToCompare = compareVehicles.length < 4;
 
   // Format engine size from cc to L (e.g., 2000cc -> 2.0L)
   const formatEngineSize = (engineSize: number) => {
@@ -142,7 +130,7 @@ export default function CarCard({ car }: CarCardProps) {
         {/* Action buttons */}
         <div className="flex gap-2">
           <Button
-            className="flex-1 bg-[#FF6107] hover:bg-[#E55A06] text-white py-2 rounded-lg font-medium transition-colors"
+            className="w-full bg-[#FF6107] hover:bg-[#E55A06] text-white py-2 rounded-lg font-medium transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               navigate(`/car/${carSlug}`);
@@ -150,58 +138,9 @@ export default function CarCard({ car }: CarCardProps) {
           >
             {t('car.viewDetails')}
           </Button>
-
-          <Button
-            variant="outline"
-            className={`px-3 py-2 rounded-lg transition-colors ${
-              isLiked(car.id)
-                ? 'bg-red-50 border-red-300 text-red-600 hover:bg-red-100'
-                : 'border-gray-300 text-gray-600 hover:bg-gray-50'
-            }`}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (user) {
-                toggleLike(car.id);
-              } else {
-                toggleLike(car.id, () => openModal(location));
-              }
-            }}
-          >
-            <Heart className={`h-4 w-4 ${isLiked(car.id) ? 'fill-red-500 text-red-500' : ''}`} />
-          </Button>
-
-          <Button
-            variant={isInComparison ? 'default' : 'outline'}
-            className={`px-3 py-2 rounded-lg transition-colors ${
-              isInComparison
-                ? 'bg-[#FF6107] text-white hover:bg-[#e5560a]'
-                : 'border-[#FF6107] text-[#FF6107] hover:bg-[#FF6107] hover:text-white'
-            } ${!canAddToCompare && !isInComparison ? 'opacity-50 cursor-not-allowed' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (isInComparison) {
-                removeFromCompare(car.id);
-              } else if (canAddToCompare) {
-                addToCompare(car);
-              }
-            }}
-            disabled={!canAddToCompare && !isInComparison}
-          >
-            {isInComparison ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <BarChart3 className="h-4 w-4" />
-            )}
-          </Button>
         </div>
       </div>
 
-      <AuthModal
-        isOpen={isOpen}
-        onClose={closeModal}
-        onSuccess={handleAuthSuccess}
-        returnUrl={returnUrl}
-      />
     </div>
   );
 }

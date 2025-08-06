@@ -69,6 +69,7 @@ import { useComparison } from '@/contexts/ComparisonContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import AuthModal from '@/components/AuthModal';
+import DynamicBreadcrumbs from '@/components/DynamicBreadcrumbs';
 import { type Car } from '@shared/schema';
 
 interface UserData {
@@ -291,34 +292,8 @@ export default function CarDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Main Content - Images and Details */}
           <div className="lg:col-span-3">
-            {/* Breadcrumbs */}
-            <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-4">
-              <button
-                onClick={() => navigate('/')}
-                className="hover:text-orange-primary transition-colors flex items-center"
-              >
-                <Home className="w-4 h-4 mr-1" />
-                {t('nav.home')}
-              </button>
-              <span>/</span>
-              <button
-                onClick={() => navigate('/buy')}
-                className="hover:text-orange-primary transition-colors"
-              >
-                {t('nav.buy')}
-              </button>
-              <span>/</span>
-              <button
-                onClick={() => navigate(`/buy?make=${encodeURIComponent(carData.make)}`)}
-                className="hover:text-orange-primary transition-colors"
-              >
-                {carData.make}
-              </button>
-              <span>/</span>
-              <span className="text-gray-900 font-medium">
-                {carData.year} {carData.model}
-              </span>
-            </nav>
+            {/* Dynamic Breadcrumbs */}
+            <DynamicBreadcrumbs car={carData} className="mb-4" />
 
             {/* Title Section */}
             <div className="mb-6">

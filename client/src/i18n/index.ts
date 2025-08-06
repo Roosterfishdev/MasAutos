@@ -143,6 +143,7 @@ const resources = {
       'nav.finance': 'Finance',
       'nav.about': 'About',
       'nav.profile': 'Profile',
+      'nav.dashboard': 'Dashboard',
 
       // Search & Sorting
       'common.sortBy': 'Sort by',
@@ -677,6 +678,7 @@ const resources = {
       'nav.finance': 'Financiamiento',
       'nav.about': 'Acerca de',
       'nav.profile': 'Perfil',
+      'nav.dashboard': 'Panel',
 
       // Search & Sorting
       'common.sortBy': 'Ordenar por',
