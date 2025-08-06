@@ -45,7 +45,14 @@ import {
   Building,
   Shield,
   Clock,
-  Check
+  Check,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Tag,
+  Factory,
+  FuelIcon,
+  Palette
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -87,6 +94,38 @@ export default function CarDetails() {
   const [, navigate] = useLocation();
   const { t } = useTranslation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  // Handle keyboard navigation for lightbox
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (!isLightboxOpen) return;
+      
+      if (e.key === 'Escape') {
+        setIsLightboxOpen(false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setSelectedImageIndex(prev => 
+          prev === 0 ? (carData?.images?.length || 1) - 1 : prev - 1
+        );
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setSelectedImageIndex(prev => 
+          prev === (carData?.images?.length || 1) - 1 ? 0 : prev + 1
+        );
+      }
+    };
+
+    if (isLightboxOpen) {
+      document.addEventListener('keydown', handleKeyPress);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyPress);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isLightboxOpen, carData?.images?.length]);
 
   // Extract car ID from slug or use direct ID (for backwards compatibility)
   const carId = slug ? slug.split('-').pop() : id;
@@ -235,7 +274,7 @@ export default function CarDetails() {
           {t('common.back')}
         </Button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
           {/* Main Content - Images and Details */}
           <div className="lg:col-span-3">
             {/* Title Section */}
@@ -255,13 +294,13 @@ export default function CarDetails() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
               {/* Thumbnail Images */}
               <div className="md:col-span-1 order-2 md:order-1">
-                <div className="grid grid-cols-4 md:grid-cols-1 gap-2">
+                <div className="grid grid-cols-4 md:grid-cols-1 gap-2 h-full">
                   {(carData.images || []).map((image: string, index: number) => (
                     <CarImage
                       key={index}
                       imagePath={image}
                       alt={`${carData.make} ${carData.model} view ${index + 1}`}
-                      className={`w-full h-20 object-cover rounded-lg cursor-pointer border-2 transition-all ${
+                      className={`w-full h-20 md:h-24 object-cover rounded-lg cursor-pointer border-2 transition-all ${
                         selectedImageIndex === index
                           ? 'border-[#FF6107]'
                           : 'border-gray-200 hover:border-gray-300'
@@ -274,15 +313,16 @@ export default function CarDetails() {
 
               {/* Main Image */}
               <div className="md:col-span-3 order-1 md:order-2">
-                <div className="relative">
+                <div className="relative h-80 md:h-96">
                   <CarImage
                     imagePath={carData.images?.[selectedImageIndex] || carData.images?.[0] || ''}
                     alt={`${carData.make} ${carData.model}`}
-                    className="w-full h-80 md:h-96 object-cover rounded-xl"
+                    className="w-full h-full object-cover rounded-xl"
                   />
                   <Button
                     size="sm"
                     className="absolute top-4 right-4 bg-white/80 text-gray-700 hover:bg-white"
+                    onClick={() => setIsLightboxOpen(true)}
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -292,6 +332,58 @@ export default function CarDetails() {
               </div>
             </div>
 
+            {/* Lightbox Modal */}
+            {isLightboxOpen && (
+              <div className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center">
+                <div className="relative w-full h-full max-w-7xl max-h-screen p-4">
+                  <Button
+                    onClick={() => setIsLightboxOpen(false)}
+                    className="absolute top-4 right-4 z-60 bg-white/80 text-gray-700 hover:bg-white"
+                    size="sm"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                  
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <img
+                      src={carData.images?.[selectedImageIndex] || carData.images?.[0] || ''}
+                      alt={`${carData.make} ${carData.model}`}
+                      className="max-w-full max-h-full object-contain rounded-lg"
+                    />
+                    
+                    {/* Navigation arrows */}
+                    {(carData.images?.length || 0) > 1 && (
+                      <>
+                        <Button
+                          onClick={() => setSelectedImageIndex(prev => 
+                            prev === 0 ? (carData.images?.length || 1) - 1 : prev - 1
+                          )}
+                          className="absolute left-4 bg-white/80 text-gray-700 hover:bg-white"
+                          size="sm"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </Button>
+                        <Button
+                          onClick={() => setSelectedImageIndex(prev => 
+                            prev === (carData.images?.length || 1) - 1 ? 0 : prev + 1
+                          )}
+                          className="absolute right-4 bg-white/80 text-gray-700 hover:bg-white"
+                          size="sm"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                  
+                  {/* Image counter */}
+                  <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/80 px-3 py-1 rounded-full text-sm text-gray-700">
+                    {selectedImageIndex + 1} / {carData.images?.length || 1}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* General Information Block */}
             <Card className="mb-8">
               <CardHeader>
@@ -299,83 +391,122 @@ export default function CarDetails() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.make')}:</span>
-                    <span className="font-medium text-blue-primary">{carData.make}</span>
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Tag className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.make')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">{carData.make}</span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.model')}:</span>
-                    <span className="font-medium text-blue-primary">{carData.model}</span>
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <CarIcon className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.model')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">{carData.model}</span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.year')}:</span>
-                    <span className="font-medium text-blue-primary">{carData.year}</span>
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Calendar className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.year')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">{carData.year}</span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.mileage')}:</span>
-                    <span className="font-medium text-blue-primary">{carData.mileage?.toLocaleString()} {t('car.miles')}</span>
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Gauge className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.mileage')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">{carData.mileage?.toLocaleString()} {t('car.miles')}</span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.condition')}:</span>
-                    <span className="font-medium text-blue-primary">
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Shield className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.condition')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">
                       {carData.condition ? t(`condition.${carData.condition.toLowerCase().replace(/\s+/g, '')}`) || carData.condition : '-'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.type')}:</span>
-                    <span className="font-medium text-blue-primary">
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Factory className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.type')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">
                       {carData.type && carData.type !== 'undefined'
                         ? (t(`type.${carData.type.toLowerCase().replace(/\s+/g, '')}`) || carData.type)
                         : t('type.car')
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.fuelType')}:</span>
-                    <span className="font-medium text-blue-primary">
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Fuel className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.fuelType')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">
                       {carData.fuelType && carData.fuelType !== 'undefined'
                         ? (t(`fuel.${carData.fuelType.toLowerCase()}`) || carData.fuelType)
                         : t('fuel.gasoline')
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-gray-600">{t('car.acceptsTrade')}:</span>
-                    <span className="font-medium text-blue-primary">{carData.acceptsTrade ? t('common.yes') : t('common.no')}</span>
+                  <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center">
+                      <Settings className="h-4 w-4 text-gray-700 mr-2" />
+                      <span className="text-gray-600">{t('car.acceptsTrade')}:</span>
+                    </div>
+                    <span className="font-medium text-gray-700">{carData.acceptsTrade ? t('common.yes') : t('common.no')}</span>
                   </div>
                   {carData.plateNumber && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-gray-600">{t('car.plateNumber')}:</span>
-                      <span className="font-medium text-blue-primary">
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Shield className="h-4 w-4 text-gray-700 mr-2" />
+                        <span className="text-gray-600">{t('car.plateNumber')}:</span>
+                      </div>
+                      <span className="font-medium text-gray-700">
                         {`***${carData.plateNumber.slice(-1)}`}
                       </span>
                     </div>
                   )}
 
                   {carData.transmission && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-gray-600">{t('car.transmission')}:</span>
-                      <span className="font-medium text-blue-primary">
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Settings className="h-4 w-4 text-gray-700 mr-2" />
+                        <span className="text-gray-600">{t('car.transmission')}:</span>
+                      </div>
+                      <span className="font-medium text-gray-700">
                         {t(`transmission.${carData.transmission.toLowerCase()}`) || carData.transmission}
                       </span>
                     </div>
                   )}
                   {carData.engineSize && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-gray-600">{t('car.engineSize')}:</span>
-                      <span className="font-medium text-blue-primary">{carData.engineSize}</span>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Gauge className="h-4 w-4 text-gray-700 mr-2" />
+                        <span className="text-gray-600">{t('car.engineSize')}:</span>
+                      </div>
+                      <span className="font-medium text-gray-700">{carData.engineSize}</span>
                     </div>
                   )}
                   {carData.exteriorColor && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-gray-600">{t('car.exteriorColor')}:</span>
-                      <span className="font-medium text-blue-primary">{carData.exteriorColor}</span>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Palette className="h-4 w-4 text-gray-700 mr-2" />
+                        <span className="text-gray-600">{t('car.exteriorColor')}:</span>
+                      </div>
+                      <span className="font-medium text-gray-700">{carData.exteriorColor}</span>
                     </div>
                   )}
                   {carData.interiorColor && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-gray-600">{t('car.interiorColor')}:</span>
-                      <span className="font-medium text-blue-primary">{carData.interiorColor}</span>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Palette className="h-4 w-4 text-gray-700 mr-2" />
+                        <span className="text-gray-600">{t('car.interiorColor')}:</span>
+                      </div>
+                      <span className="font-medium text-gray-700">{carData.interiorColor}</span>
                     </div>
                   )}
                 </div>
@@ -392,7 +523,9 @@ export default function CarDetails() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {carData.features.map((feature: string, index: number) => (
                       <div key={index} className="flex items-center py-1">
-                        <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
+                        <div className="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                          <Check className="h-3 w-3 text-orange-primary" />
+                        </div>
                         <span className="text-gray-700">{getFeatureTranslation(feature, t)}</span>
                       </div>
                     ))}
@@ -418,7 +551,7 @@ export default function CarDetails() {
 
           {/* Seller Information Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-8 space-y-6">
+            <div className="sticky top-8 space-y-6 h-fit">
               {/* Seller Profile Card */}
               <Card>
                 <CardContent className="space-y-4 pt-6">
@@ -432,13 +565,17 @@ export default function CarDetails() {
                     <>
                       {/* Agency Info */}
                       <div className="text-center">
-                        {sellerData.agency?.logoUrl && (
+                        {sellerData.agency?.logoUrl ? (
                           <img
                             src={sellerData.agency.logoUrl}
                             alt={sellerData.agency.name}
                             className="w-16 h-16 rounded-full mx-auto mb-3 object-cover cursor-pointer hover:opacity-80 transition-opacity"
                             onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}
                           />
+                        ) : (
+                          <div className="w-16 h-16 bg-gray-100 rounded-full mx-auto mb-3 flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors" onClick={() => navigate(`/dealership/${sellerData.agency?.id}`)}>
+                            <Building className="h-8 w-8 text-gray-400" />
+                          </div>
                         )}
                         <h3
                           className="font-semibold text-gray-900 cursor-pointer hover:text-[#FF6107] transition-colors"
