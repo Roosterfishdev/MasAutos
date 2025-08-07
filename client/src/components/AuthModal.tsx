@@ -7,9 +7,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
-import { Eye, EyeOff, Heart } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { FaGoogle } from 'react-icons/fa';
 import { supabase } from '@/lib/supabase';
+import masautosLogo from '../assets/masautos-logo.png';
 
 
 interface AuthModalProps {
@@ -157,10 +158,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess, returnUrl }: Aut
         onFocus={(e) => e.stopPropagation()}
       >
         <DialogHeader className="text-center">
-          <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
-            <Heart className="w-6 h-6 text-red-500" />
+          <div className="mx-auto mb-4 flex items-center justify-center">
+            <img
+              src={masautosLogo}
+              alt="MasAutos"
+              className="h-8 w-auto"
+            />
           </div>
-          <DialogTitle className="text-xl font-semibold">
+          <DialogTitle className="text-xl font-semibold text-center">
             {t('auth.saveYourFavorites')}
           </DialogTitle>
         </DialogHeader>
